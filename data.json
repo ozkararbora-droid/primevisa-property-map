@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T13:28:51Z",
+  "generatedAt": "2026-12-02T16:20:48Z",
   "sourceSpreadsheet": "PrimeVisa Property Master",
   "unitCount": 968,
   "records": [
@@ -633,7 +633,7 @@
       "parking": "No",
       "storage": "",
       "price": 259000,
-      "status": "Reserved",
+      "status": "Available",
       "gv": "",
       "delivery": "30.06.2028",
       "deliveryDate": "2028-06-30",
@@ -645,10 +645,10 @@
       "lng": 23.692,
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Gonata%20Stilianou%2016%2C%20Peristeri%20121%2033%2C%20Greece",
       "precision": "Address verified · pin approx",
-      "sourceStatus": "Reserved",
-      "lastCheckedAt": "2026-11-26T11:09:00Z",
-      "sourceDocumentDate": "2026-11-26",
-      "dataNote": "26.11.2026 kaynak kontrolü: Reserved."
+      "sourceStatus": "Available",
+      "lastCheckedAt": "2026-12-02T16:20:48Z",
+      "sourceDocumentDate": "2026-12-02",
+      "dataNote": "02.12.2026 kaynak kontrolü: Available; fiyat €259.000 değişmedi."
     },
     {
       "id": "OIKOS|OASIS RESIDENCES|A13",
@@ -32397,7 +32397,7 @@
     }
   ],
   "audit": {
-    "checkedAt": "2026-12-02T13:28:51Z",
+    "checkedAt": "2026-12-02T16:20:48Z",
     "matchedUnits": 859,
     "missingSourceUnits": 85,
     "staticDocumentUnits": 168,
@@ -32499,8 +32499,8 @@
       ]
     },
     "oikosRefresh": {
-      "checkedAt": "2026-12-02T13:28:51Z",
-      "documentUpdatedAt": "2026-12-02T13:27:01.908Z",
+      "checkedAt": "2026-12-02T16:20:48Z",
+      "documentUpdatedAt": "2026-12-02T16:17:23.026Z",
       "sourceDocumentDate": "2026-12-02",
       "sourceUnits": 336,
       "matchedUnits": 277,
@@ -32516,16 +32516,16 @@
       "statusChanges": 1,
       "priceChanges": 0,
       "changes": [
-        "AENAON RESIDENCES C02 On hold 02/12 → Available"
+        "OASIS RESIDENCES A12 Reserved → Available"
       ],
       "coordinateRule": "MERIDIA GRAND ve diğer kaynak-only birimler doğrulanmış Map Data koordinatı gerektirir; koordinat uydurulmadı.",
-      "note": "19 proje sekmesi + _Overrides kontrol edildi. KNOWLODGE C04 ve ELIKON D03 doğrulanmış koordinat olmadığı için eklenmedi; fiyat değişikliği yok.",
+      "note": "19 proje sekmesi + _Overrides kontrol edildi. OASIS A12 Available oldu; fiyat değişmedi. KNOWLODGE C04 ve ELIKON D03 doğrulanmış koordinat olmadığı için eklenmedi.",
       "propertyFieldChangeUnits": 0,
       "sourceStatusUpdates": 1
     },
     "shgRefresh": {
-      "checkedAt": "2026-12-02T13:28:51Z",
-      "documentUpdatedAt": "2026-12-02T07:58:43.896Z",
+      "checkedAt": "2026-12-02T16:20:48Z",
+      "documentUpdatedAt": "2026-12-02T14:55:22.235Z",
       "sourceDocumentDate": "2026-12-02",
       "matchedUnits": 236,
       "statusChanges": 0,
@@ -32535,7 +32535,7 @@
       "note": "236/236 kaynak ünitesi kontrol edildi; stok, durum ve fiyat değişmedi."
     },
     "hestiaRefresh": {
-      "checkedAt": "2026-12-02T13:28:51Z",
+      "checkedAt": "2026-12-02T16:20:48Z",
       "sourceModifiedAt": "2026-12-01T08:49:17.597Z",
       "sourceDocumentDate": "2026-12-01",
       "sourceUnits": 76,
@@ -32550,7 +32550,7 @@
       "note": "Condition Sold/Locked önceliğiyle 4 erişilebilir sekme kontrol edildi; değişiklik yok. ORION sekmesi yok, 22 kayıt korundu."
     },
     "zafidoRefresh": {
-      "checkedAt": "2026-12-02T13:28:51Z",
+      "checkedAt": "2026-12-02T16:20:48Z",
       "documentUpdatedAt": "2026-12-02T12:53:00.971Z",
       "sourceDocumentDate": "2026-12-02",
       "sourceUnits": 21,
@@ -32560,22 +32560,25 @@
       "statusChanges": 0,
       "priceChanges": 0,
       "changes": [],
-      "note": "Pyrras 6-8 & Evridamantos GF1 kaynak listesinden çıkarıldı; portföy/Map Data kaydı olmadığı için yayın etkisi yok. Mevcut portföy stok/durum/fiyatları değişmedi.",
+      "note": "250k Threshold önceki sürümle aynı; mevcut portföy stok/durum/fiyatları değişmedi.",
       "propertyFieldChangeUnits": 0
     },
     "santheosRefresh": {
-      "checkedAt": "2026-12-02T13:28:51Z",
-      "documentUpdatedAt": "2026-12-02T12:20:59.087Z",
+      "checkedAt": "2026-12-02T16:20:48Z",
+      "documentUpdatedAt": "2026-12-02T15:45:41.486Z",
       "sourceDocumentDate": "2026-12-02",
       "sheetsChecked": 23,
       "statusChanges": 0,
       "priceChanges": 0,
-      "changes": [],
-      "note": "Available + 22 proje sekmesi kontrol edildi. Açık durumu olmayan kayıtlar Check Availability olarak korundu; mevcut portföy stok/durum/fiyatları değişmedi.",
+      "changes": [
+        "ST-047 Spat Construction Started 01.11.2026 → 01.12.2026; Delivery değişmedi.",
+        "Koordinatsız ST-048 Davaki için Construction Started 01.12.2027 ve Delivery 01.11.2027 eklendi."
+      ],
+      "note": "Açık durumu olmayan kayıtlar Check Availability olarak korundu. ST-048 doğrulanmış koordinat olmadığı için eklenmedi; mevcut portföy stok/durum/fiyatları değişmedi.",
       "availabilityRule": "Units without an explicit source status remain Check Availability."
     },
     "staticSourceSearch": {
-      "checkedAt": "2026-12-02T13:28:51Z",
+      "checkedAt": "2026-12-02T16:20:48Z",
       "terraceHeights": {
         "latestDocumentDate": "2026-11-05",
         "newerFileFound": false,
@@ -32593,10 +32596,10 @@
       }
     },
     "aenaonImport": {
-      "checkedAt": "2026-12-02T13:28:51Z",
+      "checkedAt": "2026-12-02T16:20:48Z",
       "sourceTab": "https://docs.google.com/spreadsheets/d/1g3NaHSKTJI1pM7Rn-FzlqvkttIRVuJuyHZi7Bhhqf68/edit?gid=565730447#gid=565730447",
       "sourceDocumentDate": "2026-12-02",
-      "sourceRevisionLabel": "02.12.2026 15:26",
+      "sourceRevisionLabel": "02.12.2026 18:17",
       "locationSource": "https://maps.app.goo.gl/LhpFKzGad8hFiX1t9",
       "officialProjectPage": "https://www.oikosdevelopments.com/project/aenaon-residences/",
       "project": "AENAON RESIDENCES",
