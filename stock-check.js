@@ -2,8 +2,12 @@
  const b=document.getElementById('stockCheckBtn');if(!b)return;
  const KEY='pv-master-endpoint';
  const valid=u=>/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(u);
- let endpoint='',applyStock=null,busy=false,editing=true,retryEndpoint='';
- try{endpoint=localStorage.getItem(KEY)||'';}catch{/* Keep the connection in this tab when storage is unavailable. */}
+ const defaultEndpoint='https://script.google.com/macros/s/AKfycbysndtXJnC7ZKCwKorAax7ItqD82g6dypRUqmFfRTKIN5_gTCrkym00ki2O20CnGmc/exec';
+ let endpoint=defaultEndpoint,applyStock=null,busy=false,editing=true,retryEndpoint='';
+ try{
+  const savedEndpoint=localStorage.getItem(KEY);
+  if(valid(savedEndpoint))endpoint=savedEndpoint;
+ }catch{/* Use the default when browser storage is unavailable. */}
  const d=document.createElement('dialog');d.className='stock-check-dialog';d.setAttribute('aria-labelledby','stockDialogTitle');
  d.innerHTML='<h2 id="stockDialogTitle"></h2><label id="stockEndpointLabel">PrimeVisa Property Master için yayımlanan Google Apps Script adresi<input id="stockEndpoint" type="url" placeholder="https://script.google.com/macros/s/…/exec"></label><p id="stockSetupMessage" role="status"></p><button id="stockConnect" type="button"></button> <button id="stockClose" type="button">Kapat</button><p class="stock-note">Bu kontrol konutların satış durumunu ana tablodan okur.</p>';
  document.body.append(d);
