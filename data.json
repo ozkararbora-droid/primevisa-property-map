@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T11:32:08Z",
+  "generatedAt": "2026-12-03T12:18:17Z",
   "sourceSpreadsheet": "PrimeVisa Property Master",
   "unitCount": 968,
   "records": [
@@ -1429,9 +1429,9 @@
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Sevastias%2033%2C%20Nea%20Ionia%20142%2031%2C%20Greece",
       "precision": "Address verified · pin approx",
       "sourceStatus": "Available",
-      "lastCheckedAt": "2026-11-26T11:09:00Z",
-      "sourceDocumentDate": "2026-11-26",
-      "dataNote": "26.11.2026 kaynak kontrolü: Available."
+      "lastCheckedAt": "2026-12-03T12:18:17Z",
+      "sourceDocumentDate": "2026-12-03",
+      "dataNote": "03.12.2026 kaynak kontrolü: güncel THE GROVE listesinde mevcut; durum ve fiyat değişmedi."
     },
     {
       "id": "OIKOS|THE GROVE|GF02",
@@ -1463,9 +1463,9 @@
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Sevastias%2033%2C%20Nea%20Ionia%20142%2031%2C%20Greece",
       "precision": "Address verified · pin approx",
       "sourceStatus": "Available",
-      "lastCheckedAt": "2026-11-26T11:09:00Z",
-      "sourceDocumentDate": "2026-11-26",
-      "dataNote": "26.11.2026 kaynak kontrolü: Available."
+      "lastCheckedAt": "2026-12-03T12:18:17Z",
+      "sourceDocumentDate": "2026-12-03",
+      "dataNote": "03.12.2026 kaynak kontrolü: güncel THE GROVE listesinde mevcut; durum ve fiyat değişmedi."
     },
     {
       "id": "OIKOS|THE GROVE|GF03",
@@ -1490,16 +1490,16 @@
       "deliveryDate": "2028-12-31",
       "rental": "3 yrs × 3%",
       "source": "https://docs.google.com/spreadsheets/d/1g3NaHSKTJI1pM7Rn-FzlqvkttIRVuJuyHZi7Bhhqf68/edit",
-      "freshness": "🟢 Kaynaktan kontrol edildi",
+      "freshness": "🟡 Güncel kaynakta listelenmedi; önceki durum korundu",
       "media": "https://docs.google.com/spreadsheets/d/1g3NaHSKTJI1pM7Rn-FzlqvkttIRVuJuyHZi7Bhhqf68/edit",
       "lat": 38.0385,
       "lng": 23.758,
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Sevastias%2033%2C%20Nea%20Ionia%20142%2031%2C%20Greece",
       "precision": "Address verified · pin approx",
-      "sourceStatus": "Available",
-      "lastCheckedAt": "2026-11-26T11:09:00Z",
-      "sourceDocumentDate": "2026-11-26",
-      "dataNote": "26.11.2026 kaynak kontrolü: Available."
+      "sourceStatus": "Not listed in current source",
+      "lastCheckedAt": "2026-12-03T12:18:17Z",
+      "sourceDocumentDate": "2026-12-03",
+      "dataNote": "03.12.2026 kontrolü: güncel THE GROVE listesinde yok; önceki durum ve fiyat korundu."
     },
     {
       "id": "OIKOS|THE GROVE|GF04",
@@ -1524,16 +1524,16 @@
       "deliveryDate": "2028-12-31",
       "rental": "3 yrs × 3%",
       "source": "https://docs.google.com/spreadsheets/d/1g3NaHSKTJI1pM7Rn-FzlqvkttIRVuJuyHZi7Bhhqf68/edit",
-      "freshness": "🟢 Kaynaktan kontrol edildi",
+      "freshness": "🟡 Güncel kaynakta listelenmedi; önceki durum korundu",
       "media": "https://docs.google.com/spreadsheets/d/1g3NaHSKTJI1pM7Rn-FzlqvkttIRVuJuyHZi7Bhhqf68/edit",
       "lat": 38.0385,
       "lng": 23.758,
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Sevastias%2033%2C%20Nea%20Ionia%20142%2031%2C%20Greece",
       "precision": "Address verified · pin approx",
-      "sourceStatus": "Available",
-      "lastCheckedAt": "2026-11-26T11:09:00Z",
-      "sourceDocumentDate": "2026-11-26",
-      "dataNote": "26.11.2026 kaynak kontrolü: Available."
+      "sourceStatus": "Not listed in current source",
+      "lastCheckedAt": "2026-12-03T12:18:17Z",
+      "sourceDocumentDate": "2026-12-03",
+      "dataNote": "03.12.2026 kontrolü: güncel THE GROVE listesinde yok; önceki durum ve fiyat korundu."
     },
     {
       "id": "OIKOS|THE GROVE|GF05",
@@ -1558,16 +1558,16 @@
       "deliveryDate": "2028-12-31",
       "rental": "3 yrs × 3%",
       "source": "https://docs.google.com/spreadsheets/d/1g3NaHSKTJI1pM7Rn-FzlqvkttIRVuJuyHZi7Bhhqf68/edit",
-      "freshness": "🟢 Kaynaktan kontrol edildi",
+      "freshness": "🟡 Güncel kaynakta listelenmedi; önceki durum korundu",
       "media": "https://docs.google.com/spreadsheets/d/1g3NaHSKTJI1pM7Rn-FzlqvkttIRVuJuyHZi7Bhhqf68/edit",
       "lat": 38.0385,
       "lng": 23.758,
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Sevastias%2033%2C%20Nea%20Ionia%20142%2031%2C%20Greece",
       "precision": "Address verified · pin approx",
-      "sourceStatus": "Available",
-      "lastCheckedAt": "2026-11-26T11:09:00Z",
-      "sourceDocumentDate": "2026-11-26",
-      "dataNote": "26.11.2026 kaynak kontrolü: Available."
+      "sourceStatus": "Not listed in current source",
+      "lastCheckedAt": "2026-12-03T12:18:17Z",
+      "sourceDocumentDate": "2026-12-03",
+      "dataNote": "03.12.2026 kontrolü: güncel THE GROVE listesinde yok; önceki durum ve fiyat korundu."
     },
     {
       "id": "OIKOS|THE GROVE|GF06",
@@ -1592,16 +1592,16 @@
       "deliveryDate": "2028-12-31",
       "rental": "3 yrs × 3%",
       "source": "https://docs.google.com/spreadsheets/d/1g3NaHSKTJI1pM7Rn-FzlqvkttIRVuJuyHZi7Bhhqf68/edit",
-      "freshness": "🟢 Kaynaktan kontrol edildi",
+      "freshness": "🟡 Güncel kaynakta listelenmedi; önceki durum korundu",
       "media": "https://docs.google.com/spreadsheets/d/1g3NaHSKTJI1pM7Rn-FzlqvkttIRVuJuyHZi7Bhhqf68/edit",
       "lat": 38.0385,
       "lng": 23.758,
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Sevastias%2033%2C%20Nea%20Ionia%20142%2031%2C%20Greece",
       "precision": "Address verified · pin approx",
-      "sourceStatus": "Available",
-      "lastCheckedAt": "2026-11-26T11:09:00Z",
-      "sourceDocumentDate": "2026-11-26",
-      "dataNote": "26.11.2026 kaynak kontrolü: Available."
+      "sourceStatus": "Not listed in current source",
+      "lastCheckedAt": "2026-12-03T12:18:17Z",
+      "sourceDocumentDate": "2026-12-03",
+      "dataNote": "03.12.2026 kontrolü: güncel THE GROVE listesinde yok; önceki durum ve fiyat korundu."
     },
     {
       "id": "OIKOS|THE GROVE|GF07",
@@ -1626,16 +1626,16 @@
       "deliveryDate": "2028-12-31",
       "rental": "3 yrs × 3%",
       "source": "https://docs.google.com/spreadsheets/d/1g3NaHSKTJI1pM7Rn-FzlqvkttIRVuJuyHZi7Bhhqf68/edit",
-      "freshness": "🟢 Kaynaktan kontrol edildi",
+      "freshness": "🟡 Güncel kaynakta listelenmedi; önceki durum korundu",
       "media": "https://docs.google.com/spreadsheets/d/1g3NaHSKTJI1pM7Rn-FzlqvkttIRVuJuyHZi7Bhhqf68/edit",
       "lat": 38.0385,
       "lng": 23.758,
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Sevastias%2033%2C%20Nea%20Ionia%20142%2031%2C%20Greece",
       "precision": "Address verified · pin approx",
-      "sourceStatus": "Available",
-      "lastCheckedAt": "2026-11-26T11:09:00Z",
-      "sourceDocumentDate": "2026-11-26",
-      "dataNote": "26.11.2026 kaynak kontrolü: Available."
+      "sourceStatus": "Not listed in current source",
+      "lastCheckedAt": "2026-12-03T12:18:17Z",
+      "sourceDocumentDate": "2026-12-03",
+      "dataNote": "03.12.2026 kontrolü: güncel THE GROVE listesinde yok; önceki durum ve fiyat korundu."
     },
     {
       "id": "OIKOS|THE GROVE|GF08",
@@ -1660,16 +1660,16 @@
       "deliveryDate": "2028-12-31",
       "rental": "3 yrs × 3%",
       "source": "https://docs.google.com/spreadsheets/d/1g3NaHSKTJI1pM7Rn-FzlqvkttIRVuJuyHZi7Bhhqf68/edit",
-      "freshness": "🟢 Kaynaktan kontrol edildi",
+      "freshness": "🟡 Güncel kaynakta listelenmedi; önceki durum korundu",
       "media": "https://docs.google.com/spreadsheets/d/1g3NaHSKTJI1pM7Rn-FzlqvkttIRVuJuyHZi7Bhhqf68/edit",
       "lat": 38.0385,
       "lng": 23.758,
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Sevastias%2033%2C%20Nea%20Ionia%20142%2031%2C%20Greece",
       "precision": "Address verified · pin approx",
-      "sourceStatus": "Available",
-      "lastCheckedAt": "2026-11-26T11:09:00Z",
-      "sourceDocumentDate": "2026-11-26",
-      "dataNote": "26.11.2026 kaynak kontrolü: Available."
+      "sourceStatus": "Not listed in current source",
+      "lastCheckedAt": "2026-12-03T12:18:17Z",
+      "sourceDocumentDate": "2026-12-03",
+      "dataNote": "03.12.2026 kontrolü: güncel THE GROVE listesinde yok; önceki durum ve fiyat korundu."
     },
     {
       "id": "OIKOS|THE GROVE|GF09",
@@ -1694,15 +1694,16 @@
       "deliveryDate": "2028-12-31",
       "rental": "3 yrs × 3%",
       "source": "https://docs.google.com/spreadsheets/d/1g3NaHSKTJI1pM7Rn-FzlqvkttIRVuJuyHZi7Bhhqf68/edit",
-      "freshness": "🟢 Kaynaktan kontrol edildi",
+      "freshness": "🟡 Güncel kaynakta listelenmedi; önceki durum korundu",
       "media": "https://docs.google.com/spreadsheets/d/1g3NaHSKTJI1pM7Rn-FzlqvkttIRVuJuyHZi7Bhhqf68/edit",
       "lat": 38.0385,
       "lng": 23.758,
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Sevastias%2033%2C%20Nea%20Ionia%20142%2031%2C%20Greece",
       "precision": "Address verified · pin approx",
-      "sourceStatus": "Available",
-      "lastCheckedAt": "2026-11-06T08:21:12.000Z",
-      "sourceDocumentDate": "2026-11-06"
+      "sourceStatus": "Not listed in current source",
+      "lastCheckedAt": "2026-12-03T12:18:17Z",
+      "sourceDocumentDate": "2026-12-03",
+      "dataNote": "03.12.2026 kontrolü: güncel THE GROVE listesinde yok; önceki durum ve fiyat korundu."
     },
     {
       "id": "OIKOS|THE GROVE|A01",
@@ -1727,16 +1728,16 @@
       "deliveryDate": "2028-12-31",
       "rental": "3 yrs × 3%",
       "source": "https://docs.google.com/spreadsheets/d/1g3NaHSKTJI1pM7Rn-FzlqvkttIRVuJuyHZi7Bhhqf68/edit",
-      "freshness": "🟢 Kaynaktan kontrol edildi",
+      "freshness": "🟡 Güncel kaynakta listelenmedi; önceki durum korundu",
       "media": "https://docs.google.com/spreadsheets/d/1g3NaHSKTJI1pM7Rn-FzlqvkttIRVuJuyHZi7Bhhqf68/edit",
       "lat": 38.0385,
       "lng": 23.758,
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Sevastias%2033%2C%20Nea%20Ionia%20142%2031%2C%20Greece",
       "precision": "Address verified · pin approx",
-      "sourceStatus": "Available",
-      "lastCheckedAt": "2026-11-26T11:09:00Z",
-      "sourceDocumentDate": "2026-11-26",
-      "dataNote": "26.11.2026 kaynak kontrolü: Available."
+      "sourceStatus": "Not listed in current source",
+      "lastCheckedAt": "2026-12-03T12:18:17Z",
+      "sourceDocumentDate": "2026-12-03",
+      "dataNote": "03.12.2026 kontrolü: güncel THE GROVE listesinde yok; önceki durum ve fiyat korundu."
     },
     {
       "id": "OIKOS|THE GROVE|A02",
@@ -1761,16 +1762,16 @@
       "deliveryDate": "2028-12-31",
       "rental": "3 yrs × 3%",
       "source": "https://docs.google.com/spreadsheets/d/1g3NaHSKTJI1pM7Rn-FzlqvkttIRVuJuyHZi7Bhhqf68/edit",
-      "freshness": "🟢 Kaynaktan kontrol edildi",
+      "freshness": "🟡 Güncel kaynakta listelenmedi; önceki durum korundu",
       "media": "https://docs.google.com/spreadsheets/d/1g3NaHSKTJI1pM7Rn-FzlqvkttIRVuJuyHZi7Bhhqf68/edit",
       "lat": 38.0385,
       "lng": 23.758,
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Sevastias%2033%2C%20Nea%20Ionia%20142%2031%2C%20Greece",
       "precision": "Address verified · pin approx",
-      "sourceStatus": "Available",
-      "lastCheckedAt": "2026-11-26T11:09:00Z",
-      "sourceDocumentDate": "2026-11-26",
-      "dataNote": "26.11.2026 kaynak kontrolü: Available."
+      "sourceStatus": "Not listed in current source",
+      "lastCheckedAt": "2026-12-03T12:18:17Z",
+      "sourceDocumentDate": "2026-12-03",
+      "dataNote": "03.12.2026 kontrolü: güncel THE GROVE listesinde yok; önceki durum ve fiyat korundu."
     },
     {
       "id": "OIKOS|THE GROVE|A03",
@@ -1795,16 +1796,16 @@
       "deliveryDate": "2028-12-31",
       "rental": "3 yrs × 3%",
       "source": "https://docs.google.com/spreadsheets/d/1g3NaHSKTJI1pM7Rn-FzlqvkttIRVuJuyHZi7Bhhqf68/edit",
-      "freshness": "🟢 Kaynaktan kontrol edildi",
+      "freshness": "🟡 Güncel kaynakta listelenmedi; önceki durum korundu",
       "media": "https://docs.google.com/spreadsheets/d/1g3NaHSKTJI1pM7Rn-FzlqvkttIRVuJuyHZi7Bhhqf68/edit",
       "lat": 38.0385,
       "lng": 23.758,
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Sevastias%2033%2C%20Nea%20Ionia%20142%2031%2C%20Greece",
       "precision": "Address verified · pin approx",
-      "sourceStatus": "Reserved",
-      "lastCheckedAt": "2026-12-02T05:12:03Z",
-      "sourceDocumentDate": "2026-12-02",
-      "dataNote": "02.12.2026 kaynak kontrolü: Reserved; satış fiyatı değişmedi."
+      "sourceStatus": "Not listed in current source",
+      "lastCheckedAt": "2026-12-03T12:18:17Z",
+      "sourceDocumentDate": "2026-12-03",
+      "dataNote": "03.12.2026 kontrolü: güncel THE GROVE listesinde yok; önceki durum ve fiyat korundu."
     },
     {
       "id": "OIKOS|THE GROVE|A04",
@@ -1829,16 +1830,16 @@
       "deliveryDate": "2028-12-31",
       "rental": "3 yrs × 3%",
       "source": "https://docs.google.com/spreadsheets/d/1g3NaHSKTJI1pM7Rn-FzlqvkttIRVuJuyHZi7Bhhqf68/edit",
-      "freshness": "🟢 Kaynaktan kontrol edildi",
+      "freshness": "🟡 Güncel kaynakta listelenmedi; önceki durum korundu",
       "media": "https://docs.google.com/spreadsheets/d/1g3NaHSKTJI1pM7Rn-FzlqvkttIRVuJuyHZi7Bhhqf68/edit",
       "lat": 38.0385,
       "lng": 23.758,
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Sevastias%2033%2C%20Nea%20Ionia%20142%2031%2C%20Greece",
       "precision": "Address verified · pin approx",
-      "sourceStatus": "Available",
-      "lastCheckedAt": "2026-11-26T11:09:00Z",
-      "sourceDocumentDate": "2026-11-26",
-      "dataNote": "26.11.2026 kaynak kontrolü: Available."
+      "sourceStatus": "Not listed in current source",
+      "lastCheckedAt": "2026-12-03T12:18:17Z",
+      "sourceDocumentDate": "2026-12-03",
+      "dataNote": "03.12.2026 kontrolü: güncel THE GROVE listesinde yok; önceki durum ve fiyat korundu."
     },
     {
       "id": "OIKOS|THE GROVE|A05",
@@ -1863,16 +1864,16 @@
       "deliveryDate": "2028-12-31",
       "rental": "3 yrs × 3%",
       "source": "https://docs.google.com/spreadsheets/d/1g3NaHSKTJI1pM7Rn-FzlqvkttIRVuJuyHZi7Bhhqf68/edit",
-      "freshness": "🟢 Kaynaktan kontrol edildi",
+      "freshness": "🟡 Güncel kaynakta listelenmedi; önceki durum korundu",
       "media": "https://docs.google.com/spreadsheets/d/1g3NaHSKTJI1pM7Rn-FzlqvkttIRVuJuyHZi7Bhhqf68/edit",
       "lat": 38.0385,
       "lng": 23.758,
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Sevastias%2033%2C%20Nea%20Ionia%20142%2031%2C%20Greece",
       "precision": "Address verified · pin approx",
-      "sourceStatus": "Available",
-      "lastCheckedAt": "2026-11-26T11:09:00Z",
-      "sourceDocumentDate": "2026-11-26",
-      "dataNote": "26.11.2026 kaynak kontrolü: Available."
+      "sourceStatus": "Not listed in current source",
+      "lastCheckedAt": "2026-12-03T12:18:17Z",
+      "sourceDocumentDate": "2026-12-03",
+      "dataNote": "03.12.2026 kontrolü: güncel THE GROVE listesinde yok; önceki durum ve fiyat korundu."
     },
     {
       "id": "OIKOS|THE GROVE|A06",
@@ -1897,16 +1898,16 @@
       "deliveryDate": "2028-12-31",
       "rental": "3 yrs × 3%",
       "source": "https://docs.google.com/spreadsheets/d/1g3NaHSKTJI1pM7Rn-FzlqvkttIRVuJuyHZi7Bhhqf68/edit",
-      "freshness": "🟢 Kaynaktan kontrol edildi",
+      "freshness": "🟡 Güncel kaynakta listelenmedi; önceki durum korundu",
       "media": "https://docs.google.com/spreadsheets/d/1g3NaHSKTJI1pM7Rn-FzlqvkttIRVuJuyHZi7Bhhqf68/edit",
       "lat": 38.0385,
       "lng": 23.758,
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Sevastias%2033%2C%20Nea%20Ionia%20142%2031%2C%20Greece",
       "precision": "Address verified · pin approx",
-      "sourceStatus": "SOLD",
-      "lastCheckedAt": "2026-11-26T11:09:00Z",
-      "sourceDocumentDate": "2026-11-26",
-      "dataNote": "26.11.2026 kaynak kontrolü: SOLD."
+      "sourceStatus": "Not listed in current source",
+      "lastCheckedAt": "2026-12-03T12:18:17Z",
+      "sourceDocumentDate": "2026-12-03",
+      "dataNote": "03.12.2026 kontrolü: güncel THE GROVE listesinde yok; önceki durum ve fiyat korundu."
     },
     {
       "id": "OIKOS|THE GROVE|A07",
@@ -1931,16 +1932,16 @@
       "deliveryDate": "2028-12-31",
       "rental": "3 yrs × 3%",
       "source": "https://docs.google.com/spreadsheets/d/1g3NaHSKTJI1pM7Rn-FzlqvkttIRVuJuyHZi7Bhhqf68/edit",
-      "freshness": "🟢 Kaynaktan kontrol edildi",
+      "freshness": "🟡 Güncel kaynakta listelenmedi; önceki durum korundu",
       "media": "https://docs.google.com/spreadsheets/d/1g3NaHSKTJI1pM7Rn-FzlqvkttIRVuJuyHZi7Bhhqf68/edit",
       "lat": 38.0385,
       "lng": 23.758,
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Sevastias%2033%2C%20Nea%20Ionia%20142%2031%2C%20Greece",
       "precision": "Address verified · pin approx",
-      "sourceStatus": "Available",
-      "lastCheckedAt": "2026-11-26T11:09:00Z",
-      "sourceDocumentDate": "2026-11-26",
-      "dataNote": "26.11.2026 kaynak kontrolü: Available."
+      "sourceStatus": "Not listed in current source",
+      "lastCheckedAt": "2026-12-03T12:18:17Z",
+      "sourceDocumentDate": "2026-12-03",
+      "dataNote": "03.12.2026 kontrolü: güncel THE GROVE listesinde yok; önceki durum ve fiyat korundu."
     },
     {
       "id": "OIKOS|THE GROVE|A08",
@@ -1965,16 +1966,16 @@
       "deliveryDate": "2028-12-31",
       "rental": "3 yrs × 3%",
       "source": "https://docs.google.com/spreadsheets/d/1g3NaHSKTJI1pM7Rn-FzlqvkttIRVuJuyHZi7Bhhqf68/edit",
-      "freshness": "🟢 Kaynaktan kontrol edildi",
+      "freshness": "🟡 Güncel kaynakta listelenmedi; önceki durum korundu",
       "media": "https://docs.google.com/spreadsheets/d/1g3NaHSKTJI1pM7Rn-FzlqvkttIRVuJuyHZi7Bhhqf68/edit",
       "lat": 38.0385,
       "lng": 23.758,
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Sevastias%2033%2C%20Nea%20Ionia%20142%2031%2C%20Greece",
       "precision": "Address verified · pin approx",
-      "sourceStatus": "Available",
-      "lastCheckedAt": "2026-11-26T11:09:00Z",
-      "sourceDocumentDate": "2026-11-26",
-      "dataNote": "26.11.2026 kaynak kontrolü: Available."
+      "sourceStatus": "Not listed in current source",
+      "lastCheckedAt": "2026-12-03T12:18:17Z",
+      "sourceDocumentDate": "2026-12-03",
+      "dataNote": "03.12.2026 kontrolü: güncel THE GROVE listesinde yok; önceki durum ve fiyat korundu."
     },
     {
       "id": "OIKOS|THE GROVE|A09",
@@ -1999,16 +2000,16 @@
       "deliveryDate": "2028-12-31",
       "rental": "3 yrs × 3%",
       "source": "https://docs.google.com/spreadsheets/d/1g3NaHSKTJI1pM7Rn-FzlqvkttIRVuJuyHZi7Bhhqf68/edit",
-      "freshness": "🟢 Kaynaktan kontrol edildi",
+      "freshness": "🟡 Güncel kaynakta listelenmedi; önceki durum korundu",
       "media": "https://docs.google.com/spreadsheets/d/1g3NaHSKTJI1pM7Rn-FzlqvkttIRVuJuyHZi7Bhhqf68/edit",
       "lat": 38.0385,
       "lng": 23.758,
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Sevastias%2033%2C%20Nea%20Ionia%20142%2031%2C%20Greece",
       "precision": "Address verified · pin approx",
-      "sourceStatus": "Available",
-      "lastCheckedAt": "2026-11-26T11:09:00Z",
-      "sourceDocumentDate": "2026-11-26",
-      "dataNote": "26.11.2026 kaynak kontrolü: Available."
+      "sourceStatus": "Not listed in current source",
+      "lastCheckedAt": "2026-12-03T12:18:17Z",
+      "sourceDocumentDate": "2026-12-03",
+      "dataNote": "03.12.2026 kontrolü: güncel THE GROVE listesinde yok; önceki durum ve fiyat korundu."
     },
     {
       "id": "OIKOS|THE GROVE|A10",
@@ -2033,16 +2034,16 @@
       "deliveryDate": "2028-12-31",
       "rental": "3 yrs × 3%",
       "source": "https://docs.google.com/spreadsheets/d/1g3NaHSKTJI1pM7Rn-FzlqvkttIRVuJuyHZi7Bhhqf68/edit",
-      "freshness": "🟢 Kaynaktan kontrol edildi",
+      "freshness": "🟡 Güncel kaynakta listelenmedi; önceki durum korundu",
       "media": "https://docs.google.com/spreadsheets/d/1g3NaHSKTJI1pM7Rn-FzlqvkttIRVuJuyHZi7Bhhqf68/edit",
       "lat": 38.0385,
       "lng": 23.758,
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Sevastias%2033%2C%20Nea%20Ionia%20142%2031%2C%20Greece",
       "precision": "Address verified · pin approx",
-      "sourceStatus": "Available",
-      "lastCheckedAt": "2026-11-26T11:09:00Z",
-      "sourceDocumentDate": "2026-11-26",
-      "dataNote": "26.11.2026 kaynak kontrolü: Available."
+      "sourceStatus": "Not listed in current source",
+      "lastCheckedAt": "2026-12-03T12:18:17Z",
+      "sourceDocumentDate": "2026-12-03",
+      "dataNote": "03.12.2026 kontrolü: güncel THE GROVE listesinde yok; önceki durum ve fiyat korundu."
     },
     {
       "id": "OIKOS|THE GROVE|A11",
@@ -2067,16 +2068,16 @@
       "deliveryDate": "2028-12-31",
       "rental": "3 yrs × 3%",
       "source": "https://docs.google.com/spreadsheets/d/1g3NaHSKTJI1pM7Rn-FzlqvkttIRVuJuyHZi7Bhhqf68/edit",
-      "freshness": "🟢 Kaynaktan kontrol edildi",
+      "freshness": "🟡 Güncel kaynakta listelenmedi; önceki durum korundu",
       "media": "https://docs.google.com/spreadsheets/d/1g3NaHSKTJI1pM7Rn-FzlqvkttIRVuJuyHZi7Bhhqf68/edit",
       "lat": 38.0385,
       "lng": 23.758,
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Sevastias%2033%2C%20Nea%20Ionia%20142%2031%2C%20Greece",
       "precision": "Address verified · pin approx",
-      "sourceStatus": "Available",
-      "lastCheckedAt": "2026-11-26T11:09:00Z",
-      "sourceDocumentDate": "2026-11-26",
-      "dataNote": "26.11.2026 kaynak kontrolü: Available."
+      "sourceStatus": "Not listed in current source",
+      "lastCheckedAt": "2026-12-03T12:18:17Z",
+      "sourceDocumentDate": "2026-12-03",
+      "dataNote": "03.12.2026 kontrolü: güncel THE GROVE listesinde yok; önceki durum ve fiyat korundu."
     },
     {
       "id": "OIKOS|THE GROVE|A12",
@@ -2101,16 +2102,16 @@
       "deliveryDate": "2028-12-31",
       "rental": "3 yrs × 3%",
       "source": "https://docs.google.com/spreadsheets/d/1g3NaHSKTJI1pM7Rn-FzlqvkttIRVuJuyHZi7Bhhqf68/edit",
-      "freshness": "🟢 Kaynaktan kontrol edildi",
+      "freshness": "🟡 Güncel kaynakta listelenmedi; önceki durum korundu",
       "media": "https://docs.google.com/spreadsheets/d/1g3NaHSKTJI1pM7Rn-FzlqvkttIRVuJuyHZi7Bhhqf68/edit",
       "lat": 38.0385,
       "lng": 23.758,
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Sevastias%2033%2C%20Nea%20Ionia%20142%2031%2C%20Greece",
       "precision": "Address verified · pin approx",
-      "sourceStatus": "Available",
-      "lastCheckedAt": "2026-11-26T11:09:00Z",
-      "sourceDocumentDate": "2026-11-26",
-      "dataNote": "26.11.2026 kaynak kontrolü: Available."
+      "sourceStatus": "Not listed in current source",
+      "lastCheckedAt": "2026-12-03T12:18:17Z",
+      "sourceDocumentDate": "2026-12-03",
+      "dataNote": "03.12.2026 kontrolü: güncel THE GROVE listesinde yok; önceki durum ve fiyat korundu."
     },
     {
       "id": "OIKOS|THE GROVE|A13",
@@ -2135,16 +2136,16 @@
       "deliveryDate": "2028-12-31",
       "rental": "3 yrs × 3%",
       "source": "https://docs.google.com/spreadsheets/d/1g3NaHSKTJI1pM7Rn-FzlqvkttIRVuJuyHZi7Bhhqf68/edit",
-      "freshness": "🟢 Kaynaktan kontrol edildi",
+      "freshness": "🟡 Güncel kaynakta listelenmedi; önceki durum korundu",
       "media": "https://docs.google.com/spreadsheets/d/1g3NaHSKTJI1pM7Rn-FzlqvkttIRVuJuyHZi7Bhhqf68/edit",
       "lat": 38.0385,
       "lng": 23.758,
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Sevastias%2033%2C%20Nea%20Ionia%20142%2031%2C%20Greece",
       "precision": "Address verified · pin approx",
-      "sourceStatus": "Available",
-      "lastCheckedAt": "2026-11-26T11:09:00Z",
-      "sourceDocumentDate": "2026-11-26",
-      "dataNote": "26.11.2026 kaynak kontrolü: Available."
+      "sourceStatus": "Not listed in current source",
+      "lastCheckedAt": "2026-12-03T12:18:17Z",
+      "sourceDocumentDate": "2026-12-03",
+      "dataNote": "03.12.2026 kontrolü: güncel THE GROVE listesinde yok; önceki durum ve fiyat korundu."
     },
     {
       "id": "OIKOS|THERMAE VIEW RESIDENCES|GF01",
@@ -32401,9 +32402,9 @@
     }
   ],
   "audit": {
-    "checkedAt": "2026-12-03T11:32:08Z",
-    "matchedUnits": 856,
-    "missingSourceUnits": 88,
+    "checkedAt": "2026-12-03T12:18:17Z",
+    "matchedUnits": 837,
+    "missingSourceUnits": 107,
     "staticDocumentUnits": 168,
     "unmappedProjects": [
       {
@@ -32503,12 +32504,12 @@
       ]
     },
     "oikosRefresh": {
-      "checkedAt": "2026-12-03T11:32:08Z",
-      "documentUpdatedAt": "2026-12-03T11:27:28.227Z",
+      "checkedAt": "2026-12-03T12:18:17Z",
+      "documentUpdatedAt": "2026-12-03T12:17:26.717Z",
       "sourceDocumentDate": "2026-12-03",
-      "sourceUnits": 336,
-      "matchedUnits": 277,
-      "preservedMissingSourceUnits": 7,
+      "sourceUnits": 317,
+      "matchedUnits": 258,
+      "preservedMissingSourceUnits": 26,
       "unmappedSourceUnits": 59,
       "unmappedProjects": {
         "MERIDIA GRAND": 48,
@@ -32517,20 +32518,18 @@
         "KNOWLODGE": 1,
         "ELIKON": 1
       },
-      "statusChanges": 3,
+      "statusChanges": 0,
       "priceChanges": 0,
       "changes": [
-        "AENAON A03 On hold 28/11 → On hold 08/12",
-        "AENAON A04 On hold 02/12 → Reserved",
-        "OASIS B05 On hold 03/12 → Reserved"
+        "THE GROVE kaynak listesi 21 birimden 2 birime düştü; eksik portföy kayıtları silinmedi veya Available yapılmadı"
       ],
       "coordinateRule": "MERIDIA GRAND ve diğer kaynak-only birimler doğrulanmış Map Data koordinatı gerektirir; koordinat uydurulmadı.",
-      "note": "19 proje sekmesi + _Overrides kontrol edildi. İki birim Reserved oldu; bir On Hold tarihi güncellendi. Satış fiyatı değişmedi.",
+      "note": "19 proje sekmesi + _Overrides kontrol edildi. THE GROVE sekmesinde yalnızca GF01 ve GF02 kaldı. Güncel listede olmayan 20 portföy kaydının önceki durum ve fiyatları korunup teyit uyarısı eklendi.",
       "propertyFieldChangeUnits": 0,
-      "sourceStatusUpdates": 3
+      "sourceStatusUpdates": 20
     },
     "shgRefresh": {
-      "checkedAt": "2026-12-03T11:32:08Z",
+      "checkedAt": "2026-12-03T12:18:17Z",
       "documentUpdatedAt": "2026-12-03T09:29:40.383Z",
       "sourceDocumentDate": "2026-12-03",
       "matchedUnits": 236,
@@ -32541,7 +32540,7 @@
       "note": "236/236 kaynak ünitesi kontrol edildi; stok, durum ve fiyat değişmedi."
     },
     "hestiaRefresh": {
-      "checkedAt": "2026-12-03T11:32:08Z",
+      "checkedAt": "2026-12-03T12:18:17Z",
       "sourceModifiedAt": "2026-12-03T08:50:11.383Z",
       "sourceDocumentDate": "2026-12-03",
       "sourceUnits": 76,
@@ -32556,7 +32555,7 @@
       "note": "Condition Sold/Locked önceliğiyle 4 erişilebilir sekme kontrol edildi; değişiklik yok. ORION sekmesi yok, 22 kayıt korundu."
     },
     "zafidoRefresh": {
-      "checkedAt": "2026-12-03T11:32:08Z",
+      "checkedAt": "2026-12-03T12:18:17Z",
       "documentUpdatedAt": "2026-12-03T08:40:53.191Z",
       "sourceDocumentDate": "2026-12-03",
       "sourceUnits": 18,
@@ -32570,7 +32569,7 @@
       "propertyFieldChangeUnits": 0
     },
     "santheosRefresh": {
-      "checkedAt": "2026-12-03T11:32:08Z",
+      "checkedAt": "2026-12-03T12:18:17Z",
       "documentUpdatedAt": "2026-12-02T15:45:41.486Z",
       "sourceDocumentDate": "2026-12-02",
       "sheetsChecked": 23,
@@ -32580,11 +32579,11 @@
         "ST-047 Spat Construction Started 01.11.2026 → 01.12.2026; Delivery değişmedi.",
         "Koordinatsız ST-048 Davaki için Construction Started 01.12.2027 ve Delivery 01.11.2027 eklendi."
       ],
-      "note": "Açık durumu olmayan kayıtlar Check Availability olarak korundu. ST-048 doğrulanmış koordinat olmadığı için eklenmedi; mevcut portföy stok/durum/fiyatları değişmedi.",
+      "note": "23 sekme kontrol edildi; yalnızca video sunum bağlantı başlıkları değişti. Stok, durum ve fiyat değişmedi.",
       "availabilityRule": "Units without an explicit source status remain Check Availability."
     },
     "staticSourceSearch": {
-      "checkedAt": "2026-12-03T11:32:08Z",
+      "checkedAt": "2026-12-03T12:18:17Z",
       "terraceHeights": {
         "latestDocumentDate": "2026-11-05",
         "newerFileFound": false,
