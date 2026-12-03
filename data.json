@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T09:06:18Z",
+  "generatedAt": "2026-12-03T10:27:34Z",
   "sourceSpreadsheet": "PrimeVisa Property Master",
   "unitCount": 968,
   "records": [
@@ -32399,7 +32399,7 @@
     }
   ],
   "audit": {
-    "checkedAt": "2026-12-03T09:06:18Z",
+    "checkedAt": "2026-12-03T10:27:34Z",
     "matchedUnits": 856,
     "missingSourceUnits": 88,
     "staticDocumentUnits": 168,
@@ -32468,7 +32468,7 @@
         "firm": "OIKOS",
         "project": "KNOWLODGE",
         "unitCount": 1,
-        "reason": "Source unit C04 is Available at €291,000, but no verified Map Data coordinate is available; unit not added"
+        "reason": "Source unit C04 is Reserved at €291,000, but no verified Map Data coordinate is available; unit not added"
       },
       {
         "firm": "OIKOS",
@@ -32501,8 +32501,8 @@
       ]
     },
     "oikosRefresh": {
-      "checkedAt": "2026-12-03T09:06:18Z",
-      "documentUpdatedAt": "2026-12-03T09:07:46.104Z",
+      "checkedAt": "2026-12-03T10:27:34Z",
+      "documentUpdatedAt": "2026-12-03T10:26:58.326Z",
       "sourceDocumentDate": "2026-12-03",
       "sourceUnits": 336,
       "matchedUnits": 277,
@@ -32515,18 +32515,20 @@
         "KNOWLODGE": 1,
         "ELIKON": 1
       },
-      "statusChanges": 0,
+      "statusChanges": 1,
       "priceChanges": 0,
-      "changes": [],
+      "changes": [
+        "KNOWLODGE C04 Available → Reserved (doğrulanmış Map Data koordinatı olmadığı için kayıt eklenmedi)"
+      ],
       "coordinateRule": "MERIDIA GRAND ve diğer kaynak-only birimler doğrulanmış Map Data koordinatı gerektirir; koordinat uydurulmadı.",
-      "note": "19 proje sekmesi + _Overrides kontrol edildi; stok, durum ve fiyat değişmedi. KNOWLODGE C04 ve ELIKON D03 doğrulanmış koordinat olmadığı için eklenmedi.",
+      "note": "19 proje sekmesi + _Overrides kontrol edildi. KNOWLODGE C04 Reserved oldu; doğrulanmış Map Data koordinatı bulunmadığından portföye eklenmedi. Mevcut harita kayıtlarında stok veya fiyat değişmedi.",
       "propertyFieldChangeUnits": 0,
       "sourceStatusUpdates": 0
     },
     "shgRefresh": {
-      "checkedAt": "2026-12-03T09:06:18Z",
-      "documentUpdatedAt": "2026-12-02T14:55:22.235Z",
-      "sourceDocumentDate": "2026-12-02",
+      "checkedAt": "2026-12-03T10:27:34Z",
+      "documentUpdatedAt": "2026-12-03T09:29:40.383Z",
+      "sourceDocumentDate": "2026-12-03",
       "matchedUnits": 236,
       "statusChanges": 0,
       "priceChanges": 0,
@@ -32535,7 +32537,7 @@
       "note": "236/236 kaynak ünitesi kontrol edildi; stok, durum ve fiyat değişmedi."
     },
     "hestiaRefresh": {
-      "checkedAt": "2026-12-03T09:06:18Z",
+      "checkedAt": "2026-12-03T10:27:34Z",
       "sourceModifiedAt": "2026-12-03T08:50:11.383Z",
       "sourceDocumentDate": "2026-12-03",
       "sourceUnits": 76,
@@ -32544,33 +32546,27 @@
       "missingProjectSheets": [
         "ORION"
       ],
-      "statusChanges": 1,
+      "statusChanges": 0,
       "priceChanges": 0,
-      "changes": [
-        "PARAGON I E1 Locked → Available"
-      ],
-      "note": "Condition Sold/Locked önceliğiyle 4 erişilebilir sekme kontrol edildi. PARAGON I E1 için Condition boş ve pozitif satış fiyatı bulundu; Available yapıldı. ORION sekmesi yok, 22 kayıt korundu."
+      "changes": [],
+      "note": "Condition Sold/Locked önceliğiyle 4 erişilebilir sekme kontrol edildi; değişiklik yok. ORION sekmesi yok, 22 kayıt korundu."
     },
     "zafidoRefresh": {
-      "checkedAt": "2026-12-03T09:06:18Z",
+      "checkedAt": "2026-12-03T10:27:34Z",
       "documentUpdatedAt": "2026-12-03T08:40:53.191Z",
       "sourceDocumentDate": "2026-12-03",
       "sourceUnits": 18,
       "matchedUnits": 17,
       "preservedMissingSourceUnits": 33,
       "unmappedSourceUnits": 1,
-      "statusChanges": 2,
+      "statusChanges": 0,
       "priceChanges": 0,
-      "changes": [
-        "Navarinou A M5 Available → Reserved",
-        "Navarinou A M6 Available → Reserved",
-        "Navarinou A M1, A M2 ve B 1.3 güncel listede yok; önceki Reserved durumları korundu"
-      ],
-      "note": "250k Threshold listesinde A M5 ve A M6 Reserved oldu. A M1, A M2 ve B 1.3 listeden çıkarıldı; açık müsaitlik kanıtı olmadığından eski Reserved durumları korundu.",
+      "changes": [],
+      "note": "250k Threshold önceki kontrolle aynı; mevcut portföy stok/durum/fiyatları değişmedi.",
       "propertyFieldChangeUnits": 0
     },
     "santheosRefresh": {
-      "checkedAt": "2026-12-03T09:06:18Z",
+      "checkedAt": "2026-12-03T10:27:34Z",
       "documentUpdatedAt": "2026-12-02T15:45:41.486Z",
       "sourceDocumentDate": "2026-12-02",
       "sheetsChecked": 23,
@@ -32584,7 +32580,7 @@
       "availabilityRule": "Units without an explicit source status remain Check Availability."
     },
     "staticSourceSearch": {
-      "checkedAt": "2026-12-03T09:06:18Z",
+      "checkedAt": "2026-12-03T10:27:34Z",
       "terraceHeights": {
         "latestDocumentDate": "2026-11-05",
         "newerFileFound": false,
