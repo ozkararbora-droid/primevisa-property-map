@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T10:27:34Z",
+  "generatedAt": "2026-12-03T11:32:08Z",
   "sourceSpreadsheet": "PrimeVisa Property Master",
   "unitCount": 968,
   "records": [
@@ -871,7 +871,7 @@
       "parking": "No",
       "storage": "",
       "price": 260000,
-      "status": "On Hold",
+      "status": "Reserved",
       "gv": "",
       "delivery": "30.06.2028",
       "deliveryDate": "2028-06-30",
@@ -883,10 +883,10 @@
       "lng": 23.692,
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Gonata%20Stilianou%2016%2C%20Peristeri%20121%2033%2C%20Greece",
       "precision": "Address verified · pin approx",
-      "sourceStatus": "On hold 03/12",
-      "lastCheckedAt": "2026-11-26T11:09:00Z",
-      "sourceDocumentDate": "2026-11-26",
-      "dataNote": "26.11.2026 kaynak kontrolü: On hold 03/12."
+      "sourceStatus": "Reserved",
+      "lastCheckedAt": "2026-12-03T11:32:08Z",
+      "sourceDocumentDate": "2026-12-03",
+      "dataNote": "03.12.2026 kaynak kontrolü: On hold 03/12 → Reserved; satış fiyatı değişmedi."
     },
     {
       "id": "OIKOS|OASIS RESIDENCES|B08",
@@ -31634,9 +31634,10 @@
       "lng": 23.6923717,
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=37.9499522%2C23.6923717",
       "precision": "OIKOS fiyat listesindeki adres pini",
-      "sourceStatus": "On hold 28/11",
-      "lastCheckedAt": "2026-11-26T11:54:55.933Z",
-      "sourceDocumentDate": "2026-11-26"
+      "sourceStatus": "On hold 08/12",
+      "lastCheckedAt": "2026-12-03T11:32:08Z",
+      "sourceDocumentDate": "2026-12-03",
+      "dataNote": "03.12.2026 kaynak kontrolü: On hold tarihi 28/11 → 08/12; satış fiyatı değişmedi."
     },
     {
       "id": "OIKOS|AENAON RESIDENCES|A04",
@@ -31655,7 +31656,7 @@
       "parking": "",
       "storage": "",
       "price": 260000,
-      "status": "On Hold",
+      "status": "Reserved",
       "gv": "",
       "delivery": "31.12.2028",
       "deliveryDate": "2028-12-31",
@@ -31667,9 +31668,10 @@
       "lng": 23.6923717,
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=37.9499522%2C23.6923717",
       "precision": "OIKOS fiyat listesindeki adres pini",
-      "sourceStatus": "On hold 02/12",
-      "lastCheckedAt": "2026-11-26T11:54:55.933Z",
-      "sourceDocumentDate": "2026-11-26"
+      "sourceStatus": "Reserved",
+      "lastCheckedAt": "2026-12-03T11:32:08Z",
+      "sourceDocumentDate": "2026-12-03",
+      "dataNote": "03.12.2026 kaynak kontrolü: On hold 02/12 → Reserved; satış fiyatı değişmedi."
     },
     {
       "id": "OIKOS|AENAON RESIDENCES|A05",
@@ -32399,7 +32401,7 @@
     }
   ],
   "audit": {
-    "checkedAt": "2026-12-03T10:27:34Z",
+    "checkedAt": "2026-12-03T11:32:08Z",
     "matchedUnits": 856,
     "missingSourceUnits": 88,
     "staticDocumentUnits": 168,
@@ -32501,8 +32503,8 @@
       ]
     },
     "oikosRefresh": {
-      "checkedAt": "2026-12-03T10:27:34Z",
-      "documentUpdatedAt": "2026-12-03T10:26:58.326Z",
+      "checkedAt": "2026-12-03T11:32:08Z",
+      "documentUpdatedAt": "2026-12-03T11:27:28.227Z",
       "sourceDocumentDate": "2026-12-03",
       "sourceUnits": 336,
       "matchedUnits": 277,
@@ -32515,18 +32517,20 @@
         "KNOWLODGE": 1,
         "ELIKON": 1
       },
-      "statusChanges": 1,
+      "statusChanges": 3,
       "priceChanges": 0,
       "changes": [
-        "KNOWLODGE C04 Available → Reserved (doğrulanmış Map Data koordinatı olmadığı için kayıt eklenmedi)"
+        "AENAON A03 On hold 28/11 → On hold 08/12",
+        "AENAON A04 On hold 02/12 → Reserved",
+        "OASIS B05 On hold 03/12 → Reserved"
       ],
       "coordinateRule": "MERIDIA GRAND ve diğer kaynak-only birimler doğrulanmış Map Data koordinatı gerektirir; koordinat uydurulmadı.",
-      "note": "19 proje sekmesi + _Overrides kontrol edildi. KNOWLODGE C04 Reserved oldu; doğrulanmış Map Data koordinatı bulunmadığından portföye eklenmedi. Mevcut harita kayıtlarında stok veya fiyat değişmedi.",
+      "note": "19 proje sekmesi + _Overrides kontrol edildi. İki birim Reserved oldu; bir On Hold tarihi güncellendi. Satış fiyatı değişmedi.",
       "propertyFieldChangeUnits": 0,
-      "sourceStatusUpdates": 0
+      "sourceStatusUpdates": 3
     },
     "shgRefresh": {
-      "checkedAt": "2026-12-03T10:27:34Z",
+      "checkedAt": "2026-12-03T11:32:08Z",
       "documentUpdatedAt": "2026-12-03T09:29:40.383Z",
       "sourceDocumentDate": "2026-12-03",
       "matchedUnits": 236,
@@ -32537,7 +32541,7 @@
       "note": "236/236 kaynak ünitesi kontrol edildi; stok, durum ve fiyat değişmedi."
     },
     "hestiaRefresh": {
-      "checkedAt": "2026-12-03T10:27:34Z",
+      "checkedAt": "2026-12-03T11:32:08Z",
       "sourceModifiedAt": "2026-12-03T08:50:11.383Z",
       "sourceDocumentDate": "2026-12-03",
       "sourceUnits": 76,
@@ -32552,7 +32556,7 @@
       "note": "Condition Sold/Locked önceliğiyle 4 erişilebilir sekme kontrol edildi; değişiklik yok. ORION sekmesi yok, 22 kayıt korundu."
     },
     "zafidoRefresh": {
-      "checkedAt": "2026-12-03T10:27:34Z",
+      "checkedAt": "2026-12-03T11:32:08Z",
       "documentUpdatedAt": "2026-12-03T08:40:53.191Z",
       "sourceDocumentDate": "2026-12-03",
       "sourceUnits": 18,
@@ -32566,7 +32570,7 @@
       "propertyFieldChangeUnits": 0
     },
     "santheosRefresh": {
-      "checkedAt": "2026-12-03T10:27:34Z",
+      "checkedAt": "2026-12-03T11:32:08Z",
       "documentUpdatedAt": "2026-12-02T15:45:41.486Z",
       "sourceDocumentDate": "2026-12-02",
       "sheetsChecked": 23,
@@ -32580,7 +32584,7 @@
       "availabilityRule": "Units without an explicit source status remain Check Availability."
     },
     "staticSourceSearch": {
-      "checkedAt": "2026-12-03T10:27:34Z",
+      "checkedAt": "2026-12-03T11:32:08Z",
       "terraceHeights": {
         "latestDocumentDate": "2026-11-05",
         "newerFileFound": false,
@@ -32598,18 +32602,18 @@
       }
     },
     "aenaonImport": {
-      "checkedAt": "2026-12-02T16:20:48Z",
+      "checkedAt": "2026-12-03T11:32:08Z",
       "sourceTab": "https://docs.google.com/spreadsheets/d/1g3NaHSKTJI1pM7Rn-FzlqvkttIRVuJuyHZi7Bhhqf68/edit?gid=565730447#gid=565730447",
-      "sourceDocumentDate": "2026-12-02",
-      "sourceRevisionLabel": "02.12.2026 18:17",
+      "sourceDocumentDate": "2026-12-03",
+      "sourceRevisionLabel": "03.12.2026 13:27",
       "locationSource": "https://maps.app.goo.gl/LhpFKzGad8hFiX1t9",
       "officialProjectPage": "https://www.oikosdevelopments.com/project/aenaon-residences/",
       "project": "AENAON RESIDENCES",
       "unitCount": 24,
       "statuses": {
         "Available": 17,
-        "Reserved": 3,
-        "On Hold": 4,
+        "Reserved": 4,
+        "On Hold": 3,
         "Sold": 0
       },
       "availablePricesEUR": [
