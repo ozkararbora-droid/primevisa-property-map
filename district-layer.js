@@ -2,6 +2,7 @@
 function districtLines(topology) {
   const { scale, translate } = topology.transform;
   const buckets = new Map();
+  const arcs = [];
   for (const arc of topology.arcs) {
     let x = 0;
     let y = 0;
@@ -12,13 +13,14 @@ function districtLines(topology) {
     });
     // Small regional paths let Leaflet skip off-screen boundaries at street zoom.
     const key = Math.floor(line[0][0]) + ',' + Math.floor(line[0][1]);
+    arcs.push(line);
     if (!buckets.has(key)) buckets.set(key, []);
     buckets.get(key).push(line);
   }
-  return [...buckets.values()];
+  return { lines: [...buckets.values()], arcs };
 }
 
-export async function addDistricts(map, control, referenceTiles) {
+export async function addDistricts(map, control, referenceTiles, onGeometry) {
   const response = await fetch('./municipalities-2021.topo.json');
   if (!response.ok) throw new Error('İlçe sınırları yüklenemedi.');
   const topology = await response.json();
@@ -37,7 +39,8 @@ export async function addDistricts(map, control, referenceTiles) {
     attribution: 'İlçe sınırları: <a href="https://www.statistics.gr/digital-cartographical-data" title="ELSTAT 2021 sayım sınırları harita için sadeleştirildi. Latin harfli adlar ELSTAT kayıtlarından uyarlandı. ELSTAT uyarlamadan sorumlu değildir.">ELSTAT 2021</a>'
   });
   const style = { pane: 'districtBorders', interactive: false, smoothFactor: 0.6, dashArray: '6 4', lineCap: 'butt' };
-  for (const lines of districtLines(topology)) {
+  const decoded = districtLines(topology);
+  for (const lines of decoded.lines) {
     L.polyline(lines, { ...style, color: '#172d40', opacity: 0.8 }).addTo(halo);
     L.polyline(lines, { ...style, color: '#fff', opacity: 0.96 }).addTo(borders);
   }
@@ -110,4 +113,5 @@ export async function addDistricts(map, control, referenceTiles) {
   map.on('zoomend', setLineWidths);
   map.on('moveend resize baselayerchange', scheduleNames);
   scheduleNames();
+  onGeometry?.(topology.objects.municipalities.geometries, decoded.arcs);
 }

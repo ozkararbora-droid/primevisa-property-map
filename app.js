@@ -27,10 +27,13 @@ window.pvImageError=el=>{let options;try{options=JSON.parse(el.dataset.images)}c
 const img=(r,view='exterior')=>{const options=imageOptions(r,view);return `<span class="image-frame"><img src="${esc(options[0].url)}" alt="${esc(r.project)} · ${esc(options[0].label)}" data-images="${esc(JSON.stringify(options))}" data-index="0" loading="lazy" referrerpolicy="no-referrer" onerror="window.pvImageError(this)"><span class="image-label">${esc(options[0].label)}</span></span>`},link=(u,t,c='')=>/^https?:\/\//i.test(String(u||''))?`<a class="${c}" href="${esc(u)}" target="_blank" rel="noopener">${t}</a>`:'';
 
 try{
-const [{data:D,notice},projects]=await Promise.all([PVPortfolio.load(),PVPortfolio.images()]);
+const [{data:D,notice},projects,searchTools]=await Promise.all([PVPortfolio.load(),PVPortfolio.images(),import('./search-suggest.js?v=20261203-search').catch(error=>{console.warn('Arama önerileri yüklenemedi.',error);return null})]);
 if(notice){const banner=$('portfolioNotice');banner.textContent=notice;banner.hidden=false;}
 projectImageIndex=new Map(projects.map(p=>[imageKey(p.firm,p.project),p]));
 const rows=(D.records||[]).filter(r=>!(r.price!=null&&String(r.price).trim()!==''&&Number.isFinite(Number(r.price))&&Number(r.price)<250000)),colors=D.firmColors||{},col=f=>colors[f]||'#546E7A';
+const searchIndex=searchTools?.createIndex(rows,D.pois||[]);
+let searchBox=null, searchPick=null, searchPin=null, searchTimer=0;
+const searchFold=searchTools?.fold || norm;
 const map=L.map('map',{minZoom:5,maxZoom:19,preferCanvas:true,zoomControl:false}).setView([37.9838,23.7275],11);
 L.control.zoom({position:'bottomright'}).addTo(map);
 const tileUrl='https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',tileOptions={maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'};
@@ -40,7 +43,12 @@ const satellite=L.tileLayer(satelliteUrl,satelliteOptions);
 const referenceTiles=L.tileLayer('https://services.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Labels &copy; Esri',pane:'overlayPane'});
 const hybrid=L.layerGroup([L.tileLayer(satelliteUrl,satelliteOptions),referenceTiles]).addTo(map);
 const layerControl=L.control.layers({'Uydu':satellite,'Uydu + yer adları':hybrid,'Sokak haritası':osm,'Sade harita':soft},null,{position:'bottomright',collapsed:true}).addTo(map);
-import('./district-layer.js?v=20261203-dashed').then(module=>module.addDistricts(map,layerControl,referenceTiles)).catch(error=>console.warn('İlçe katmanı yüklenemedi.',error));
+import('./district-layer.js?v=20261203-search').then(module=>module.addDistricts(map,layerControl,referenceTiles,(geometries,arcs)=>{
+  if(!searchIndex)return;
+  searchIndex.addMunicipalities(geometries,arcs);
+  searchBox?.refresh();
+  if($('q').value.trim())update();
+})).catch(error=>console.warn('İlçe katmanı yüklenemedi.',error));
 const layerBox=layerControl.getContainer(),layerToggle=layerBox.querySelector('.leaflet-control-layers-toggle');
 layerToggle.title='Harita katmanları';layerToggle.setAttribute('aria-label','Harita katmanlarını aç');
 const layerClose=document.createElement('button');layerClose.type='button';layerClose.className='layer-close';layerClose.textContent='Küçült ×';layerClose.setAttribute('aria-label','Harita katmanlarını küçült');
@@ -98,16 +106,19 @@ function syncFeatured(){
 let bonusAvailable=rows.filter(PVBonus.available);
 function syncBonus(){const button=$('bonusBtn');button.disabled=!bonusAvailable.length;button.classList.toggle('bonus-live',bonusAvailable.length>0);button.setAttribute('aria-pressed',String(bonusOnly));button.title=bonusAvailable.length?bonusAvailable.length+' müsait seçili konut · '+(bonusOnly?'Filtreyi kaldır':'Meridia ve Boulevard evlerini göster'):'Meridia ve Boulevard projelerinde müsait seçili konut bulunmuyor';$('bonusCount').hidden=!bonusAvailable.length;$('bonusCount').textContent=bonusAvailable.length;}
 
-const val=i=>$(i).value.trim(),F=()=>({q:norm(val('q')),min:+val('minP')||null,max:+val('maxP')||null,status:val('status'),firm:val('firm'),minM:+val('minM')||null,maxM:+val('maxM')||null,b:val('beds'),d:val('delivery')}),ok=(r,f)=>{const h=norm(`${r.area} ${r.project} ${r.address} ${r.unit} ${r.firm}`);if(bonusOnly&&!PVBonus.available(r))return 0;if(featuredOnly&&!featuredProject(r))return 0;if(f.q&&!h.includes(f.q))return 0;if(f.min!=null&&(r.price==null||r.price<f.min))return 0;if(f.max!=null&&(r.price==null||r.price>f.max))return 0;if(f.status&&statusGroup(r.status)!==f.status)return 0;if(f.firm&&r.firm!==f.firm)return 0;if(f.minM!=null&&(r.total==null||r.total<f.minM))return 0;if(f.maxM!=null&&(r.total==null||r.total>f.maxM))return 0;if(f.b==='5+'&&!(r.bedrooms>=5))return 0;if(f.b&&f.b!=='5+'&&Number(r.bedrooms)!==Number(f.b))return 0;if(f.d&&(!r.deliveryDate||r.deliveryDate>f.d))return 0;if(bounds&&!bounds.contains([r.lat,r.lng]))return 0;return 1};
+const val=i=>$(i).value.trim(),F=()=>({q:searchFold(val('q')),min:+val('minP')||null,max:+val('maxP')||null,status:val('status'),firm:val('firm'),minM:+val('minM')||null,maxM:+val('maxM')||null,b:val('beds'),d:val('delivery')}),ok=(r,f,forSuggestions=false)=>{if(bonusOnly&&!PVBonus.available(r))return 0;if(featuredOnly&&!featuredProject(r))return 0;if(!forSuggestions&&f.q){
+ if(searchPick){if(searchPick.kind!=='poi'&&!searchPick.ids.has(r.id))return 0;}
+ else if(searchIndex?!searchIndex.matches(r,f.q):!norm(`${r.area} ${r.project} ${r.address} ${r.unit} ${r.firm}`).includes(f.q))return 0;
+}if(f.min!=null&&(r.price==null||r.price<f.min))return 0;if(f.max!=null&&(r.price==null||r.price>f.max))return 0;if(f.status&&statusGroup(r.status)!==f.status)return 0;if(f.firm&&r.firm!==f.firm)return 0;if(f.minM!=null&&(r.total==null||r.total<f.minM))return 0;if(f.maxM!=null&&(r.total==null||r.total>f.maxM))return 0;if(f.b==='5+'&&!(r.bedrooms>=5))return 0;if(f.b&&f.b!=='5+'&&Number(r.bedrooms)!==Number(f.b))return 0;if(f.d&&(!r.deliveryDate||r.deliveryDate>f.d))return 0;if(!forSuggestions&&bounds&&!bounds.contains([r.lat,r.lng]))return 0;return 1};
 function cards(a){if(!a.length){$('cards').innerHTML='<div class="empty">Sonuç bulunamadı.</div>';return}const cap=80;$('cards').innerHTML=a.slice(0,cap).map(r=>`<div class="card" tabindex="0" aria-label="Ev detaylarını göster" data-id="${esc(r.id)}"><div class="thumb">${img(r)}</div><div class="card-body"><div class="card-top"><div class="price">${euro(r.price)}</div><span class="pill" style="background:${col(r.firm)}">${esc(r.firm)}</span></div><div class="name">${esc(r.project)} · ${esc(r.unit)}</div><div class="meta">${esc(r.area)} · ${num(r.total)} m²${r.bedrooms!=null?` · ${r.bedrooms} oda`:''}</div>${deliveryBadge(r)}</div>${rentalSummary(r)}${expenseSummary(r)}${PVFavorites.button(r.id)}${sourceInfo(r,{portfolioCard:true})}</div>`).join('')+(a.length>cap?`<div class="empty">İlk ${cap} sonuç gösteriliyor.</div>`:'');document.querySelectorAll('.card').forEach(e=>{e.onkeydown=event=>{if(event.target.closest('[data-favorite], .source-note'))return;if(event.key==='Enter'||event.key===' '){event.preventDefault();e.click()}};e.onclick=event=>{if(event.target.closest('[data-favorite], .source-note'))return;const m=marks.get(e.dataset.id);if(m){map.setView(m.getLatLng(),16);cl.zoomToShowLayer(m,()=>{const r=shown.find(r=>r.id===e.dataset.id);if(r)showDetail(r,m)});if(window.innerWidth<=820){$('side').classList.remove('open');$('filterBtn').setAttribute('aria-expanded','false')}}}})}
 window.addEventListener('pv:favorites',()=>{marks.forEach((m,id)=>{const r=rows.find(r=>r.id===id);if(r){m.setIcon(icon(r.firm,id));if(id===selectedId)m.getElement()?.classList.add('selected-marker')}});cl.refreshClusters()});
 const applyMasterStock=units=>{
  const count=PVPortfolio.applyStatuses(D.records,units);
  bonusAvailable=rows.filter(PVBonus.available);
- update();
+ update();searchBox?.refresh();
  return count;
 };
-function update(){poiGuide?.close();syncBonus();syncFeatured();syncBudgetPreset();closeDetail();shown=rows.filter(r=>ok(r,F())).sort((a,b)=>(Number.isFinite(a.price)?a.price:Infinity)-(Number.isFinite(b.price)?b.price:Infinity)||String(a.project||'').localeCompare(String(b.project||''),'tr')||String(a.unit||'').localeCompare(String(b.unit||''),'tr',{numeric:true}));cl.clearLayers();marks.clear();shown.forEach(r=>{const m=L.marker([r.lat,r.lng],{icon:icon(r.firm,r.id),pvId:r.id,pvPrice:r.price,title:r.project+' · '+r.unit}).bindTooltip(tip(r),{className:'pvtip',direction:'top',offset:[0,-20],sticky:true,opacity:1}).on('click',()=>showDetail(r,m));cl.addLayer(m);marks.set(r.id,m)});cards(shown);renderLegend();const advanced=['minM','maxM','beds','delivery'].filter(id=>$(id).value!=='').length;$('advancedCount').textContent=advanced?`(${advanced})`:'';$('cnt').textContent=`${shown.length.toLocaleString('tr-TR')} Konut · ${new Set(shown.map(r=>r.firm+'|'+r.project)).size} Proje`;$('vc').textContent=`${shown.length} sonuç`;const dt=D.generatedAt?new Date(D.generatedAt).toLocaleString('tr-TR',{timeZone:'Europe/Istanbul',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}):'—';$('sum').textContent=`Toplam Portföy: ${rows.length.toLocaleString('tr-TR')} Konut · ${new Set(rows.map(r=>r.firm+'|'+r.project)).size} Proje`;$('sum').title=`${new Set(rows.map(r=>r.firm)).size} firma · Güncelleme: ${dt}`}
+function update(){poiGuide?.close();syncBonus();syncFeatured();syncBudgetPreset();closeDetail();const filters=F();shown=rows.filter(r=>ok(r,filters)).sort((a,b)=>(Number.isFinite(a.price)?a.price:Infinity)-(Number.isFinite(b.price)?b.price:Infinity)||String(a.project||'').localeCompare(String(b.project||''),'tr')||String(a.unit||'').localeCompare(String(b.unit||''),'tr',{numeric:true}));cl.clearLayers();marks.clear();shown.forEach(r=>{const m=L.marker([r.lat,r.lng],{icon:icon(r.firm,r.id),pvId:r.id,pvPrice:r.price,title:r.project+' · '+r.unit}).bindTooltip(tip(r),{className:'pvtip',direction:'top',offset:[0,-20],sticky:true,opacity:1}).on('click',()=>showDetail(r,m));cl.addLayer(m);marks.set(r.id,m)});cards(shown);renderLegend();syncSearchPin();const advanced=['minM','maxM','beds','delivery'].filter(id=>$(id).value!=='').length;$('advancedCount').textContent=advanced?`(${advanced})`:'';$('cnt').textContent=`${shown.length.toLocaleString('tr-TR')} Konut · ${new Set(shown.map(r=>r.firm+'|'+r.project)).size} Proje`;$('vc').textContent=`${shown.length} sonuç`;const dt=D.generatedAt?new Date(D.generatedAt).toLocaleString('tr-TR',{timeZone:'Europe/Istanbul',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}):'—';$('sum').textContent=`Toplam Portföy: ${rows.length.toLocaleString('tr-TR')} Konut · ${new Set(rows.map(r=>r.firm+'|'+r.project)).size} Proje`;$('sum').title=`${new Set(rows.map(r=>r.firm)).size} firma · Güncelleme: ${dt}`}
 const budgetRanges={'250':[250000,250000],'250-270':[250000,270001],'270-300':[270000,300001],'300+':[300000,null]};
 function syncBudgetPreset(){
  const min=$('minP').value,max=$('maxP').value;
@@ -121,10 +132,11 @@ document.querySelectorAll('[data-budget-mode]').forEach(button=>button.addEventL
  $('minP').value=active?'':range[0];$('maxP').value=active?'':range[1]??'';
  update();fit();
 }));
-function fit(){if(!shown.length)return;sup=1;map.fitBounds(L.latLngBounds(shown.map(r=>[r.lat,r.lng])).pad(.08),{maxZoom:14});setTimeout(()=>sup=0,350)}function reset(){bonusOnly=false;featuredOnly=false;['q','minP','maxP','minM','maxM','delivery','mq'].forEach(i=>$(i).value='');$('status').value='Available';$('firm').value='';$('beds').value='';$('advancedFilters').open=false;bounds=null;$('chip').style.display='none';update();sup=1;map.setView([37.9838,23.7275],11);setTimeout(()=>sup=0,300)}
+function fit(){if(!shown.length)return;sup=1;map.fitBounds(L.latLngBounds(shown.map(r=>[r.lat,r.lng])).pad(.08),{maxZoom:14});setTimeout(()=>sup=0,350)}function reset(){clearSearch();bonusOnly=false;featuredOnly=false;['minP','maxP','minM','maxM','delivery'].forEach(i=>$(i).value='');$('status').value='Available';$('firm').value='';$('beds').value='';$('advancedFilters').open=false;bounds=null;$('chip').style.display='none';update();sup=1;map.setView([37.9838,23.7275],11);setTimeout(()=>sup=0,300)}
 $('featuredBtn').onclick=()=>{
  if(featuredOnly){reset();return}
- ['q','minP','maxP','minM','maxM','delivery','mq'].forEach(i=>$(i).value='');
+ clearSearch();
+ ['minP','maxP','minM','maxM','delivery'].forEach(i=>$(i).value='');
  $('status').value='Available';$('firm').value='';$('beds').value='';
  bounds=null;$('chip').style.display='none';$('advancedFilters').open=false;
  bonusOnly=false;featuredOnly=true;update();
@@ -135,7 +147,8 @@ $('featuredBtn').onclick=()=>{
 $('bonusBtn').onclick=()=>{
  if(!bonusAvailable.length)return;
  if(bonusOnly){reset();return}
- ['q','minP','maxP','minM','maxM','delivery','mq'].forEach(i=>$(i).value='');
+ clearSearch();
+ ['minP','maxP','minM','maxM','delivery'].forEach(i=>$(i).value='');
  $('status').value='Available';$('firm').value='OIKOS';$('beds').value='';
  bounds=null;$('chip').style.display='none';
  $('advancedFilters').open=false;featuredOnly=false;bonusOnly=true;update();fit();
@@ -148,7 +161,52 @@ const fullState=active=>{wrap.classList.toggle('is-fullscreen',active);$('full')
 $('full').onclick=async()=>{try{if(wrap.classList.contains('is-fullscreen')){const exit=document.exitFullscreen||document.webkitExitFullscreen;if((document.fullscreenElement||document.webkitFullscreenElement)&&exit)await exit.call(document);fullState(false)}else{fullState(true);const enter=wrap.requestFullscreen||wrap.webkitRequestFullscreen;if(enter)await enter.call(wrap)}}catch{resizeMap()}};
 for(const event of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(event,()=>fullState(!!(document.fullscreenElement||document.webkitFullscreenElement)));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(poiGuide?.close(true))return;if(!$('propertyDetail').hidden){closeDetail(true);return}if(!document.fullscreenElement&&!document.webkitFullscreenElement)fullState(false)}});
-$('mq').oninput=e=>{$('q').value=e.target.value;update()};$('q').oninput=e=>{$('mq').value=e.target.value;update()};document.querySelectorAll('.filters input,.filters select').forEach(e=>e.addEventListener('change',update));map.on('moveend',()=>{if(!sup)$('areaBtn').classList.add('dirty')});update();$('loading')?.remove();setTimeout(()=>map.invalidateSize(),100);
+function removeSearchPin(){if(searchPin){searchPin.remove();searchPin=null;}}
+function syncSearchPin(){
+ if(!searchPick || shown.length || searchPick.kind==='poi'){removeSearchPin();return;}
+ if(searchPin)return;
+ const b=searchPick.mapBox || searchPick.box;
+ const center=searchPick.center || (b && [(b[0]+b[2])/2,(b[1]+b[3])/2]);
+ if(center)searchPin=L.circleMarker(center,{radius:5,color:'#163e62',weight:2,fillColor:'#fff',fillOpacity:1,interactive:false})
+   .bindTooltip(esc(searchPick.label),{permanent:true,direction:'top',offset:[0,-5],className:'pv-search-place-label'}).addTo(map);
+}
+function clearSearch(){
+ clearTimeout(searchTimer);searchBox?.close();removeSearchPin();searchPick=null;
+ $('q').value=$('mq').value='';
+}
+function typeSearch(value){
+ clearTimeout(searchTimer);removeSearchPin();searchPick=null;$('q').value=$('mq').value=value;
+ searchTimer=setTimeout(update,100);
+}
+function chooseSearch(entry){
+ clearTimeout(searchTimer);removeSearchPin();searchPick=entry;
+ $('q').value=$('mq').value=entry.label;
+ // A new destination replaces the previous viewport search; budget and sale filters still apply.
+ bounds=null;$('chip').style.display='none';$('areaBtn').classList.remove('dirty');
+ update();
+ if(entry.kind==='poi'){
+   if(!pOn){pOn=1;pois.addTo(map);$('poiBtn').setAttribute('aria-pressed','true');}
+   map.setView(entry.center,15,{animate:false});
+   const marker=pois.getLayers().find(m=>m.options.pvPoiName===entry.poiName);
+   if(marker){if(poiGuide)marker.fire('click');else marker.openTooltip();}
+ } else {
+   const b=entry.mapBox || entry.box;
+   const extent=shown.length?L.latLngBounds(shown.map(r=>[r.lat,r.lng]))
+     :b?L.latLngBounds([b[0],b[1]],[b[2],b[3]]):null;
+   if(extent?.isValid())map.fitBounds(extent.pad(.10),{maxZoom:entry.kind==='city'?13:entry.kind==='project'||entry.kind==='address'?15:14,animate:false});
+   else if(entry.center)map.setView(entry.center,12,{animate:false});
+ }
+ $('areaBtn').classList.remove('dirty');
+}
+if(searchIndex){
+ searchBox=searchTools.bindSuggestions([$('q'),$('mq')],{
+   suggest(value){const f=F();const eligible=new Set(rows.filter(r=>ok(r,f,true)).map(r=>r.id));return searchIndex.suggest(value,eligible);},
+   onType:typeSearch,onChoose:chooseSearch,onSubmit(){clearTimeout(searchTimer);update();fit();}
+ });
+}else{
+ [$('q'),$('mq')].forEach(input=>input.addEventListener('input',()=>typeSearch(input.value)));
+}
+document.querySelectorAll('.filters input:not(#q),.filters select').forEach(e=>e.addEventListener('change',update));map.on('moveend',()=>{if(!sup)$('areaBtn').classList.add('dirty')});update();$('loading')?.remove();setTimeout(()=>map.invalidateSize(),100);
 window.PVApplyMasterStock=applyMasterStock;
 return applyMasterStock;
 }catch(e){
