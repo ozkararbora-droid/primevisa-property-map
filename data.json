@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T16:20:48Z",
+  "generatedAt": "2026-12-03T09:06:18Z",
   "sourceSpreadsheet": "PrimeVisa Property Master",
   "unitCount": 968,
   "records": [
@@ -9849,16 +9849,16 @@
       "deliveryDate": "2028-12-31",
       "rental": "0.03",
       "source": "https://docs.google.com/spreadsheets/d/1B1Atp8hOrIdgbO3g2njoOBqbtr5np_-gBVEdDI6UffI/edit",
-      "freshness": "🟢 Kaynaktan kontrol edildi",
+      "freshness": "🟡 Güncel kaynakta listelenmedi; önceki Reserved korundu",
       "media": "https://docs.google.com/spreadsheets/d/1B1Atp8hOrIdgbO3g2njoOBqbtr5np_-gBVEdDI6UffI/edit",
       "lat": 38.023,
       "lng": 23.802,
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Navarinou%205%20%26%20Kosti%20Palama%2C%20Chalandri%2C%20Greece",
       "precision": "Intersection verified · pin approx",
-      "sourceStatus": "RESERVED",
-      "lastCheckedAt": "2026-12-02T05:12:03Z",
-      "sourceDocumentDate": "2026-12-01",
-      "dataNote": "02.12.2026 kaynak kontrolü: RESERVED; satış fiyatı değişmedi."
+      "sourceStatus": "Not listed in current source",
+      "lastCheckedAt": "2026-12-03T09:06:18Z",
+      "sourceDocumentDate": "2026-12-03",
+      "dataNote": "03.12.2026 kontrolü: güncel Zafido listesinde yok; önceki Reserved durumu korundu."
     },
     {
       "id": "Zafido|Navarinou 5 & Kosti Palama - CHALANDRI|A M2",
@@ -9883,16 +9883,16 @@
       "deliveryDate": "2028-12-31",
       "rental": "0.03",
       "source": "https://docs.google.com/spreadsheets/d/1B1Atp8hOrIdgbO3g2njoOBqbtr5np_-gBVEdDI6UffI/edit",
-      "freshness": "🟢 Kaynaktan kontrol edildi",
+      "freshness": "🟡 Güncel kaynakta listelenmedi; önceki Reserved korundu",
       "media": "https://docs.google.com/spreadsheets/d/1B1Atp8hOrIdgbO3g2njoOBqbtr5np_-gBVEdDI6UffI/edit",
       "lat": 38.023,
       "lng": 23.802,
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Navarinou%205%20%26%20Kosti%20Palama%2C%20Chalandri%2C%20Greece",
       "precision": "Intersection verified · pin approx",
-      "sourceStatus": "RESERVED",
-      "lastCheckedAt": "2026-12-02T10:36:00Z",
-      "sourceDocumentDate": "2026-12-02",
-      "dataNote": "02.12.2026 kaynak kontrolü: Available → Reserved; satış fiyatı değişmedi."
+      "sourceStatus": "Not listed in current source",
+      "lastCheckedAt": "2026-12-03T09:06:18Z",
+      "sourceDocumentDate": "2026-12-03",
+      "dataNote": "03.12.2026 kontrolü: güncel Zafido listesinde yok; önceki Reserved durumu korundu."
     },
     {
       "id": "Zafido|Navarinou 5 & Kosti Palama - CHALANDRI|A M3",
@@ -9978,7 +9978,7 @@
       "parking": "Yes",
       "storage": "N/A",
       "price": 353000,
-      "status": "Available",
+      "status": "Reserved",
       "gv": "Yes",
       "delivery": "Q4 2028",
       "deliveryDate": "2028-12-31",
@@ -9990,9 +9990,10 @@
       "lng": 23.802,
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Navarinou%205%20%26%20Kosti%20Palama%2C%20Chalandri%2C%20Greece",
       "precision": "Intersection verified · pin approx",
-      "sourceStatus": "Available",
-      "lastCheckedAt": "2026-11-12T08:56:50Z",
-      "sourceDocumentDate": "2026-11-12"
+      "sourceStatus": "RESERVED",
+      "lastCheckedAt": "2026-12-03T09:06:18Z",
+      "sourceDocumentDate": "2026-12-03",
+      "dataNote": "03.12.2026 kaynak kontrolü: Available → Reserved; satış fiyatı değişmedi."
     },
     {
       "id": "Zafido|Navarinou 5 & Kosti Palama - CHALANDRI|A M6",
@@ -10011,7 +10012,7 @@
       "parking": "Yes",
       "storage": "N/A",
       "price": 319000,
-      "status": "Available",
+      "status": "Reserved",
       "gv": "Yes",
       "delivery": "Q4 2028",
       "deliveryDate": "2028-12-31",
@@ -10023,10 +10024,10 @@
       "lng": 23.802,
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Navarinou%205%20%26%20Kosti%20Palama%2C%20Chalandri%2C%20Greece",
       "precision": "Intersection verified · pin approx",
-      "sourceStatus": "Available",
-      "lastCheckedAt": "2026-11-27T07:13:18Z",
-      "sourceDocumentDate": "2026-11-27",
-      "dataNote": "27.11.2026 kaynak kontrolü: Available."
+      "sourceStatus": "RESERVED",
+      "lastCheckedAt": "2026-12-03T09:06:18Z",
+      "sourceDocumentDate": "2026-12-03",
+      "dataNote": "03.12.2026 kaynak kontrolü: Available → Reserved; satış fiyatı değişmedi."
     },
     {
       "id": "Zafido|Navarinou 5 & Kosti Palama - CHALANDRI|A M7",
@@ -10419,15 +10420,16 @@
       "deliveryDate": "2028-12-31",
       "rental": "0.03",
       "source": "https://docs.google.com/spreadsheets/d/1B1Atp8hOrIdgbO3g2njoOBqbtr5np_-gBVEdDI6UffI/edit",
-      "freshness": "🟢 Kaynaktan kontrol edildi",
+      "freshness": "🟡 Güncel kaynakta listelenmedi; önceki Reserved korundu",
       "media": "https://docs.google.com/spreadsheets/d/1B1Atp8hOrIdgbO3g2njoOBqbtr5np_-gBVEdDI6UffI/edit",
       "lat": 38.023,
       "lng": 23.802,
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Navarinou%205%20%26%20Kosti%20Palama%2C%20Chalandri%2C%20Greece",
       "precision": "Intersection verified · pin approx",
-      "sourceStatus": "RESERVED",
-      "lastCheckedAt": "2026-11-12T08:56:50Z",
-      "sourceDocumentDate": "2026-11-12"
+      "sourceStatus": "Not listed in current source",
+      "lastCheckedAt": "2026-12-03T09:06:18Z",
+      "sourceDocumentDate": "2026-12-03",
+      "dataNote": "03.12.2026 kontrolü: güncel Zafido listesinde yok; önceki Reserved durumu korundu."
     },
     {
       "id": "Zafido|Navarinou 5 & Kosti Palama - CHALANDRI|B 1.4",
@@ -15515,7 +15517,7 @@
       "parking": "",
       "storage": "",
       "price": 365000,
-      "status": "Locked",
+      "status": "Available",
       "gv": "",
       "delivery": "31.08.2027",
       "deliveryDate": "2027-08-31",
@@ -15527,10 +15529,10 @@
       "lng": 23.708,
       "mapUrl": "https://maps.app.goo.gl/6kfDWSRTn8SmMWA57",
       "precision": "Address source-verified · pin approx",
-      "sourceStatus": "Locked",
-      "sourceDocumentDate": "2026-11-27",
-      "lastCheckedAt": "2026-11-27T10:47:36Z",
-      "dataNote": "27.11.2026 kaynak kontrolü: Locked; fiyat €365.000."
+      "sourceStatus": "Available (blank Condition; positive sale price)",
+      "sourceDocumentDate": "2026-12-03",
+      "lastCheckedAt": "2026-12-03T09:06:18Z",
+      "dataNote": "03.12.2026 kaynak kontrolü: Condition boş ve pozitif satış fiyatı mevcut; Available."
     },
     {
       "id": "Hestia|DELOS|001",
@@ -32397,9 +32399,9 @@
     }
   ],
   "audit": {
-    "checkedAt": "2026-12-02T16:20:48Z",
-    "matchedUnits": 859,
-    "missingSourceUnits": 85,
+    "checkedAt": "2026-12-03T09:06:18Z",
+    "matchedUnits": 856,
+    "missingSourceUnits": 88,
     "staticDocumentUnits": 168,
     "unmappedProjects": [
       {
@@ -32499,9 +32501,9 @@
       ]
     },
     "oikosRefresh": {
-      "checkedAt": "2026-12-02T16:20:48Z",
-      "documentUpdatedAt": "2026-12-02T16:17:23.026Z",
-      "sourceDocumentDate": "2026-12-02",
+      "checkedAt": "2026-12-03T09:06:18Z",
+      "documentUpdatedAt": "2026-12-03T09:07:46.104Z",
+      "sourceDocumentDate": "2026-12-03",
       "sourceUnits": 336,
       "matchedUnits": 277,
       "preservedMissingSourceUnits": 7,
@@ -32513,18 +32515,16 @@
         "KNOWLODGE": 1,
         "ELIKON": 1
       },
-      "statusChanges": 1,
+      "statusChanges": 0,
       "priceChanges": 0,
-      "changes": [
-        "OASIS RESIDENCES A12 Reserved → Available"
-      ],
+      "changes": [],
       "coordinateRule": "MERIDIA GRAND ve diğer kaynak-only birimler doğrulanmış Map Data koordinatı gerektirir; koordinat uydurulmadı.",
-      "note": "19 proje sekmesi + _Overrides kontrol edildi. OASIS A12 Available oldu; fiyat değişmedi. KNOWLODGE C04 ve ELIKON D03 doğrulanmış koordinat olmadığı için eklenmedi.",
+      "note": "19 proje sekmesi + _Overrides kontrol edildi; stok, durum ve fiyat değişmedi. KNOWLODGE C04 ve ELIKON D03 doğrulanmış koordinat olmadığı için eklenmedi.",
       "propertyFieldChangeUnits": 0,
-      "sourceStatusUpdates": 1
+      "sourceStatusUpdates": 0
     },
     "shgRefresh": {
-      "checkedAt": "2026-12-02T16:20:48Z",
+      "checkedAt": "2026-12-03T09:06:18Z",
       "documentUpdatedAt": "2026-12-02T14:55:22.235Z",
       "sourceDocumentDate": "2026-12-02",
       "matchedUnits": 236,
@@ -32535,36 +32535,42 @@
       "note": "236/236 kaynak ünitesi kontrol edildi; stok, durum ve fiyat değişmedi."
     },
     "hestiaRefresh": {
-      "checkedAt": "2026-12-02T16:20:48Z",
-      "sourceModifiedAt": "2026-12-01T08:49:17.597Z",
-      "sourceDocumentDate": "2026-12-01",
+      "checkedAt": "2026-12-03T09:06:18Z",
+      "sourceModifiedAt": "2026-12-03T08:50:11.383Z",
+      "sourceDocumentDate": "2026-12-03",
       "sourceUnits": 76,
       "matchedUnits": 76,
       "sheetsChecked": 4,
       "missingProjectSheets": [
         "ORION"
       ],
-      "statusChanges": 0,
+      "statusChanges": 1,
       "priceChanges": 0,
-      "changes": [],
-      "note": "Condition Sold/Locked önceliğiyle 4 erişilebilir sekme kontrol edildi; değişiklik yok. ORION sekmesi yok, 22 kayıt korundu."
+      "changes": [
+        "PARAGON I E1 Locked → Available"
+      ],
+      "note": "Condition Sold/Locked önceliğiyle 4 erişilebilir sekme kontrol edildi. PARAGON I E1 için Condition boş ve pozitif satış fiyatı bulundu; Available yapıldı. ORION sekmesi yok, 22 kayıt korundu."
     },
     "zafidoRefresh": {
-      "checkedAt": "2026-12-02T16:20:48Z",
-      "documentUpdatedAt": "2026-12-02T12:53:00.971Z",
-      "sourceDocumentDate": "2026-12-02",
-      "sourceUnits": 21,
-      "matchedUnits": 20,
-      "preservedMissingSourceUnits": 30,
+      "checkedAt": "2026-12-03T09:06:18Z",
+      "documentUpdatedAt": "2026-12-03T08:40:53.191Z",
+      "sourceDocumentDate": "2026-12-03",
+      "sourceUnits": 18,
+      "matchedUnits": 17,
+      "preservedMissingSourceUnits": 33,
       "unmappedSourceUnits": 1,
-      "statusChanges": 0,
+      "statusChanges": 2,
       "priceChanges": 0,
-      "changes": [],
-      "note": "250k Threshold önceki sürümle aynı; mevcut portföy stok/durum/fiyatları değişmedi.",
+      "changes": [
+        "Navarinou A M5 Available → Reserved",
+        "Navarinou A M6 Available → Reserved",
+        "Navarinou A M1, A M2 ve B 1.3 güncel listede yok; önceki Reserved durumları korundu"
+      ],
+      "note": "250k Threshold listesinde A M5 ve A M6 Reserved oldu. A M1, A M2 ve B 1.3 listeden çıkarıldı; açık müsaitlik kanıtı olmadığından eski Reserved durumları korundu.",
       "propertyFieldChangeUnits": 0
     },
     "santheosRefresh": {
-      "checkedAt": "2026-12-02T16:20:48Z",
+      "checkedAt": "2026-12-03T09:06:18Z",
       "documentUpdatedAt": "2026-12-02T15:45:41.486Z",
       "sourceDocumentDate": "2026-12-02",
       "sheetsChecked": 23,
@@ -32578,7 +32584,7 @@
       "availabilityRule": "Units without an explicit source status remain Check Availability."
     },
     "staticSourceSearch": {
-      "checkedAt": "2026-12-02T16:20:48Z",
+      "checkedAt": "2026-12-03T09:06:18Z",
       "terraceHeights": {
         "latestDocumentDate": "2026-11-05",
         "newerFileFound": false,
