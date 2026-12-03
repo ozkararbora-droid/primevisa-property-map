@@ -36,15 +36,15 @@ export async function addDistricts(map, control, referenceTiles) {
   const overlay = L.layerGroup([halo, borders, names], {
     attribution: 'İlçe sınırları: <a href="https://www.statistics.gr/digital-cartographical-data" title="ELSTAT 2021 sayım sınırları harita için sadeleştirildi. Latin harfli adlar ELSTAT kayıtlarından uyarlandı. ELSTAT uyarlamadan sorumlu değildir.">ELSTAT 2021</a>'
   });
-  const style = { pane: 'districtBorders', interactive: false, smoothFactor: 0.6 };
+  const style = { pane: 'districtBorders', interactive: false, smoothFactor: 0.6, dashArray: '6 4', lineCap: 'butt' };
   for (const lines of districtLines(topology)) {
     L.polyline(lines, { ...style, color: '#172d40', opacity: 0.8 }).addTo(halo);
     L.polyline(lines, { ...style, color: '#fff', opacity: 0.96 }).addTo(borders);
   }
   function setLineWidths() {
     const zoom = map.getZoom();
-    const width = zoom <= 6 ? 1 : zoom <= 8 ? 1.6 : zoom <= 10 ? 2.4 : 3.4;
-    halo.eachLayer(line => line.setStyle({ weight: width + (zoom <= 8 ? 1.1 : 2) }));
+    const width = zoom <= 6 ? 0.7 : zoom <= 8 ? 1.12 : zoom <= 10 ? 1.68 : 2.38;
+    halo.eachLayer(line => line.setStyle({ weight: width + (zoom <= 8 ? 0.77 : 1.4) }));
     borders.eachLayer(line => line.setStyle({ weight: width }));
   }
 

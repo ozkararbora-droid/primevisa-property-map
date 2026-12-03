@@ -40,7 +40,7 @@ const satellite=L.tileLayer(satelliteUrl,satelliteOptions);
 const referenceTiles=L.tileLayer('https://services.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Labels &copy; Esri',pane:'overlayPane'});
 const hybrid=L.layerGroup([L.tileLayer(satelliteUrl,satelliteOptions),referenceTiles]).addTo(map);
 const layerControl=L.control.layers({'Uydu':satellite,'Uydu + yer adları':hybrid,'Sokak haritası':osm,'Sade harita':soft},null,{position:'bottomright',collapsed:true}).addTo(map);
-import('./district-layer.js?v=20261203').then(module=>module.addDistricts(map,layerControl,referenceTiles)).catch(error=>console.warn('İlçe katmanı yüklenemedi.',error));
+import('./district-layer.js?v=20261203-dashed').then(module=>module.addDistricts(map,layerControl,referenceTiles)).catch(error=>console.warn('İlçe katmanı yüklenemedi.',error));
 const layerBox=layerControl.getContainer(),layerToggle=layerBox.querySelector('.leaflet-control-layers-toggle');
 layerToggle.title='Harita katmanları';layerToggle.setAttribute('aria-label','Harita katmanlarını aç');
 const layerClose=document.createElement('button');layerClose.type='button';layerClose.className='layer-close';layerClose.textContent='Küçült ×';layerClose.setAttribute('aria-label','Harita katmanlarını küçült');
