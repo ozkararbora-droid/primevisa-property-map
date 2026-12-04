@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T12:08:00Z",
+  "generatedAt": "2026-12-04T13:08:00Z",
   "sourceSpreadsheet": "PrimeVisa Property Master",
   "unitCount": 968,
   "records": [
@@ -8618,7 +8618,7 @@
       "parking": "",
       "storage": "",
       "price": 278000,
-      "status": "Reserved",
+      "status": "Sold",
       "gv": "",
       "delivery": "",
       "deliveryDate": null,
@@ -8630,10 +8630,12 @@
       "lng": 23.8135,
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Eftichias%204%2C%20Kifisia%20141%2021%2C%20Greece",
       "precision": "Address verified · pin approx",
-      "sourceStatus": "Reserved",
-      "lastCheckedAt": "2026-12-02T05:12:03Z",
-      "sourceDocumentDate": "2026-12-02",
-      "dataNote": "02.12.2026 kaynak kontrolü: Reserved; satış fiyatı değişmedi."
+      "sourceStatus": "SOLD",
+      "lastCheckedAt": "2026-12-04T13:08:00Z",
+      "sourceDocumentDate": "2026-12-04",
+      "dataNote": "04.12.2026 16:08 kaynak kontrolü: D04 Reserved → Sold; satış fiyatı €278.000 olarak değişmedi.",
+      "previousStatus": "Reserved",
+      "sourceModifiedAt": "2026-12-04T13:06:36.881Z"
     },
     {
       "id": "OIKOS|KIFISIA SUITES|D05",
@@ -32404,7 +32406,7 @@
     }
   ],
   "audit": {
-    "checkedAt": "2026-12-04T12:08:00Z",
+    "checkedAt": "2026-12-04T13:08:00Z",
     "matchedUnits": 837,
     "missingSourceUnits": 107,
     "staticDocumentUnits": 168,
@@ -32512,8 +32514,8 @@
       ]
     },
     "oikosRefresh": {
-      "checkedAt": "2026-12-04T12:08:00Z",
-      "documentUpdatedAt": "2026-12-04T12:07:00.081Z",
+      "checkedAt": "2026-12-04T13:08:00Z",
+      "documentUpdatedAt": "2026-12-04T13:06:36.881Z",
       "sourceDocumentDate": "2026-12-04",
       "sourceUnits": 317,
       "matchedUnits": 258,
@@ -32526,29 +32528,29 @@
         "KNOWLODGE": 1,
         "ELIKON": 1
       },
-      "statusChanges": 0,
+      "statusChanges": 1,
       "priceChanges": 0,
-      "changes": [],
+      "changes": [
+        "KIFISIA SUITES D04: Reserved → Sold (€278.000)"
+      ],
       "coordinateRule": "MERIDIA GRAND ve diğer kaynak-only birimler doğrulanmış Map Data koordinatı gerektirir; koordinat uydurulmadı.",
-      "note": "20 proje sekmesi + _Overrides kontrol edildi; yalnızca sayfa güncelleme zamanları değişti. Portföy stok, durum ve fiyatları değişmedi.",
+      "note": "20 proje sekmesi + _Overrides önceki tam çalışma kitabıyla ünite bazında karşılaştırıldı. KIFISIA SUITES D04 Sold oldu; fiyat €278.000 olarak değişmedi.",
       "propertyFieldChangeUnits": 0,
-      "sourceStatusUpdates": 20
+      "sourceStatusUpdates": 1
     },
     "shgRefresh": {
-      "checkedAt": "2026-12-04T12:08:00Z",
+      "checkedAt": "2026-12-04T13:08:00Z",
       "documentUpdatedAt": "2026-12-04T10:32:41.837Z",
       "sourceDocumentDate": "2026-12-04",
       "matchedUnits": 236,
-      "statusChanges": 1,
+      "statusChanges": 0,
       "priceChanges": 0,
       "propertyFieldChangeUnits": 0,
-      "changes": [
-        "Elysium Gardens B4: Booked → Available (€288.000)"
-      ],
-      "note": "236/236 kaynak ünitesi kontrol edildi; Elysium Gardens B4 doğrudan List kaynağında Available oldu, fiyat €288.000 olarak değişmedi."
+      "changes": [],
+      "note": "Drive dosya revizyonu 04.12.2026 15:08 tam kontrolünden beri değişmedi; son doğrulanmış 236/236 karşılaştırması korunuyor."
     },
     "hestiaRefresh": {
-      "checkedAt": "2026-12-04T09:25:00Z",
+      "checkedAt": "2026-12-04T13:08:00Z",
       "sourceModifiedAt": "2026-12-04T09:09:40.039Z",
       "sourceDocumentDate": null,
       "sourceUnits": 76,
@@ -32557,43 +32559,39 @@
       "missingProjectSheets": [
         "ORION"
       ],
-      "statusChanges": 1,
+      "statusChanges": 0,
       "priceChanges": 0,
-      "changes": [
-        "DELOS 002: Locked → Available (€250.000)"
-      ],
-      "note": "Condition Sold/Locked önceliğiyle 4 erişilebilir sekme kontrol edildi. DELOS 002 boş Condition ve pozitif satış fiyatı nedeniyle Available oldu. ORION sekmesi yok; 22 kayıt korundu."
+      "changes": [],
+      "note": "Drive dosyası ve MD5 checksum son tam kontrolden beri değişmedi. Dört erişilebilir proje sekmesinin doğrulanmış sonucu korunuyor; ORION kaynakta yok."
     },
     "zafidoRefresh": {
-      "checkedAt": "2026-12-04T09:25:00Z",
+      "checkedAt": "2026-12-04T13:08:00Z",
       "documentUpdatedAt": "2026-12-04T09:24:31.391Z",
       "sourceDocumentDate": "2026-12-04",
       "sourceUnits": 50,
       "matchedUnits": 17,
       "preservedMissingSourceUnits": 33,
       "unmappedSourceUnits": 33,
-      "statusChanges": 1,
+      "statusChanges": 0,
       "priceChanges": 0,
-      "changes": [
-        "Menandrou & Nirvana 6 - Ilioupoli 2.2: Reserved → Available (€272.000)"
-      ],
-      "note": "Menandrou 2.2 Available oldu. Psiloreiti 39 kaynağındaki 33 birim doğrulanmış Map Data koordinatı olmadığı için eklenmedi. Kaynakta görünmeyen Menandrou 3.2 korundu.",
+      "changes": [],
+      "note": "250k Threshold dosya revizyonu son tam kontrolden beri değişmedi; mevcut portföy durum ve fiyatları korunuyor. Psiloreiti 39 koordinatsız olduğu için eklenmedi.",
       "propertyFieldChangeUnits": 0
     },
     "santheosRefresh": {
-      "checkedAt": "2026-12-04T12:08:00Z",
+      "checkedAt": "2026-12-04T13:08:00Z",
       "documentUpdatedAt": "2026-12-04T10:42:02.630Z",
       "sourceDocumentDate": "2026-12-04",
       "sheetsChecked": 23,
       "statusChanges": 0,
       "priceChanges": 0,
       "changes": [],
-      "note": "Available + 22 proje sekmesi kontrol edildi. ST-037 Platonos I-1 ve I-2 fiyatları eklendi; açık müsaitlik durumu ve doğrulanmış Map Data koordinatı olmadığından portföye eklenmedi.",
+      "note": "Available ve proje sekmelerinin dosya revizyonu son tam kontrolden beri değişmedi. Açık kaynak durumu olmayan kayıtlar Check Availability olarak korunuyor.",
       "availabilityRule": "Units without an explicit source status remain Check Availability.",
       "unmappedPriceUpdates": 2
     },
     "staticSourceSearch": {
-      "checkedAt": "2026-12-04T12:08:00Z",
+      "checkedAt": "2026-12-04T13:08:00Z",
       "terraceHeights": {
         "latestDocumentDate": "2026-11-05",
         "newerFileFound": false,
