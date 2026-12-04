@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T09:25:00Z",
+  "generatedAt": "2026-12-04T12:08:00Z",
   "sourceSpreadsheet": "PrimeVisa Property Master",
   "unitCount": 968,
   "records": [
@@ -23662,7 +23662,7 @@
       "parking": "",
       "storage": "",
       "price": 288000,
-      "status": "Booked",
+      "status": "Available",
       "gv": "",
       "delivery": "01.12.2027",
       "deliveryDate": "2027-12-01",
@@ -23674,10 +23674,12 @@
       "lng": 23.6715392,
       "mapUrl": "https://maps.app.goo.gl/JnK1e4HdUJmiX8sn7",
       "precision": "Tam adres pini · Google Maps",
-      "sourceStatus": "[2] Booked",
-      "lastCheckedAt": "2026-11-18T07:41:43Z",
-      "sourceDocumentDate": "2026-11-16",
-      "dataNote": "18.11.2026 kaynak kontrolü: [2] Booked."
+      "sourceStatus": "[1] Available",
+      "lastCheckedAt": "2026-12-04T12:08:00Z",
+      "sourceDocumentDate": "2026-12-04",
+      "dataNote": "04.12.2026 SHG List kontrolü: Elysium Gardens B4 [2] Booked → [1] Available; satış fiyatı €288.000 değişmedi.",
+      "previousStatus": "Booked",
+      "sourceModifiedAt": "2026-12-04T10:32:41.837Z"
     },
     {
       "id": "SHomes / SHG|Elysium Gardens|B5",
@@ -32402,7 +32404,7 @@
     }
   ],
   "audit": {
-    "checkedAt": "2026-12-04T09:25:00Z",
+    "checkedAt": "2026-12-04T12:08:00Z",
     "matchedUnits": 837,
     "missingSourceUnits": 107,
     "staticDocumentUnits": 168,
@@ -32510,8 +32512,8 @@
       ]
     },
     "oikosRefresh": {
-      "checkedAt": "2026-12-04T09:25:00Z",
-      "documentUpdatedAt": "2026-12-04T09:17:03.156Z",
+      "checkedAt": "2026-12-04T12:08:00Z",
+      "documentUpdatedAt": "2026-12-04T12:07:00.081Z",
       "sourceDocumentDate": "2026-12-04",
       "sourceUnits": 317,
       "matchedUnits": 258,
@@ -32528,20 +32530,22 @@
       "priceChanges": 0,
       "changes": [],
       "coordinateRule": "MERIDIA GRAND ve diğer kaynak-only birimler doğrulanmış Map Data koordinatı gerektirir; koordinat uydurulmadı.",
-      "note": "20 proje sekmesi + _Overrides kontrol edildi; yalnızca sayfa güncelleme zamanları değişti. Stok, durum ve fiyat değişmedi; kaynakta görünmeyen portföy kayıtları korundu.",
+      "note": "20 proje sekmesi + _Overrides kontrol edildi; yalnızca sayfa güncelleme zamanları değişti. Portföy stok, durum ve fiyatları değişmedi.",
       "propertyFieldChangeUnits": 0,
       "sourceStatusUpdates": 20
     },
     "shgRefresh": {
-      "checkedAt": "2026-12-04T09:25:00Z",
-      "documentUpdatedAt": "2026-12-03T09:29:40.383Z",
-      "sourceDocumentDate": "2026-12-03",
+      "checkedAt": "2026-12-04T12:08:00Z",
+      "documentUpdatedAt": "2026-12-04T10:32:41.837Z",
+      "sourceDocumentDate": "2026-12-04",
       "matchedUnits": 236,
-      "statusChanges": 0,
+      "statusChanges": 1,
       "priceChanges": 0,
       "propertyFieldChangeUnits": 0,
-      "changes": [],
-      "note": "236/236 kaynak ünitesi kontrol edildi; dosya revizyonu, stok, durum ve fiyat değişmedi."
+      "changes": [
+        "Elysium Gardens B4: Booked → Available (€288.000)"
+      ],
+      "note": "236/236 kaynak ünitesi kontrol edildi; Elysium Gardens B4 doğrudan List kaynağında Available oldu, fiyat €288.000 olarak değişmedi."
     },
     "hestiaRefresh": {
       "checkedAt": "2026-12-04T09:25:00Z",
@@ -32577,18 +32581,19 @@
       "propertyFieldChangeUnits": 0
     },
     "santheosRefresh": {
-      "checkedAt": "2026-12-04T09:25:00Z",
-      "documentUpdatedAt": "2026-12-03T13:57:08.139Z",
-      "sourceDocumentDate": "2026-12-03",
+      "checkedAt": "2026-12-04T12:08:00Z",
+      "documentUpdatedAt": "2026-12-04T10:42:02.630Z",
+      "sourceDocumentDate": "2026-12-04",
       "sheetsChecked": 23,
       "statusChanges": 0,
       "priceChanges": 0,
       "changes": [],
-      "note": "Available + 22 proje sekmesi kontrol edildi; dosya revizyonu, stok, durum ve fiyat değişmedi. Açık durum kanıtı olmayan birimler Check Availability olarak korundu.",
-      "availabilityRule": "Units without an explicit source status remain Check Availability."
+      "note": "Available + 22 proje sekmesi kontrol edildi. ST-037 Platonos I-1 ve I-2 fiyatları eklendi; açık müsaitlik durumu ve doğrulanmış Map Data koordinatı olmadığından portföye eklenmedi.",
+      "availabilityRule": "Units without an explicit source status remain Check Availability.",
+      "unmappedPriceUpdates": 2
     },
     "staticSourceSearch": {
-      "checkedAt": "2026-12-04T09:25:00Z",
+      "checkedAt": "2026-12-04T12:08:00Z",
       "terraceHeights": {
         "latestDocumentDate": "2026-11-05",
         "newerFileFound": false,
