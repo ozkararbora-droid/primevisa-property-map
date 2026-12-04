@@ -31709,9 +31709,10 @@
       "lng": 23.6923717,
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=37.9499522%2C23.6923717",
       "precision": "OIKOS fiyat listesindeki adres pini",
-      "sourceStatus": "On hold 02/12",
-      "lastCheckedAt": "2026-11-26T11:54:55.933Z",
-      "sourceDocumentDate": "2026-11-26"
+      "sourceStatus": "On hold 07/12",
+      "lastCheckedAt": "2026-12-04T19:26:19Z",
+      "sourceDocumentDate": "2026-12-04",
+      "dataNote": "04.12.2026 OIKOS revizyonu: On hold tarihi 02/12 → 07/12 uzatıldı; ana durum On Hold ve satış fiyatı €260.000 değişmedi."
     },
     {
       "id": "OIKOS|AENAON RESIDENCES|A06",
