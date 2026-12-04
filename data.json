@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T12:18:17Z",
+  "generatedAt": "2026-12-04T09:25:00Z",
   "sourceSpreadsheet": "PrimeVisa Property Master",
   "unitCount": 968,
   "records": [
@@ -9121,7 +9121,7 @@
       "parking": "N/A",
       "storage": "N/A",
       "price": 272000,
-      "status": "Reserved",
+      "status": "Available",
       "gv": "Yes",
       "delivery": "Q4 2028",
       "deliveryDate": "2028-12-31",
@@ -9133,10 +9133,10 @@
       "lng": 23.758,
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Menandrou%20%26%20Nirvana%206%2C%20Ilioupoli%2C%20Greece",
       "precision": "Address verified · pin approx",
-      "sourceStatus": "RESERVED",
-      "lastCheckedAt": "2026-12-02T05:12:03Z",
-      "sourceDocumentDate": "2026-12-01",
-      "dataNote": "02.12.2026 kaynak kontrolü: RESERVED; satış fiyatı değişmedi."
+      "sourceStatus": "Available",
+      "lastCheckedAt": "2026-12-04T09:25:00Z",
+      "sourceDocumentDate": "2026-12-04",
+      "dataNote": "04.12.2026 kaynak kontrolü: Available; satış fiyatı €272.000."
     },
     {
       "id": "Zafido|Menandrou & Nirvana 6 - Ilioupoli|3.1",
@@ -15586,7 +15586,7 @@
       "parking": "",
       "storage": "",
       "price": 250000,
-      "status": "Locked",
+      "status": "Available",
       "gv": "",
       "delivery": "31.08.2027",
       "deliveryDate": "2027-08-31",
@@ -15598,9 +15598,9 @@
       "lng": 23.733,
       "mapUrl": "https://maps.app.goo.gl/vTfur1QuMpj2gkSJA",
       "precision": "Address source-verified · pin approx",
-      "sourceStatus": "Locked",
-      "lastCheckedAt": "2026-11-26T11:09:00Z",
-      "dataNote": "26.11.2026 kaynak kontrolü: Locked."
+      "sourceStatus": "Available (blank Condition; positive sale price)",
+      "lastCheckedAt": "2026-12-04T09:25:00Z",
+      "dataNote": "04.12.2026 kaynak kontrolü: Condition boş ve satış fiyatı €250.000; kaynak kuralıyla Available."
     },
     {
       "id": "Hestia|DELOS|003",
@@ -32402,7 +32402,7 @@
     }
   ],
   "audit": {
-    "checkedAt": "2026-12-03T12:18:17Z",
+    "checkedAt": "2026-12-04T09:25:00Z",
     "matchedUnits": 837,
     "missingSourceUnits": 107,
     "staticDocumentUnits": 168,
@@ -32478,6 +32478,12 @@
         "project": "ELIKON",
         "unitCount": 1,
         "reason": "Source unit D03 is Available at €400,000, but no verified Map Data coordinate is available; unit not added"
+      },
+      {
+        "firm": "Zafido",
+        "project": "Psiloreiti 39 - GLYFADA",
+        "unitCount": 33,
+        "reason": "Current source units exist, but no verified Map Data coordinate is available; no units added"
       }
     ],
     "beGreekImport": {
@@ -32504,9 +32510,9 @@
       ]
     },
     "oikosRefresh": {
-      "checkedAt": "2026-12-03T12:18:17Z",
-      "documentUpdatedAt": "2026-12-03T12:17:26.717Z",
-      "sourceDocumentDate": "2026-12-03",
+      "checkedAt": "2026-12-04T09:25:00Z",
+      "documentUpdatedAt": "2026-12-04T09:17:03.156Z",
+      "sourceDocumentDate": "2026-12-04",
       "sourceUnits": 317,
       "matchedUnits": 258,
       "preservedMissingSourceUnits": 26,
@@ -32520,16 +32526,14 @@
       },
       "statusChanges": 0,
       "priceChanges": 0,
-      "changes": [
-        "THE GROVE kaynak listesi 21 birimden 2 birime düştü; eksik portföy kayıtları silinmedi veya Available yapılmadı"
-      ],
+      "changes": [],
       "coordinateRule": "MERIDIA GRAND ve diğer kaynak-only birimler doğrulanmış Map Data koordinatı gerektirir; koordinat uydurulmadı.",
-      "note": "19 proje sekmesi + _Overrides kontrol edildi. THE GROVE sekmesinde yalnızca GF01 ve GF02 kaldı. Güncel listede olmayan 20 portföy kaydının önceki durum ve fiyatları korunup teyit uyarısı eklendi.",
+      "note": "20 proje sekmesi + _Overrides kontrol edildi; yalnızca sayfa güncelleme zamanları değişti. Stok, durum ve fiyat değişmedi; kaynakta görünmeyen portföy kayıtları korundu.",
       "propertyFieldChangeUnits": 0,
       "sourceStatusUpdates": 20
     },
     "shgRefresh": {
-      "checkedAt": "2026-12-03T12:18:17Z",
+      "checkedAt": "2026-12-04T09:25:00Z",
       "documentUpdatedAt": "2026-12-03T09:29:40.383Z",
       "sourceDocumentDate": "2026-12-03",
       "matchedUnits": 236,
@@ -32537,53 +32541,54 @@
       "priceChanges": 0,
       "propertyFieldChangeUnits": 0,
       "changes": [],
-      "note": "236/236 kaynak ünitesi kontrol edildi; stok, durum ve fiyat değişmedi."
+      "note": "236/236 kaynak ünitesi kontrol edildi; dosya revizyonu, stok, durum ve fiyat değişmedi."
     },
     "hestiaRefresh": {
-      "checkedAt": "2026-12-03T12:18:17Z",
-      "sourceModifiedAt": "2026-12-03T08:50:11.383Z",
-      "sourceDocumentDate": "2026-12-03",
+      "checkedAt": "2026-12-04T09:25:00Z",
+      "sourceModifiedAt": "2026-12-04T09:09:40.039Z",
+      "sourceDocumentDate": null,
       "sourceUnits": 76,
       "matchedUnits": 76,
       "sheetsChecked": 4,
       "missingProjectSheets": [
         "ORION"
       ],
-      "statusChanges": 0,
+      "statusChanges": 1,
       "priceChanges": 0,
-      "changes": [],
-      "note": "Condition Sold/Locked önceliğiyle 4 erişilebilir sekme kontrol edildi; değişiklik yok. ORION sekmesi yok, 22 kayıt korundu."
+      "changes": [
+        "DELOS 002: Locked → Available (€250.000)"
+      ],
+      "note": "Condition Sold/Locked önceliğiyle 4 erişilebilir sekme kontrol edildi. DELOS 002 boş Condition ve pozitif satış fiyatı nedeniyle Available oldu. ORION sekmesi yok; 22 kayıt korundu."
     },
     "zafidoRefresh": {
-      "checkedAt": "2026-12-03T12:18:17Z",
-      "documentUpdatedAt": "2026-12-03T08:40:53.191Z",
-      "sourceDocumentDate": "2026-12-03",
-      "sourceUnits": 18,
+      "checkedAt": "2026-12-04T09:25:00Z",
+      "documentUpdatedAt": "2026-12-04T09:24:31.391Z",
+      "sourceDocumentDate": "2026-12-04",
+      "sourceUnits": 50,
       "matchedUnits": 17,
       "preservedMissingSourceUnits": 33,
-      "unmappedSourceUnits": 1,
-      "statusChanges": 0,
+      "unmappedSourceUnits": 33,
+      "statusChanges": 1,
       "priceChanges": 0,
-      "changes": [],
-      "note": "250k Threshold önceki kontrolle aynı; mevcut portföy stok/durum/fiyatları değişmedi.",
+      "changes": [
+        "Menandrou & Nirvana 6 - Ilioupoli 2.2: Reserved → Available (€272.000)"
+      ],
+      "note": "Menandrou 2.2 Available oldu. Psiloreiti 39 kaynağındaki 33 birim doğrulanmış Map Data koordinatı olmadığı için eklenmedi. Kaynakta görünmeyen Menandrou 3.2 korundu.",
       "propertyFieldChangeUnits": 0
     },
     "santheosRefresh": {
-      "checkedAt": "2026-12-03T12:18:17Z",
-      "documentUpdatedAt": "2026-12-02T15:45:41.486Z",
-      "sourceDocumentDate": "2026-12-02",
+      "checkedAt": "2026-12-04T09:25:00Z",
+      "documentUpdatedAt": "2026-12-03T13:57:08.139Z",
+      "sourceDocumentDate": "2026-12-03",
       "sheetsChecked": 23,
       "statusChanges": 0,
       "priceChanges": 0,
-      "changes": [
-        "ST-047 Spat Construction Started 01.11.2026 → 01.12.2026; Delivery değişmedi.",
-        "Koordinatsız ST-048 Davaki için Construction Started 01.12.2027 ve Delivery 01.11.2027 eklendi."
-      ],
-      "note": "23 sekme kontrol edildi; yalnızca video sunum bağlantı başlıkları değişti. Stok, durum ve fiyat değişmedi.",
+      "changes": [],
+      "note": "Available + 22 proje sekmesi kontrol edildi; dosya revizyonu, stok, durum ve fiyat değişmedi. Açık durum kanıtı olmayan birimler Check Availability olarak korundu.",
       "availabilityRule": "Units without an explicit source status remain Check Availability."
     },
     "staticSourceSearch": {
-      "checkedAt": "2026-12-03T12:18:17Z",
+      "checkedAt": "2026-12-04T09:25:00Z",
       "terraceHeights": {
         "latestDocumentDate": "2026-11-05",
         "newerFileFound": false,
