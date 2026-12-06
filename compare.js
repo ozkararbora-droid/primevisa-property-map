@@ -77,9 +77,9 @@ function purchaseCostHeader(r){
  if(estimate){
   const support=estimate.support;
   if(support){
-   prefix='<small>Ödeyeceğiniz'+(support.payableRate?' (%'+support.payableRate+')':'')+':</small> ';
+   prefix='<small>Ödeyeceğiniz gider</small> ';
    amount=costCurrency.format(support.payable);
-   detail='Firma desteği: %'+support.covered+' · Standart gider (%'+maxRate+'): <del>'+costCurrency.format(support.original)+'</del>';
+   detail=esc(support.message)+'<br>Standart gider (%'+maxRate+'): <del>'+costCurrency.format(support.original)+'</del>';
   }else{
    amount=costCurrency.format(estimate.min)+' – '+costCurrency.format(estimate.max);
    detail='Satış bedeli üzerinden %'+minRate+' – %'+maxRate;
