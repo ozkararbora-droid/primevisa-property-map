@@ -87,8 +87,8 @@
   }catch{/* Optional; the UI provides fallback project images. */}
   return [];
  }
- // Check the whole master (including homes outside the presentation budget)
- // before changing a single record or allowing the green "current" state.
+ // These firms publish their own stock. The manual master check covers the other firms.
+ const directStockFirms=new Set(['OIKOS','SHomes / SHG']);
  function applyStatuses(records,units){
   if(!Array.isArray(units)||!units.length)throw Error('Ana tablodan stok listesi alınamadı.');
   const byId=new Map();
@@ -97,11 +97,16 @@
     throw Error('Ana tabloda eksik, tekrarlanan veya tanınmayan durum var. Güncelleme uygulanmadı.');
    byId.set(u.id,u.status);
   }
-  const missing=records.filter(r=>!byId.has(r.id));
+  const masterOwned=records.filter(r=>!directStockFirms.has(r.firm));
+  const directIds=new Set(records.filter(r=>directStockFirms.has(r.firm)).map(r=>r.id));
+  for(const id of byId.keys()){
+   if(directIds.has(id)||directStockFirms.has(id.split('|',1)[0]))byId.delete(id);
+  }
+  const missing=masterOwned.filter(r=>!byId.has(r.id));
   if(missing.length)throw Error(missing.length+' konut ana tabloda bulunamadı. Güncelleme uygulanmadı.');
-  if(byId.size!==records.length)throw Error('Ana tablodaki ve yayımlanan portföydeki konut listeleri farklı. Güncelleme uygulanmadı.');
-  for(const r of records)r.status=byId.get(r.id);
-  return records.length;
+  if(byId.size!==masterOwned.length)throw Error('Ana tablodaki ve yayımlanan portföydeki konut listeleri farklı. Güncelleme uygulanmadı.');
+  for(const r of masterOwned)r.status=byId.get(r.id);
+  return masterOwned.length;
  }
  globalThis.PVPortfolio={load,images,validate,applyStatuses};
 })();

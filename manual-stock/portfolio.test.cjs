@@ -39,3 +39,14 @@ test('a manual check is all-or-nothing, even when one status would change',()=>{
  assert.equal(a.applyStatuses(records,[{id:'A',status:'Sold'},{id:'B',status:'Check'}]),2);
  assert.deepEqual(records.map(r=>r.status),['Sold','Check']);
 });
+
+test('manual master updates preserve the direct price lists and tolerate their independently added units',()=>{
+ const a=api(),records=structuredClone(snapshot.records);
+ const smart={...records[0],id:'SHomes / SHG|Elysium Gardens|D10',firm:'SHomes / SHG',status:'Booked'};
+ const oikos={...records[0],id:'OIKOS|MERIDIA GRAND|A02',firm:'OIKOS',status:'Sold'};
+ records.push(smart,oikos);
+ const units=[{id:'A',status:'Sold'},{id:'B',status:'Reserved'},{id:smart.id,status:'Available'},
+  {id:'OIKOS|Older project|01',status:'Available'}];
+ assert.equal(a.applyStatuses(records,units),2);
+ assert.deepEqual(records.map(r=>r.status),['Sold','Reserved','Booked','Sold']);
+});

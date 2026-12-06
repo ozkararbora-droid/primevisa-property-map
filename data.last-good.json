@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T14:19:00Z",
+  "generatedAt": "2026-12-05T13:27:23Z",
   "sourceSpreadsheet": "PrimeVisa Property Master",
   "unitCount": 968,
   "records": [
@@ -22441,7 +22441,7 @@
       "parking": "",
       "storage": "",
       "price": 275000,
-      "status": "Available",
+      "status": "Booked",
       "gv": "",
       "delivery": "01.03.2028",
       "deliveryDate": "2028-03-01",
@@ -22453,8 +22453,8 @@
       "lng": 23.6715392,
       "mapUrl": "https://maps.app.goo.gl/JnK1e4HdUJmiX8sn7",
       "precision": "Tam adres pini · Google Maps",
-      "sourceStatus": "[1] Available",
-      "lastCheckedAt": "2026-11-12T15:34:02Z",
+      "sourceStatus": "[2] Booked",
+      "lastCheckedAt": "2026-12-05T13:27:23Z",
       "sourceDocumentDate": null
     },
     {
@@ -32409,7 +32409,7 @@
     }
   ],
   "audit": {
-    "checkedAt": "2026-12-04T14:19:00Z",
+    "checkedAt": "2026-12-05T13:27:23Z",
     "matchedUnits": 837,
     "missingSourceUnits": 107,
     "staticDocumentUnits": 168,
@@ -32517,9 +32517,9 @@
       ]
     },
     "oikosRefresh": {
-      "checkedAt": "2026-12-04T14:19:00Z",
-      "documentUpdatedAt": "2026-12-04T14:17:31.096Z",
-      "sourceDocumentDate": "2026-12-04",
+      "checkedAt": "2026-12-05T13:27:23Z",
+      "documentUpdatedAt": "2026-12-05T13:17:02.210Z",
+      "sourceDocumentDate": "2026-12-05",
       "sourceUnits": 317,
       "matchedUnits": 258,
       "preservedMissingSourceUnits": 26,
@@ -32531,29 +32531,29 @@
         "KNOWLODGE": 1,
         "ELIKON": 1
       },
-      "statusChanges": 1,
-      "priceChanges": 0,
-      "changes": [
-        "MERIDIA GF04: On Hold → Available (€250.000)"
-      ],
-      "coordinateRule": "MERIDIA GRAND ve diğer kaynak-only birimler doğrulanmış Map Data koordinatı gerektirir; koordinat uydurulmadı.",
-      "note": "20 proje sekmesi + _Overrides önceki tam çalışma kitabıyla ünite bazında karşılaştırıldı. MERIDIA GF04 doğrudan kaynakta Available oldu; fiyat €250.000 olarak değişmedi.",
-      "propertyFieldChangeUnits": 0,
-      "sourceStatusUpdates": 1
-    },
-    "shgRefresh": {
-      "checkedAt": "2026-12-04T14:19:00Z",
-      "documentUpdatedAt": "2026-12-04T10:32:41.837Z",
-      "sourceDocumentDate": "2026-12-04",
-      "matchedUnits": 236,
       "statusChanges": 0,
       "priceChanges": 0,
-      "propertyFieldChangeUnits": 0,
       "changes": [],
-      "note": "Drive dosya revizyonu son tam 236/236 karşılaştırmadan beri değişmedi; doğrulanmış sonuç korunuyor."
+      "coordinateRule": "MERIDIA GRAND ve diğer kaynak-only birimler doğrulanmış Map Data koordinatı gerektirir; koordinat uydurulmadı.",
+      "note": "20 proje sekmesi + _Overrides önceki tam çalışma kitabıyla hücre bazında karşılaştırıldı. 12 proje sekmesinde yalnızca A6 “last updated” saatleri 15:16–15:17’ye ilerledi; stok, durum, fiyat ve diğer veri hücreleri değişmedi.",
+      "propertyFieldChangeUnits": 0,
+      "sourceStatusUpdates": 0
+    },
+    "shgRefresh": {
+      "checkedAt": "2026-12-05T13:27:23Z",
+      "documentUpdatedAt": "2026-12-05T13:12:40.619Z",
+      "sourceDocumentDate": "2026-12-05",
+      "matchedUnits": 236,
+      "statusChanges": 1,
+      "priceChanges": 0,
+      "propertyFieldChangeUnits": 0,
+      "changes": [
+        "Elysium Gardens MAIS11: Available → Booked (€275.000)"
+      ],
+      "note": "236/236 kaynak ünitesi tam karşılaştırıldı. Elysium Gardens MAIS11 doğrudan kaynakta Booked oldu; fiyat €275.000 değişmedi."
     },
     "hestiaRefresh": {
-      "checkedAt": "2026-12-04T14:19:00Z",
+      "checkedAt": "2026-12-05T13:27:23Z",
       "sourceModifiedAt": "2026-12-04T09:09:40.039Z",
       "sourceDocumentDate": null,
       "sourceUnits": 76,
@@ -32568,7 +32568,7 @@
       "note": "Drive dosyası ve MD5 checksum son tam kontrolden beri değişmedi. Dört erişilebilir proje sekmesinin doğrulanmış sonucu korunuyor; ORION kaynakta yok."
     },
     "zafidoRefresh": {
-      "checkedAt": "2026-12-04T14:19:00Z",
+      "checkedAt": "2026-12-05T13:27:23Z",
       "documentUpdatedAt": "2026-12-04T09:24:31.391Z",
       "sourceDocumentDate": "2026-12-04",
       "sourceUnits": 50,
@@ -32582,7 +32582,7 @@
       "propertyFieldChangeUnits": 0
     },
     "santheosRefresh": {
-      "checkedAt": "2026-12-04T14:19:00Z",
+      "checkedAt": "2026-12-05T13:27:23Z",
       "documentUpdatedAt": "2026-12-04T10:42:02.630Z",
       "sourceDocumentDate": "2026-12-04",
       "sheetsChecked": 23,
@@ -32594,7 +32594,7 @@
       "unmappedPriceUpdates": 2
     },
     "staticSourceSearch": {
-      "checkedAt": "2026-12-04T14:19:00Z",
+      "checkedAt": "2026-12-05T13:27:23Z",
       "terraceHeights": {
         "latestDocumentDate": "2026-11-05",
         "newerFileFound": false,

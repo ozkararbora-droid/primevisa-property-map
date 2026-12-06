@@ -9,7 +9,7 @@
   if(valid(savedEndpoint))endpoint=savedEndpoint;
  }catch{/* Use the default when browser storage is unavailable. */}
  const d=document.createElement('dialog');d.className='stock-check-dialog';d.setAttribute('aria-labelledby','stockDialogTitle');
- d.innerHTML='<h2 id="stockDialogTitle"></h2><label id="stockEndpointLabel">PrimeVisa Property Master için yayımlanan Google Apps Script adresi<input id="stockEndpoint" type="url" placeholder="https://script.google.com/macros/s/…/exec"></label><p id="stockSetupMessage" role="status"></p><button id="stockConnect" type="button"></button> <button id="stockClose" type="button">Kapat</button><p class="stock-note">Bu kontrol ana tabloyu eşleştirir. OIKOS kayıtları kendi fiyat listesinden güncellenir.</p>';
+ d.innerHTML='<h2 id="stockDialogTitle"></h2><label id="stockEndpointLabel">PrimeVisa Property Master için yayımlanan Google Apps Script adresi<input id="stockEndpoint" type="url" placeholder="https://script.google.com/macros/s/…/exec"></label><p id="stockSetupMessage" role="status"></p><button id="stockConnect" type="button"></button> <button id="stockClose" type="button">Kapat</button><p class="stock-note">Bu kontrol ana tabloyu eşleştirir. OIKOS ve SmartHouse kayıtları firmaların kendi fiyat listelerinden güncellenir.</p>';
  document.body.append(d);
  const title=d.querySelector('#stockDialogTitle'),label=d.querySelector('#stockEndpointLabel'),input=d.querySelector('#stockEndpoint'),message=d.querySelector('#stockSetupMessage'),connect=d.querySelector('#stockConnect');
  function openDialog(setup,url,detail=''){
