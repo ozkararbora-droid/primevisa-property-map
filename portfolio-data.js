@@ -18,13 +18,67 @@
   if(!response.ok)throw Error('Portföy alınamadı: '+response.status);
   return validate(await response.json());
  }
- async function load(){
-  try{return {data:await read('data.json'),notice:''}}catch(primaryError){
-   console.warn('Güncel portföy okunamadı.',primaryError);
-   const data=await read('data.last-good.json'),when=new Date(data.generatedAt);
-   const date=Number.isFinite(when.getTime())?when.toLocaleString('tr-TR',{timeZone:'Europe/Istanbul',dateStyle:'short',timeStyle:'short'}):'';
-   return {data,notice:'Son doğrulanmış portföy gösteriliyor'+(date?' · '+date:'')+'.'};
+ const allowedStatuses=new Set(['Available','Reserved','Booked','On Hold','Under Offer','Locked','Sold','Check','Check Availability']);
+ function mergeOikos(data,feed){
+  const {projects,units,updates,projectCount,unitCount,updateCount,checkedAt}=feed;
+  if(!projects||!updates||!Array.isArray(units)||units.length!==unitCount||
+    Object.keys(projects).length!==projectCount||projectCount<1||Object.keys(updates).length!==updateCount||
+    !Number.isFinite(Date.parse(checkedAt)))throw Error('Eksik OIKOS portföyü.');
+  const inGreece=({lat,lng})=>lat>=34&&lat<=42&&lng>=19&&lng<=30;
+  if(Object.values(projects).some(p=>!p||!p.address||!inGreece(p)))throw Error('Geçersiz OIKOS adresi.');
+  const extras=new Map();
+  for(const unit of units){
+   if(unit?.firm!=='OIKOS'||!Object.hasOwn(projects,unit.project)||
+     unit.id!=='OIKOS|'+unit.project+'|'+unit.unit||extras.has(unit.id)||
+     !allowedStatuses.has(unit.status)||!Number.isFinite(unit.price)||unit.price<250000)
+    throw Error('Geçersiz OIKOS konutu.');
+   extras.set(unit.id,unit);
   }
+  for(const [id,update] of Object.entries(updates)){
+   if(!id.startsWith('OIKOS|')||!update||!allowedStatuses.has(update.status)||
+     (update.price!==undefined&&(!Number.isFinite(update.price)||update.price<250000)))
+    throw Error('Geçersiz OIKOS stok güncellemesi.');
+  }
+
+  function merge(record,stock){
+   const place=Object.hasOwn(projects,record.project)?projects[record.project]:null;
+   if(!place)return record;
+   const fresh=stock&&!(Date.parse(record.lastCheckedAt)>Date.parse(checkedAt));
+   if(fresh)return {...record,...place,...stock,lastCheckedAt:checkedAt,locationApproximate:false};
+   return Object.assign(record,place,{source:record.source||place.source,locationApproximate:false});
+  }
+  const records=data.records.map(record=>{
+   if(record.firm!=='OIKOS')return record;
+   const stock=updates[record.id]||extras.get(record.id);
+   extras.delete(record.id);
+   return merge(record,stock);
+  });
+  for(const unit of extras.values())records.push(merge(unit,unit));
+  return validate({...data,records,unitCount:records.length,oikosCheckedAt:checkedAt});
+ }
+ async function load(){
+  let data,notice='';
+  try{
+   data=await read('data.json');
+  }catch(primaryError){
+   console.warn('Güncel portföy okunamadı.',primaryError);
+   data=await read('data.last-good.json');
+   const when=new Date(data.generatedAt);
+   const date=Number.isFinite(when.getTime())?when.toLocaleString('tr-TR',{timeZone:'Europe/Istanbul',dateStyle:'short',timeStyle:'short'}):'';
+   notice='Son doğrulanmış portföy gösteriliyor'+(date?' · '+date:'')+'.';
+  }
+  const masterRecords=data.records;
+  if(masterRecords.some(r=>r.firm==='OIKOS')){
+   try{
+    const result=await fetch('./oikos-stock.json',{cache:'no-store'});
+    if(!result.ok)throw Error('OIKOS verisi alınamadı.');
+    data=mergeOikos(data,await result.json());
+   }catch(error){
+    console.warn(error);
+    notice=[notice,'OIKOS proje güncellemesi alınamadı. Ana portföydeki son kayıtlar gösteriliyor.'].filter(Boolean).join(' ');
+   }
+  }
+  return {data,notice,masterRecords};
  }
  async function images(){
   try{
@@ -36,11 +90,10 @@
  // Check the whole master (including homes outside the presentation budget)
  // before changing a single record or allowing the green "current" state.
  function applyStatuses(records,units){
-  const allowed=new Set(['Available','Reserved','Booked','On Hold','Under Offer','Locked','Sold','Check','Check Availability']);
   if(!Array.isArray(units)||!units.length)throw Error('Ana tablodan stok listesi alınamadı.');
   const byId=new Map();
   for(const u of units){
-   if(!u||typeof u.id!=='string'||!u.id.trim()||byId.has(u.id)||!allowed.has(u.status))
+   if(!u||typeof u.id!=='string'||!u.id.trim()||byId.has(u.id)||!allowedStatuses.has(u.status))
     throw Error('Ana tabloda eksik, tekrarlanan veya tanınmayan durum var. Güncelleme uygulanmadı.');
    byId.set(u.id,u.status);
   }

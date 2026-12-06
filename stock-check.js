@@ -9,7 +9,7 @@
   if(valid(savedEndpoint))endpoint=savedEndpoint;
  }catch{/* Use the default when browser storage is unavailable. */}
  const d=document.createElement('dialog');d.className='stock-check-dialog';d.setAttribute('aria-labelledby','stockDialogTitle');
- d.innerHTML='<h2 id="stockDialogTitle"></h2><label id="stockEndpointLabel">PrimeVisa Property Master için yayımlanan Google Apps Script adresi<input id="stockEndpoint" type="url" placeholder="https://script.google.com/macros/s/…/exec"></label><p id="stockSetupMessage" role="status"></p><button id="stockConnect" type="button"></button> <button id="stockClose" type="button">Kapat</button><p class="stock-note">Bu kontrol konutların satış durumunu ana tablodan okur.</p>';
+ d.innerHTML='<h2 id="stockDialogTitle"></h2><label id="stockEndpointLabel">PrimeVisa Property Master için yayımlanan Google Apps Script adresi<input id="stockEndpoint" type="url" placeholder="https://script.google.com/macros/s/…/exec"></label><p id="stockSetupMessage" role="status"></p><button id="stockConnect" type="button"></button> <button id="stockClose" type="button">Kapat</button><p class="stock-note">Bu kontrol ana tablodaki konutları eşleştirir. Haritaya ayrıca eklenen proje örnekleri kendi kaynak bağlantısını gösterir.</p>';
  document.body.append(d);
  const title=d.querySelector('#stockDialogTitle'),label=d.querySelector('#stockEndpointLabel'),input=d.querySelector('#stockEndpoint'),message=d.querySelector('#stockSetupMessage'),connect=d.querySelector('#stockConnect');
  function openDialog(setup,url,detail=''){
@@ -40,7 +40,7 @@
    sourceRead=true;
    endpoint=url;try{localStorage.setItem(KEY,url)}catch{}
    const count=applyStock(response.units);
-   b.dataset.state='success';b.textContent='✓ Portföy Güncel';
+   b.dataset.state='success';b.textContent='✓ Ana Tablo Kontrol Edildi';
    b.title=count+' konutun satış durumu ana tabloyla eşleştirildi · '+new Date().toLocaleTimeString('tr-TR',{timeZone:'Europe/Istanbul'})+' · Bu oturum için güncellendi';
   }catch(error){
    b.dataset.state='unavailable';b.textContent='⚠ Kontrol tamamlanamadı';b.title=error.message;
