@@ -61,6 +61,14 @@
     },
     {
       "firm": "OIKOS",
+      "project": "MERIDIA GRAND",
+      "exterior": "assets/projects/oikos-meridia-grand-exterior.webp",
+      "interior": "assets/projects/oikos-meridia-grand-interior.webp",
+      "sourceKind": "company-brochure-render",
+      "interiorKind": "sample-interior"
+    },
+    {
+      "firm": "OIKOS",
       "project": "MERIDIA",
       "exterior": "assets/projects/oikos-meridia-exterior.jpg",
       "source": "https://www.oikosdevelopments.com/wp-content/uploads/2026/06/feature_0-13.jpg",
