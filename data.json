@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T13:38:40Z",
+  "generatedAt": "2026-12-06T15:00:52Z",
   "sourceSpreadsheet": "PrimeVisa Property Master",
   "unitCount": 968,
   "records": [
@@ -24528,7 +24528,7 @@
       "parking": "",
       "storage": "",
       "price": 265000,
-      "status": "Available",
+      "status": "Booked",
       "gv": "",
       "delivery": "01.12.2027",
       "deliveryDate": "2027-12-01",
@@ -24540,9 +24540,9 @@
       "lng": 23.6715392,
       "mapUrl": "https://maps.app.goo.gl/JnK1e4HdUJmiX8sn7",
       "precision": "Tam adres pini · Google Maps",
-      "sourceStatus": "[1] Available",
-      "lastCheckedAt": "2026-11-18T19:12:43Z",
-      "sourceDocumentDate": null,
+      "sourceStatus": "[2] Booked",
+      "lastCheckedAt": "2026-12-06T15:00:52Z",
+      "sourceDocumentDate": "2026-12-06",
       "sourceModifiedAt": "2026-11-18T13:39:42.856Z",
       "dataNote": "18.11.2026 kaynak kontrolü: [1] Available."
     },
@@ -32540,17 +32540,17 @@
       "sourceStatusUpdates": 0
     },
     "shgRefresh": {
-      "checkedAt": "2026-12-06T13:38:40Z",
-      "documentUpdatedAt": "2026-12-05T13:28:29.962Z",
-      "sourceDocumentDate": "2026-12-05",
+      "checkedAt": "2026-12-06T15:00:52Z",
+      "documentUpdatedAt": "2026-12-06T14:50:48.850Z",
+      "sourceDocumentDate": "2026-12-06",
       "matchedUnits": 236,
       "statusChanges": 1,
       "priceChanges": 0,
-      "propertyFieldChangeUnits": 17,
+      "propertyFieldChangeUnits": 0,
       "changes": [
-        "Elysium Gardens D10: Available → Booked (€260.000)"
+        "Elysium Gardens D1: Available → Booked (€265.000)"
       ],
-      "note": "236 SmartHouse konutu proje ve ünite koduyla karşılaştırıldı. 17 konutun alan, banyo veya kat bilgisi düzeltildi."
+      "note": "236 SmartHouse konutu proje ve ünite koduyla karşılaştırıldı."
     },
     "hestiaRefresh": {
       "checkedAt": "2026-12-05T13:27:23Z",

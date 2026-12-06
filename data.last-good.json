@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T13:27:23Z",
+  "generatedAt": "2026-12-06T13:38:40Z",
   "sourceSpreadsheet": "PrimeVisa Property Master",
   "unitCount": 968,
   "records": [
@@ -23034,8 +23034,8 @@
       "bedrooms": 1,
       "bathrooms": 1.5,
       "internal": 56,
-      "outdoor": null,
-      "total": null,
+      "outdoor": 6,
+      "total": 62,
       "parking": "",
       "storage": "",
       "price": 250000,
@@ -23052,8 +23052,8 @@
       "mapUrl": "https://maps.app.goo.gl/JnK1e4HdUJmiX8sn7",
       "precision": "Tam adres pini · Google Maps",
       "sourceStatus": "[1] Available",
-      "lastCheckedAt": "2026-11-12T15:34:02Z",
-      "sourceDocumentDate": null
+      "lastCheckedAt": "2026-12-06T13:38:40Z",
+      "sourceDocumentDate": "2026-12-05"
     },
     {
       "id": "SHomes / SHG|Elysium Gardens|MAIS5",
@@ -23131,7 +23131,7 @@
       "address": "P. Mela 25, Ag. Ioannis Rentis 182 33, Greece",
       "floor": "0-1",
       "bedrooms": 2,
-      "bathrooms": 2,
+      "bathrooms": 1.5,
       "internal": 71,
       "outdoor": null,
       "total": null,
@@ -23151,8 +23151,8 @@
       "mapUrl": "https://maps.app.goo.gl/JnK1e4HdUJmiX8sn7",
       "precision": "Tam adres pini · Google Maps",
       "sourceStatus": "[1] Available",
-      "lastCheckedAt": "2026-11-12T15:34:02Z",
-      "sourceDocumentDate": null
+      "lastCheckedAt": "2026-12-06T13:38:40Z",
+      "sourceDocumentDate": "2026-12-05"
     },
     {
       "id": "SHomes / SHG|Elysium Gardens|MAIS9",
@@ -23199,8 +23199,8 @@
       "bedrooms": 2,
       "bathrooms": 1,
       "internal": 46,
-      "outdoor": null,
-      "total": null,
+      "outdoor": 23,
+      "total": 69,
       "parking": "",
       "storage": "",
       "price": 260000,
@@ -23217,8 +23217,8 @@
       "mapUrl": "https://maps.app.goo.gl/JnK1e4HdUJmiX8sn7",
       "precision": "Tam adres pini · Google Maps",
       "sourceStatus": "[1] Available",
-      "lastCheckedAt": "2026-11-12T15:34:02Z",
-      "sourceDocumentDate": null
+      "lastCheckedAt": "2026-12-06T13:38:40Z",
+      "sourceDocumentDate": "2026-12-05"
     },
     {
       "id": "SHomes / SHG|Elysium Gardens|G3",
@@ -23397,8 +23397,8 @@
       "bedrooms": 2,
       "bathrooms": 1,
       "internal": 50,
-      "outdoor": null,
-      "total": null,
+      "outdoor": 8,
+      "total": 58,
       "parking": "",
       "storage": "",
       "price": 280000,
@@ -23415,8 +23415,8 @@
       "mapUrl": "https://maps.app.goo.gl/JnK1e4HdUJmiX8sn7",
       "precision": "Tam adres pini · Google Maps",
       "sourceStatus": "[1] Available",
-      "lastCheckedAt": "2026-11-12T15:34:02Z",
-      "sourceDocumentDate": null
+      "lastCheckedAt": "2026-12-06T13:38:40Z",
+      "sourceDocumentDate": "2026-12-05"
     },
     {
       "id": "SHomes / SHG|Elysium Gardens|A3",
@@ -23529,8 +23529,8 @@
       "bedrooms": 2,
       "bathrooms": 1,
       "internal": 43,
-      "outdoor": null,
-      "total": null,
+      "outdoor": 4,
+      "total": 47,
       "parking": "",
       "storage": "",
       "price": 250000,
@@ -23547,8 +23547,8 @@
       "mapUrl": "https://maps.app.goo.gl/JnK1e4HdUJmiX8sn7",
       "precision": "Tam adres pini · Google Maps",
       "sourceStatus": "[1] Available",
-      "lastCheckedAt": "2026-11-12T15:34:02Z",
-      "sourceDocumentDate": null
+      "lastCheckedAt": "2026-12-06T13:38:40Z",
+      "sourceDocumentDate": "2026-12-05"
     },
     {
       "id": "SHomes / SHG|Elysium Gardens|A7",
@@ -23562,8 +23562,8 @@
       "bedrooms": 2,
       "bathrooms": 1,
       "internal": 44,
-      "outdoor": null,
-      "total": null,
+      "outdoor": 4,
+      "total": 48,
       "parking": "",
       "storage": "",
       "price": 252000,
@@ -23580,8 +23580,8 @@
       "mapUrl": "https://maps.app.goo.gl/JnK1e4HdUJmiX8sn7",
       "precision": "Tam adres pini · Google Maps",
       "sourceStatus": "[1] Available",
-      "lastCheckedAt": "2026-11-12T15:34:02Z",
-      "sourceDocumentDate": null
+      "lastCheckedAt": "2026-12-06T13:38:40Z",
+      "sourceDocumentDate": "2026-12-05"
     },
     {
       "id": "SHomes / SHG|Elysium Gardens|A8",
@@ -23730,8 +23730,8 @@
       "bedrooms": 2,
       "bathrooms": 1,
       "internal": 47,
-      "outdoor": null,
-      "total": null,
+      "outdoor": 7,
+      "total": 54,
       "parking": "",
       "storage": "",
       "price": 265000,
@@ -23748,8 +23748,8 @@
       "mapUrl": "https://maps.app.goo.gl/JnK1e4HdUJmiX8sn7",
       "precision": "Tam adres pini · Google Maps",
       "sourceStatus": "[1] Available",
-      "lastCheckedAt": "2026-11-12T15:34:02Z",
-      "sourceDocumentDate": null
+      "lastCheckedAt": "2026-12-06T13:38:40Z",
+      "sourceDocumentDate": "2026-12-05"
     },
     {
       "id": "SHomes / SHG|Elysium Gardens|B7",
@@ -23829,8 +23829,8 @@
       "bedrooms": 2,
       "bathrooms": 1,
       "internal": 44,
-      "outdoor": null,
-      "total": null,
+      "outdoor": 4,
+      "total": 48,
       "parking": "",
       "storage": "",
       "price": 252000,
@@ -23847,8 +23847,8 @@
       "mapUrl": "https://maps.app.goo.gl/JnK1e4HdUJmiX8sn7",
       "precision": "Tam adres pini · Google Maps",
       "sourceStatus": "[1] Available",
-      "lastCheckedAt": "2026-11-12T15:34:02Z",
-      "sourceDocumentDate": null
+      "lastCheckedAt": "2026-12-06T13:38:40Z",
+      "sourceDocumentDate": "2026-12-05"
     },
     {
       "id": "SHomes / SHG|Elysium Gardens|C2",
@@ -24264,7 +24264,7 @@
       "parking": "",
       "storage": "",
       "price": 260000,
-      "status": "Available",
+      "status": "Booked",
       "gv": "",
       "delivery": "01.12.2027",
       "deliveryDate": "2027-12-01",
@@ -24276,9 +24276,9 @@
       "lng": 23.6715392,
       "mapUrl": "https://maps.app.goo.gl/JnK1e4HdUJmiX8sn7",
       "precision": "Tam adres pini · Google Maps",
-      "sourceStatus": "[1] Available",
-      "lastCheckedAt": "2026-11-12T15:34:02Z",
-      "sourceDocumentDate": null
+      "sourceStatus": "[2] Booked",
+      "lastCheckedAt": "2026-12-06T13:38:40Z",
+      "sourceDocumentDate": "2026-12-05"
     },
     {
       "id": "SHomes / SHG|Elysium Gardens|G7",
@@ -24391,8 +24391,8 @@
       "bedrooms": 1,
       "bathrooms": 1.5,
       "internal": 46,
-      "outdoor": null,
-      "total": null,
+      "outdoor": 4,
+      "total": 50,
       "parking": "",
       "storage": "",
       "price": 250000,
@@ -24409,8 +24409,8 @@
       "mapUrl": "https://maps.app.goo.gl/JnK1e4HdUJmiX8sn7",
       "precision": "Tam adres pini · Google Maps",
       "sourceStatus": "[1] Available",
-      "lastCheckedAt": "2026-11-12T15:34:02Z",
-      "sourceDocumentDate": null
+      "lastCheckedAt": "2026-12-06T13:38:40Z",
+      "sourceDocumentDate": "2026-12-05"
     },
     {
       "id": "SHomes / SHG|Elysium Gardens|G2",
@@ -24558,8 +24558,8 @@
       "bedrooms": 2,
       "bathrooms": 1,
       "internal": 42,
-      "outdoor": null,
-      "total": null,
+      "outdoor": 5,
+      "total": 47,
       "parking": "",
       "storage": "",
       "price": 250000,
@@ -24576,8 +24576,8 @@
       "mapUrl": "https://maps.app.goo.gl/JnK1e4HdUJmiX8sn7",
       "precision": "Tam adres pini · Google Maps",
       "sourceStatus": "[2] Booked",
-      "lastCheckedAt": "2026-11-12T15:34:02Z",
-      "sourceDocumentDate": null
+      "lastCheckedAt": "2026-12-06T13:38:40Z",
+      "sourceDocumentDate": "2026-12-05"
     },
     {
       "id": "SHomes / SHG|Elysium Gardens|D4",
@@ -24821,9 +24821,9 @@
       "floor": "0-1",
       "bedrooms": 2,
       "bathrooms": 1.5,
-      "internal": 54,
+      "internal": 56,
       "outdoor": 5,
-      "total": 59,
+      "total": 61,
       "parking": "",
       "storage": "4",
       "price": 270000,
@@ -24840,8 +24840,8 @@
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Damvergi%2024%2C%20Peristeri%2C%20Greece",
       "precision": "Address source-verified · pin approx",
       "sourceStatus": "[1] Available",
-      "lastCheckedAt": "2026-11-12T15:34:02Z",
-      "sourceDocumentDate": null
+      "lastCheckedAt": "2026-12-06T13:38:40Z",
+      "sourceDocumentDate": "2026-12-05"
     },
     {
       "id": "SHomes / SHG|Alētheia Residences|G4",
@@ -25248,7 +25248,7 @@
       "country": "Greece",
       "area": "Egaleo",
       "address": "Isminis 16 Egaleo",
-      "floor": "46024",
+      "floor": "1-2",
       "bedrooms": 1,
       "bathrooms": 1,
       "internal": 40,
@@ -25270,8 +25270,8 @@
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Isminis%2016%2C%20Egaleo%2C%20Greece",
       "precision": "Address source-verified · pin approx",
       "sourceStatus": "[3] Sold",
-      "lastCheckedAt": "2026-11-12T15:34:02Z",
-      "sourceDocumentDate": null
+      "lastCheckedAt": "2026-12-06T13:38:40Z",
+      "sourceDocumentDate": "2026-12-05"
     },
     {
       "id": "SHomes / SHG|ISM - 016|M2",
@@ -25281,7 +25281,7 @@
       "country": "Greece",
       "area": "Egaleo",
       "address": "Isminis 16 Egaleo",
-      "floor": "46024",
+      "floor": "1-2",
       "bedrooms": 1,
       "bathrooms": 1,
       "internal": 42,
@@ -25303,8 +25303,8 @@
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Isminis%2016%2C%20Egaleo%2C%20Greece",
       "precision": "Address source-verified · pin approx",
       "sourceStatus": "[3] Sold",
-      "lastCheckedAt": "2026-11-12T15:34:02Z",
-      "sourceDocumentDate": null
+      "lastCheckedAt": "2026-12-06T13:38:40Z",
+      "sourceDocumentDate": "2026-12-05"
     },
     {
       "id": "SHomes / SHG|ISM - 016|G1",
@@ -29868,7 +29868,7 @@
       "country": "Greece",
       "area": "Peristeri",
       "address": "Amigdaleas 11 Peristeri",
-      "floor": "46024",
+      "floor": "1-2",
       "bedrooms": 1.5,
       "bathrooms": 2,
       "internal": 59,
@@ -29890,8 +29890,8 @@
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Amigdaleas%2011%2C%20Peristeri%2C%20Greece",
       "precision": "Address source-verified · pin approx",
       "sourceStatus": "[3] Sold",
-      "lastCheckedAt": "2026-11-12T15:34:02Z",
-      "sourceDocumentDate": null
+      "lastCheckedAt": "2026-12-06T13:38:40Z",
+      "sourceDocumentDate": "2026-12-05"
     },
     {
       "id": "SHomes / SHG|AMI - 011|2M",
@@ -29901,7 +29901,7 @@
       "country": "Greece",
       "area": "Peristeri",
       "address": "Amigdaleas 11 Peristeri",
-      "floor": "46024",
+      "floor": "1-2",
       "bedrooms": 1.5,
       "bathrooms": 2,
       "internal": 59,
@@ -29923,8 +29923,8 @@
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Amigdaleas%2011%2C%20Peristeri%2C%20Greece",
       "precision": "Address source-verified · pin approx",
       "sourceStatus": "[3] Sold",
-      "lastCheckedAt": "2026-11-12T15:34:02Z",
-      "sourceDocumentDate": null
+      "lastCheckedAt": "2026-12-06T13:38:40Z",
+      "sourceDocumentDate": "2026-12-05"
     },
     {
       "id": "SHomes / SHG|AMI - 011|2B",
@@ -30033,7 +30033,7 @@
       "country": "Greece",
       "area": "Peristeri",
       "address": "Amigdaleas 11 Peristeri",
-      "floor": "46085",
+      "floor": "3-4",
       "bedrooms": 1.5,
       "bathrooms": 2,
       "internal": 59,
@@ -30055,8 +30055,8 @@
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Amigdaleas%2011%2C%20Peristeri%2C%20Greece",
       "precision": "Address source-verified · pin approx",
       "sourceStatus": "[3] Sold",
-      "lastCheckedAt": "2026-11-12T15:34:02Z",
-      "sourceDocumentDate": null
+      "lastCheckedAt": "2026-12-06T13:38:40Z",
+      "sourceDocumentDate": "2026-12-05"
     },
     {
       "id": "SHomes / SHG|AMI - 011|4M",
@@ -30066,7 +30066,7 @@
       "country": "Greece",
       "area": "Peristeri",
       "address": "Amigdaleas 11 Peristeri",
-      "floor": "46085",
+      "floor": "3-4",
       "bedrooms": 1.5,
       "bathrooms": 2,
       "internal": 59,
@@ -30088,8 +30088,8 @@
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Amigdaleas%2011%2C%20Peristeri%2C%20Greece",
       "precision": "Address source-verified · pin approx",
       "sourceStatus": "[3] Sold",
-      "lastCheckedAt": "2026-11-12T15:34:02Z",
-      "sourceDocumentDate": null
+      "lastCheckedAt": "2026-12-06T13:38:40Z",
+      "sourceDocumentDate": "2026-12-05"
     },
     {
       "id": "SHomes / SHG|AMI - 011|5A",
@@ -32540,17 +32540,17 @@
       "sourceStatusUpdates": 0
     },
     "shgRefresh": {
-      "checkedAt": "2026-12-05T13:27:23Z",
-      "documentUpdatedAt": "2026-12-05T13:12:40.619Z",
+      "checkedAt": "2026-12-06T13:38:40Z",
+      "documentUpdatedAt": "2026-12-05T13:28:29.962Z",
       "sourceDocumentDate": "2026-12-05",
       "matchedUnits": 236,
       "statusChanges": 1,
       "priceChanges": 0,
-      "propertyFieldChangeUnits": 0,
+      "propertyFieldChangeUnits": 17,
       "changes": [
-        "Elysium Gardens MAIS11: Available → Booked (€275.000)"
+        "Elysium Gardens D10: Available → Booked (€260.000)"
       ],
-      "note": "236/236 kaynak ünitesi tam karşılaştırıldı. Elysium Gardens MAIS11 doğrudan kaynakta Booked oldu; fiyat €275.000 değişmedi."
+      "note": "236 SmartHouse konutu proje ve ünite koduyla karşılaştırıldı. 17 konutun alan, banyo veya kat bilgisi düzeltildi."
     },
     "hestiaRefresh": {
       "checkedAt": "2026-12-05T13:27:23Z",
