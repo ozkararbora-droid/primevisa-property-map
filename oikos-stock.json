@@ -1,158 +1,225 @@
 {
-  "checkedAt": "2026-12-06T12:14:21Z",
+  "checkedAt": "2026-12-06T12:25:23Z",
   "projectCount": 12,
   "unitCount": 48,
-  "updateCount": 0,
+  "updateCount": 46,
   "projects": {
     "MERIDIA GRAND": {
       "area": "Lefka, Piraeus",
       "address": "Chrysostomou Smyrnis 33, Piraeus",
       "lat": 37.9508083,
       "lng": 23.6678921,
-      "source": "https://yatirim.uk/en/real-estate/meridia-grand/",
-      "locationSource": "https://yatirim.uk/en/real-estate/meridia-grand/",
+      "source": "https://docs.google.com/spreadsheets/d/1g3NaHSKTJI1pM7Rn-FzlqvkttIRVuJuyHZi7Bhhqf68/edit?gid=2086879244#gid=2086879244",
       "precision": "Bina pini",
-      "locationDetails": "Pire’nin Lefka bölgesinde, Yeni Faliro ve limanın arasında. Pin 33 numaralı adresi gösteriyor.",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=37.9508083%2C23.6678921",
-      "visaNote": "250.000 € dönüşüm rotasıyla pazarlanıyor. Ünite bazında kullanım değişikliği ve tapu belgeleri teyit edilmeli.",
-      "visaSource": "https://yatirim.uk/en/meridia-grand-piraeus/"
+      "media": "https://docs.google.com/spreadsheets/d/1g3NaHSKTJI1pM7Rn-FzlqvkttIRVuJuyHZi7Bhhqf68/edit?gid=2086879244#gid=2086879244",
+      "rental": "5 yıl · %3",
+      "delivery": "31.07.2029",
+      "deliveryDate": "2029-07-31",
+      "contractSigning": "",
+      "constructionStart": "2027 4. çeyrek",
+      "rentalStart": "",
+      "rentalEnd": "",
+      "sourceTab": "MERIDIA GRAND"
     },
     "MERIDIA": {
       "area": "Piraeus",
-      "address": "Chrysostomou Smyrnis 32, Piraeus 185 40",
+      "address": "Chrisostomou Smirnis 32, Pireas 185 40",
       "lat": 37.9498837,
       "lng": 23.6548242,
-      "source": "https://www.oikosdevelopments.com/project/meridia/",
-      "locationSource": "https://www.oikosdevelopments.com/project/meridia/",
+      "source": "https://docs.google.com/spreadsheets/d/1g3NaHSKTJI1pM7Rn-FzlqvkttIRVuJuyHZi7Bhhqf68/edit?gid=255690845#gid=255690845",
       "precision": "Bina pini",
-      "locationDetails": "Pire 185 40 posta kodundaki 32 numara. Bina için OIKOS’un proje işareti kullanıldı.",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=37.9498837%2C23.6548242",
-      "visaNote": "250.000 € dönüşüm rotasıyla pazarlanıyor. Ünite bazında kullanım değişikliği ve tapu belgeleri teyit edilmeli.",
-      "visaSource": "https://nebcollection.com/tr/property/n667/"
+      "media": "https://docs.google.com/spreadsheets/d/1g3NaHSKTJI1pM7Rn-FzlqvkttIRVuJuyHZi7Bhhqf68/edit?gid=255690845#gid=255690845",
+      "rental": "5 yıl · %3",
+      "delivery": "31.12.2027",
+      "deliveryDate": "2027-12-31",
+      "contractSigning": "İmzalar başladı",
+      "constructionStart": "2026 4. çeyrek",
+      "rentalStart": "",
+      "rentalEnd": "",
+      "sourceTab": "MERIDIA"
     },
     "OASIS RESIDENCES": {
       "area": "Peristeri",
       "address": "Gonata Stilianou 16, Peristeri 121 33",
       "lat": 38.0106499,
       "lng": 23.7149038,
-      "source": "https://www.oikosdevelopments.com/project/oasis/",
-      "locationSource": "https://www.oikosdevelopments.com/project/oasis/",
+      "source": "https://docs.google.com/spreadsheets/d/1g3NaHSKTJI1pM7Rn-FzlqvkttIRVuJuyHZi7Bhhqf68/edit?gid=1575780266#gid=1575780266",
       "precision": "Bina pini",
-      "locationDetails": "Bournazi’de, Agios Antonios metrosunun kuzeydoğusunda. Pin OIKOS proje haritasından alındı.",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=38.0106499%2C23.7149038",
-      "visaNote": "250.000 € dönüşüm rotasıyla pazarlanıyor. Ünite bazında kullanım değişikliği ve tapu belgeleri teyit edilmeli.",
-      "visaSource": "https://nebcollection.com/tr/property/n665/"
+      "media": "https://docs.google.com/spreadsheets/d/1g3NaHSKTJI1pM7Rn-FzlqvkttIRVuJuyHZi7Bhhqf68/edit?gid=1575780266#gid=1575780266",
+      "rental": "4 yıl · %3",
+      "delivery": "30.06.2028",
+      "deliveryDate": "2028-06-30",
+      "contractSigning": "15.10.2026",
+      "constructionStart": "2027 1. çeyrek",
+      "rentalStart": "",
+      "rentalEnd": "",
+      "sourceTab": "OASIS RESIDENCES"
     },
     "THE GROVE": {
       "area": "Nea Ionia",
       "address": "Sevastias 33, Nea Ionia 142 31",
       "lat": 38.0379856,
       "lng": 23.7467145,
-      "source": "https://www.oikosdevelopments.com/project/the-grove-residences/",
-      "locationSource": "https://www.oikosdevelopments.com/project/the-grove-residences/",
+      "source": "https://docs.google.com/spreadsheets/d/1g3NaHSKTJI1pM7Rn-FzlqvkttIRVuJuyHZi7Bhhqf68/edit?gid=937600748#gid=937600748",
       "precision": "Bina pini",
-      "locationDetails": "Nea Ionia ve Nea Filadelfeia sınırına yakın. Pefkakia istasyonu yaklaşık 300 m kuş uçuşu mesafede.",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=38.0379856%2C23.7467145",
-      "visaNote": "250.000 € dönüşüm rotasıyla pazarlanıyor. Ünite bazında kullanım değişikliği ve tapu belgeleri teyit edilmeli.",
-      "visaSource": "https://nebcollection.com/property/n670/"
+      "media": "https://docs.google.com/spreadsheets/d/1g3NaHSKTJI1pM7Rn-FzlqvkttIRVuJuyHZi7Bhhqf68/edit?gid=937600748#gid=937600748",
+      "rental": "3 yıl · %3",
+      "delivery": "31.12.2028",
+      "deliveryDate": "2028-12-31",
+      "contractSigning": "30.11.2026",
+      "constructionStart": "2027 1. çeyrek",
+      "rentalStart": "",
+      "rentalEnd": "",
+      "sourceTab": "THE GROVE"
     },
     "BOULEVARD": {
       "area": "Kallithea",
-      "address": "Thiseos 218 (Eleftheriou Venizelou), Kallithea 176 75",
+      "address": "Thiseos 218, Kallithea 176 75",
       "lat": 37.9516099,
       "lng": 23.6939042,
-      "source": "https://www.oikosdevelopments.com/project/boulevard/",
-      "locationSource": "https://www.oikosdevelopments.com/project/boulevard/",
+      "source": "https://docs.google.com/spreadsheets/d/1g3NaHSKTJI1pM7Rn-FzlqvkttIRVuJuyHZi7Bhhqf68/edit?gid=1313013139#gid=1313013139",
       "precision": "Bina pini",
-      "locationDetails": "Kallithea’nın ana caddesi üzerinde. Stavros Niarchos Kültür Merkezi yaklaşık 1,3 km kuş uçuşu mesafede.",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=37.9516099%2C23.6939042",
-      "visaNote": "250.000 € dönüşüm rotasıyla pazarlanıyor. Ünite bazında kullanım değişikliği ve tapu belgeleri teyit edilmeli.",
-      "visaSource": "https://nebcollection.com/tr/property/n668/"
+      "media": "https://docs.google.com/spreadsheets/d/1g3NaHSKTJI1pM7Rn-FzlqvkttIRVuJuyHZi7Bhhqf68/edit?gid=1313013139#gid=1313013139",
+      "rental": "4 yıl · %3",
+      "delivery": "31.05.2028",
+      "deliveryDate": "2028-05-31",
+      "contractSigning": "15.09.2026",
+      "constructionStart": "2026 4. çeyrek",
+      "rentalStart": "",
+      "rentalEnd": "",
+      "sourceTab": "BOULEVARD"
     },
     "TRINITY": {
       "area": "Ampelokipoi",
       "address": "Michalakopoulou 174, Athina 115 27",
       "lat": 37.9842102,
       "lng": 23.7640275,
-      "source": "https://www.oikosdevelopments.com/project/trinity/",
-      "locationSource": "https://www.oikosdevelopments.com/project/trinity/",
+      "source": "https://docs.google.com/spreadsheets/d/1g3NaHSKTJI1pM7Rn-FzlqvkttIRVuJuyHZi7Bhhqf68/edit?gid=1053814357#gid=1053814357",
       "precision": "Bina pini",
-      "locationDetails": "Michalakopoulou Caddesi üzerinde, Atina Üniversitesi Tıp Fakültesi yakınında.",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=37.9842102%2C23.7640275",
-      "visaNote": "250.000 € dönüşüm rotasıyla pazarlanıyor. Ünite bazında kullanım değişikliği ve tapu belgeleri teyit edilmeli.",
-      "visaSource": "https://www.avlarealestate.com/greece/en/articles/trinity-a0159-feasibility-report"
+      "media": "https://docs.google.com/spreadsheets/d/1g3NaHSKTJI1pM7Rn-FzlqvkttIRVuJuyHZi7Bhhqf68/edit?gid=1053814357#gid=1053814357",
+      "rental": "3 yıl · %3",
+      "delivery": "30.06.2028",
+      "deliveryDate": "2028-06-30",
+      "contractSigning": "15.11.2026",
+      "constructionStart": "2027 1. çeyrek",
+      "rentalStart": "",
+      "rentalEnd": "",
+      "sourceTab": "TRINITY"
     },
     "AENAON RESIDENCES": {
       "area": "Kallithea",
-      "address": "Eleftheriou Venizelou 275 & Solonos 133, Kallithea 176 74",
+      "address": "Leof. El. Venizelou 275, Kallithea 176 74",
       "lat": 37.9500451,
       "lng": 23.6924917,
-      "source": "https://www.oikosdevelopments.com/project/aenaon-residences/",
-      "locationSource": "https://www.oikosdevelopments.com/project/aenaon-residences/",
+      "source": "https://docs.google.com/spreadsheets/d/1g3NaHSKTJI1pM7Rn-FzlqvkttIRVuJuyHZi7Bhhqf68/edit?gid=565730447#gid=565730447",
       "precision": "Bina pini",
-      "locationDetails": "Venizelou–Solonos köşesinde. Kültür merkezi yaklaşık 1,1 km kuş uçuşu mesafede.",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=37.9500451%2C23.6924917",
-      "visaNote": "250.000 € dönüşüm rotasıyla pazarlanıyor. Ünite bazında kullanım değişikliği ve tapu belgeleri teyit edilmeli.",
-      "visaSource": "https://yatirim.uk/en/aenaon-residences-kallithea-athens/"
+      "media": "https://docs.google.com/spreadsheets/d/1g3NaHSKTJI1pM7Rn-FzlqvkttIRVuJuyHZi7Bhhqf68/edit?gid=565730447#gid=565730447",
+      "rental": "4 yıl · %3",
+      "delivery": "31.12.2028",
+      "deliveryDate": "2028-12-31",
+      "contractSigning": "",
+      "constructionStart": "2027 2. çeyrek",
+      "rentalStart": "",
+      "rentalEnd": "",
+      "sourceTab": "AENAON RESIDENCES"
     },
     "THERMAE VIEW RESIDENCES": {
       "area": "Thessaloniki",
-      "address": "Nikolaou Manou 16, Thessaloniki 546 43",
+      "address": "Nik. Manou 16, Thessaloniki 546 43",
       "lat": 40.6081863,
       "lng": 22.9525031,
-      "source": "https://www.oikosdevelopments.com/project/thermae-view-residences/",
-      "locationSource": "https://www.oikosdevelopments.com/project/thermae-view-residences/",
+      "source": "https://docs.google.com/spreadsheets/d/1g3NaHSKTJI1pM7Rn-FzlqvkttIRVuJuyHZi7Bhhqf68/edit?gid=1607770226#gid=1607770226",
       "precision": "Bina pini",
-      "locationDetails": "Selanik’in Analipsi bölgesinde, sahil bandının güneyinde. Pin OIKOS proje haritasından alındı.",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=40.6081863%2C22.9525031",
-      "visaNote": "250.000 € dönüşüm rotasıyla pazarlanıyor. Ünite bazında kullanım değişikliği ve tapu belgeleri teyit edilmeli.",
-      "visaSource": "https://andenhouse.com/en/greece-conversion-projects-golden-visa-2/"
+      "media": "https://docs.google.com/spreadsheets/d/1g3NaHSKTJI1pM7Rn-FzlqvkttIRVuJuyHZi7Bhhqf68/edit?gid=1607770226#gid=1607770226",
+      "rental": "3 yıl · %3",
+      "delivery": "30.03.2028",
+      "deliveryDate": "2028-03-30",
+      "contractSigning": "15.11.2026",
+      "constructionStart": "2027 1. çeyrek",
+      "rentalStart": "",
+      "rentalEnd": "",
+      "sourceTab": "THERMAE VIEW RESIDENCES"
     },
     "LEVANTE VILLAS": {
       "area": "Skroponeria",
       "address": "Levante Villas, Skroponeria, Halkida",
       "lat": 38.5054674,
       "lng": 23.3793165,
-      "source": "https://www.oikosdevelopments.com/project/levante-villas/",
-      "locationSource": "https://www.oikosdevelopments.com/project/levante-villas/",
+      "source": "https://docs.google.com/spreadsheets/d/1g3NaHSKTJI1pM7Rn-FzlqvkttIRVuJuyHZi7Bhhqf68/edit?gid=228923361#gid=228923361",
       "precision": "OIKOS proje alanı pini",
-      "locationDetails": "Kuzey Euboea Körfezi kıyısında, Halkida’nın batısında. OIKOS proje alanı işaretli. Villa bazında parsel sınırları yayımlanmamış.",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=38.5054674%2C23.3793165",
-      "visaNote": "Standart yatırım rotası için bağımsız tapu ve en az 120 m² ana kullanım alanı teyit edilmeli.",
-      "visaSource": "https://stegasi.gov.gr/programs/afxisi-oriou-elachistis-ependysis-se-akinita-gia-apoktisi-golden-visa/"
+      "media": "https://docs.google.com/spreadsheets/d/1g3NaHSKTJI1pM7Rn-FzlqvkttIRVuJuyHZi7Bhhqf68/edit?gid=228923361#gid=228923361",
+      "rental": "",
+      "delivery": "Sözleşme imzasından sonra 2 yıl içinde",
+      "deliveryDate": "",
+      "contractSigning": "",
+      "constructionStart": "",
+      "rentalStart": "",
+      "rentalEnd": "",
+      "sourceTab": "LEVANTE VILLAS",
+      "propertyManagement": "İlk 3 yıl ücretsiz mülk yönetimi"
     },
     "KIFISIA SUITES": {
       "area": "Kifisia",
       "address": "Eftichias 4, Kifisia 141 21",
       "lat": 38.0659499,
       "lng": 23.7794003,
-      "source": "https://www.oikosdevelopments.com/project/kifisia-suites/",
-      "locationSource": "https://www.oikosdevelopments.com/project/kifisia-suites/",
+      "source": "https://docs.google.com/spreadsheets/d/1g3NaHSKTJI1pM7Rn-FzlqvkttIRVuJuyHZi7Bhhqf68/edit?gid=1966955428#gid=1966955428",
       "precision": "Bina pini",
-      "locationDetails": "Pin Eftichias 4 için yayımlanan OIKOS proje haritasına dayanıyor.",
-      "mapUrl": "https://www.google.com/maps/search/?api=1&query=38.0659499%2C23.7794003"
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=38.0659499%2C23.7794003",
+      "media": "https://docs.google.com/spreadsheets/d/1g3NaHSKTJI1pM7Rn-FzlqvkttIRVuJuyHZi7Bhhqf68/edit?gid=1966955428#gid=1966955428",
+      "rental": "3 yıl · %4",
+      "delivery": "",
+      "deliveryDate": "",
+      "contractSigning": "",
+      "constructionStart": "",
+      "rentalStart": "",
+      "rentalEnd": "",
+      "sourceTab": "KIFISIA SUITES"
     },
     "CELESTIA": {
       "area": "Kallithea",
       "address": "Gripari 73, Kallithea 176 71",
       "lat": 37.9589737,
       "lng": 23.7092728,
-      "source": "https://www.oikosdevelopments.com/project/celestia/",
-      "locationSource": "https://www.oikosdevelopments.com/project/celestia/",
+      "source": "https://docs.google.com/spreadsheets/d/1g3NaHSKTJI1pM7Rn-FzlqvkttIRVuJuyHZi7Bhhqf68/edit?gid=759211457#gid=759211457",
       "precision": "Bina pini",
-      "locationDetails": "Pin Kallithea’daki Gripari 73 adresini gösteriyor.",
-      "mapUrl": "https://www.google.com/maps/search/?api=1&query=37.9589737%2C23.7092728"
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=37.9589737%2C23.7092728",
+      "media": "https://docs.google.com/spreadsheets/d/1g3NaHSKTJI1pM7Rn-FzlqvkttIRVuJuyHZi7Bhhqf68/edit?gid=759211457#gid=759211457",
+      "rental": "3 yıl · %3",
+      "delivery": "31.07.2027",
+      "deliveryDate": "2027-07-31",
+      "contractSigning": "30.09.2026",
+      "constructionStart": "2026 4. çeyrek",
+      "rentalStart": "",
+      "rentalEnd": "",
+      "sourceTab": "CELESTIA"
     },
     "CURVE - PERISTERI": {
       "area": "Ilion",
       "address": "Dionysiou 2, Ilion 131 22",
       "lat": 38.0210961,
       "lng": 23.7117049,
-      "source": "https://www.oikosdevelopments.com/project/curve/",
-      "locationSource": "https://www.oikosdevelopments.com/project/curve/",
+      "source": "https://docs.google.com/spreadsheets/d/1g3NaHSKTJI1pM7Rn-FzlqvkttIRVuJuyHZi7Bhhqf68/edit?gid=728549563#gid=728549563",
       "precision": "Bina pini",
-      "locationDetails": "OIKOS’un kamuya açık proje sayfasındaki Dionysiou 2 adresi Ilion’da.",
-      "mapUrl": "https://www.google.com/maps/search/?api=1&query=38.0210961%2C23.7117049"
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=38.0210961%2C23.7117049",
+      "media": "https://docs.google.com/spreadsheets/d/1g3NaHSKTJI1pM7Rn-FzlqvkttIRVuJuyHZi7Bhhqf68/edit?gid=728549563#gid=728549563",
+      "rental": "3 yıl · %4",
+      "delivery": "",
+      "deliveryDate": "",
+      "contractSigning": "",
+      "constructionStart": "",
+      "rentalStart": "",
+      "rentalEnd": "",
+      "sourceTab": "CURVE - PERISTERI"
     }
   },
   "units": [
@@ -164,8 +231,12 @@
       "status": "Available",
       "price": 290000,
       "sourceDocumentDate": "2026-12-06",
-      "freshness": "OIKOS stok ve fiyat kontrolü",
-      "media": "https://yatirim.uk/en/real-estate/meridia-grand/"
+      "bedrooms": 2,
+      "bathrooms": 1,
+      "internal": 57.83,
+      "total": 76.37,
+      "outdoor": 18.54,
+      "floor": "GF"
     },
     {
       "firm": "OIKOS",
@@ -175,8 +246,12 @@
       "status": "Available",
       "price": 253000,
       "sourceDocumentDate": "2026-12-06",
-      "freshness": "OIKOS stok ve fiyat kontrolü",
-      "media": "https://yatirim.uk/en/real-estate/meridia-grand/"
+      "bedrooms": 1,
+      "bathrooms": 1,
+      "internal": 42.24,
+      "total": 53.58,
+      "outdoor": 11.34,
+      "floor": "GF"
     },
     {
       "firm": "OIKOS",
@@ -186,8 +261,12 @@
       "status": "Available",
       "price": 254000,
       "sourceDocumentDate": "2026-12-06",
-      "freshness": "OIKOS stok ve fiyat kontrolü",
-      "media": "https://yatirim.uk/en/real-estate/meridia-grand/"
+      "bedrooms": 1,
+      "bathrooms": 1,
+      "internal": 42.54,
+      "total": 53.9,
+      "outdoor": 11.36,
+      "floor": "GF"
     },
     {
       "firm": "OIKOS",
@@ -197,16 +276,13 @@
       "status": "Available",
       "price": 251000,
       "sourceDocumentDate": "2026-12-06",
-      "freshness": "OIKOS stok ve fiyat kontrolü",
-      "media": "https://yatirim.uk/en/real-estate/meridia-grand/",
       "country": "Greece",
-      "floor": "GF",
       "bedrooms": 1,
       "bathrooms": 1,
       "internal": 41.42,
       "total": 51.27,
-      "delivery": "31.07.2029",
-      "deliveryDate": "2029-07-31"
+      "outdoor": 9.85,
+      "floor": "GF"
     },
     {
       "firm": "OIKOS",
@@ -216,8 +292,12 @@
       "status": "Available",
       "price": 256000,
       "sourceDocumentDate": "2026-12-06",
-      "freshness": "OIKOS stok ve fiyat kontrolü",
-      "media": "https://yatirim.uk/en/real-estate/meridia-grand/"
+      "bedrooms": 1,
+      "bathrooms": 1,
+      "internal": 42.04,
+      "total": 61.47,
+      "outdoor": 19.43,
+      "floor": "GF"
     },
     {
       "firm": "OIKOS",
@@ -227,8 +307,12 @@
       "status": "Available",
       "price": 253000,
       "sourceDocumentDate": "2026-12-06",
-      "freshness": "OIKOS stok ve fiyat kontrolü",
-      "media": "https://yatirim.uk/en/real-estate/meridia-grand/"
+      "bedrooms": 1,
+      "bathrooms": 1,
+      "internal": 41.8,
+      "total": 61.05,
+      "outdoor": 19.25,
+      "floor": "GF"
     },
     {
       "firm": "OIKOS",
@@ -238,8 +322,12 @@
       "status": "Available",
       "price": 256000,
       "sourceDocumentDate": "2026-12-06",
-      "freshness": "OIKOS stok ve fiyat kontrolü",
-      "media": "https://yatirim.uk/en/real-estate/meridia-grand/"
+      "bedrooms": 1,
+      "bathrooms": 1,
+      "internal": 42,
+      "total": 61.26,
+      "outdoor": 19.26,
+      "floor": "GF"
     },
     {
       "firm": "OIKOS",
@@ -249,8 +337,12 @@
       "status": "Available",
       "price": 258000,
       "sourceDocumentDate": "2026-12-06",
-      "freshness": "OIKOS stok ve fiyat kontrolü",
-      "media": "https://yatirim.uk/en/real-estate/meridia-grand/"
+      "bedrooms": 1,
+      "bathrooms": 1,
+      "internal": 42.58,
+      "total": 60.99,
+      "outdoor": 18.41,
+      "floor": "GF"
     },
     {
       "firm": "OIKOS",
@@ -260,8 +352,12 @@
       "status": "Available",
       "price": 259000,
       "sourceDocumentDate": "2026-12-06",
-      "freshness": "OIKOS stok ve fiyat kontrolü",
-      "media": "https://yatirim.uk/en/real-estate/meridia-grand/"
+      "bedrooms": 1,
+      "bathrooms": 1,
+      "internal": 43.07,
+      "total": 61.48,
+      "outdoor": 18.41,
+      "floor": "GF"
     },
     {
       "firm": "OIKOS",
@@ -271,8 +367,12 @@
       "status": "Available",
       "price": 300000,
       "sourceDocumentDate": "2026-12-06",
-      "freshness": "OIKOS stok ve fiyat kontrolü",
-      "media": "https://yatirim.uk/en/real-estate/meridia-grand/"
+      "bedrooms": 2,
+      "bathrooms": 1,
+      "internal": 54.25,
+      "total": 58.34,
+      "outdoor": 4.09,
+      "floor": "3"
     },
     {
       "firm": "OIKOS",
@@ -282,8 +382,12 @@
       "status": "Reserved",
       "price": 256000,
       "sourceDocumentDate": "2026-12-06",
-      "freshness": "OIKOS stok ve fiyat kontrolü",
-      "media": "https://yatirim.uk/en/real-estate/meridia-grand/"
+      "bedrooms": 1,
+      "bathrooms": 1,
+      "internal": 37.19,
+      "total": 42.15,
+      "outdoor": 4.96,
+      "floor": "3"
     },
     {
       "firm": "OIKOS",
@@ -293,8 +397,12 @@
       "status": "Reserved",
       "price": 258000,
       "sourceDocumentDate": "2026-12-06",
-      "freshness": "OIKOS stok ve fiyat kontrolü",
-      "media": "https://yatirim.uk/en/real-estate/meridia-grand/"
+      "bedrooms": 1,
+      "bathrooms": 1,
+      "internal": 40.66,
+      "total": 51.24,
+      "outdoor": 10.58,
+      "floor": "3"
     },
     {
       "firm": "OIKOS",
@@ -304,8 +412,12 @@
       "status": "Reserved",
       "price": 261000,
       "sourceDocumentDate": "2026-12-06",
-      "freshness": "OIKOS stok ve fiyat kontrolü",
-      "media": "https://yatirim.uk/en/real-estate/meridia-grand/"
+      "bedrooms": 1,
+      "bathrooms": 1,
+      "internal": 41.04,
+      "total": 51.87,
+      "outdoor": 10.83,
+      "floor": "3"
     },
     {
       "firm": "OIKOS",
@@ -315,8 +427,12 @@
       "status": "Available",
       "price": 262000,
       "sourceDocumentDate": "2026-12-06",
-      "freshness": "OIKOS stok ve fiyat kontrolü",
-      "media": "https://yatirim.uk/en/real-estate/meridia-grand/"
+      "bedrooms": 1,
+      "bathrooms": 1,
+      "internal": 41.93,
+      "total": 52.74,
+      "outdoor": 10.81,
+      "floor": "3"
     },
     {
       "firm": "OIKOS",
@@ -326,8 +442,12 @@
       "status": "Available",
       "price": 277000,
       "sourceDocumentDate": "2026-12-06",
-      "freshness": "OIKOS stok ve fiyat kontrolü",
-      "media": "https://yatirim.uk/en/real-estate/meridia-grand/"
+      "bedrooms": 2,
+      "bathrooms": 1,
+      "internal": 50.29,
+      "total": 54.35,
+      "outdoor": 4.06,
+      "floor": "3"
     },
     {
       "firm": "OIKOS",
@@ -337,8 +457,12 @@
       "status": "Reserved",
       "price": 262000,
       "sourceDocumentDate": "2026-12-06",
-      "freshness": "OIKOS stok ve fiyat kontrolü",
-      "media": "https://yatirim.uk/en/real-estate/meridia-grand/"
+      "bedrooms": 1,
+      "bathrooms": 1,
+      "internal": 41.41,
+      "total": 53.11,
+      "outdoor": 11.7,
+      "floor": "3"
     },
     {
       "firm": "OIKOS",
@@ -348,8 +472,12 @@
       "status": "Available",
       "price": 262000,
       "sourceDocumentDate": "2026-12-06",
-      "freshness": "OIKOS stok ve fiyat kontrolü",
-      "media": "https://yatirim.uk/en/real-estate/meridia-grand/"
+      "bedrooms": 1,
+      "bathrooms": 1,
+      "internal": 41.04,
+      "total": 54.67,
+      "outdoor": 13.63,
+      "floor": "3"
     },
     {
       "firm": "OIKOS",
@@ -359,8 +487,12 @@
       "status": "Available",
       "price": 260000,
       "sourceDocumentDate": "2026-12-06",
-      "freshness": "OIKOS stok ve fiyat kontrolü",
-      "media": "https://yatirim.uk/en/real-estate/meridia-grand/"
+      "bedrooms": 1,
+      "bathrooms": 1,
+      "internal": 39.99,
+      "total": 53.29,
+      "outdoor": 13.3,
+      "floor": "3"
     },
     {
       "firm": "OIKOS",
@@ -370,8 +502,12 @@
       "status": "Available",
       "price": 264000,
       "sourceDocumentDate": "2026-12-06",
-      "freshness": "OIKOS stok ve fiyat kontrolü",
-      "media": "https://yatirim.uk/en/real-estate/meridia-grand/"
+      "bedrooms": 1,
+      "bathrooms": 1,
+      "internal": 42.48,
+      "total": 57.73,
+      "outdoor": 15.25,
+      "floor": "3"
     },
     {
       "firm": "OIKOS",
@@ -381,8 +517,12 @@
       "status": "Available",
       "price": 264000,
       "sourceDocumentDate": "2026-12-06",
-      "freshness": "OIKOS stok ve fiyat kontrolü",
-      "media": "https://yatirim.uk/en/real-estate/meridia-grand/"
+      "bedrooms": 1,
+      "bathrooms": 1,
+      "internal": 42.4,
+      "total": 57.46,
+      "outdoor": 15.06,
+      "floor": "3"
     },
     {
       "firm": "OIKOS",
@@ -392,8 +532,12 @@
       "status": "Available",
       "price": 323000,
       "sourceDocumentDate": "2026-12-06",
-      "freshness": "OIKOS stok ve fiyat kontrolü",
-      "media": "https://yatirim.uk/en/real-estate/meridia-grand/"
+      "bedrooms": 2,
+      "bathrooms": 1,
+      "internal": 59.17,
+      "total": 82.51,
+      "outdoor": 23.34,
+      "floor": "3"
     },
     {
       "firm": "OIKOS",
@@ -403,8 +547,12 @@
       "status": "Available",
       "price": 320000,
       "sourceDocumentDate": "2026-12-06",
-      "freshness": "OIKOS stok ve fiyat kontrolü",
-      "media": "https://yatirim.uk/en/real-estate/meridia-grand/"
+      "bedrooms": 2,
+      "bathrooms": 1,
+      "internal": 57.33,
+      "total": 91.58,
+      "outdoor": 34.25,
+      "floor": "3"
     },
     {
       "firm": "OIKOS",
@@ -414,8 +562,12 @@
       "status": "Available",
       "price": 270000,
       "sourceDocumentDate": "2026-12-06",
-      "freshness": "OIKOS stok ve fiyat kontrolü",
-      "media": "https://yatirim.uk/en/real-estate/meridia-grand/"
+      "bedrooms": 1,
+      "bathrooms": 1,
+      "internal": 44.47,
+      "total": 62.12,
+      "outdoor": 17.65,
+      "floor": "3"
     },
     {
       "firm": "OIKOS",
@@ -425,8 +577,12 @@
       "status": "Available",
       "price": 262000,
       "sourceDocumentDate": "2026-12-06",
-      "freshness": "OIKOS stok ve fiyat kontrolü",
-      "media": "https://yatirim.uk/en/real-estate/meridia-grand/"
+      "bedrooms": 1,
+      "bathrooms": 1,
+      "internal": 40.73,
+      "total": 58.67,
+      "outdoor": 17.94,
+      "floor": "3"
     },
     {
       "firm": "OIKOS",
@@ -436,8 +592,12 @@
       "status": "Available",
       "price": 323000,
       "sourceDocumentDate": "2026-12-06",
-      "freshness": "OIKOS stok ve fiyat kontrolü",
-      "media": "https://yatirim.uk/en/real-estate/meridia-grand/"
+      "bedrooms": 2,
+      "bathrooms": 1,
+      "internal": 53.82,
+      "total": 89.3,
+      "outdoor": 35.48,
+      "floor": "3"
     },
     {
       "firm": "OIKOS",
@@ -447,8 +607,12 @@
       "status": "Available",
       "price": 293000,
       "sourceDocumentDate": "2026-12-06",
-      "freshness": "OIKOS stok ve fiyat kontrolü",
-      "media": "https://yatirim.uk/en/real-estate/meridia-grand/"
+      "bedrooms": 2,
+      "bathrooms": 1,
+      "internal": 54.9,
+      "total": 81.21,
+      "outdoor": 26.31,
+      "floor": "3"
     },
     {
       "firm": "OIKOS",
@@ -458,8 +622,12 @@
       "status": "Reserved",
       "price": 264000,
       "sourceDocumentDate": "2026-12-06",
-      "freshness": "OIKOS stok ve fiyat kontrolü",
-      "media": "https://yatirim.uk/en/real-estate/meridia-grand/"
+      "bedrooms": 1,
+      "bathrooms": 1,
+      "internal": 41.92,
+      "total": 55.61,
+      "outdoor": 13.69,
+      "floor": "3"
     },
     {
       "firm": "OIKOS",
@@ -469,8 +637,12 @@
       "status": "Available",
       "price": 264000,
       "sourceDocumentDate": "2026-12-06",
-      "freshness": "OIKOS stok ve fiyat kontrolü",
-      "media": "https://yatirim.uk/en/real-estate/meridia-grand/"
+      "bedrooms": 1,
+      "bathrooms": 1,
+      "internal": 41.95,
+      "total": 56.17,
+      "outdoor": 14.22,
+      "floor": "3"
     },
     {
       "firm": "OIKOS",
@@ -480,8 +652,12 @@
       "status": "Available",
       "price": 264000,
       "sourceDocumentDate": "2026-12-06",
-      "freshness": "OIKOS stok ve fiyat kontrolü",
-      "media": "https://yatirim.uk/en/real-estate/meridia-grand/"
+      "bedrooms": 1,
+      "bathrooms": 1,
+      "internal": 41.95,
+      "total": 55.48,
+      "outdoor": 13.53,
+      "floor": "3"
     },
     {
       "firm": "OIKOS",
@@ -491,8 +667,12 @@
       "status": "Available",
       "price": 264000,
       "sourceDocumentDate": "2026-12-06",
-      "freshness": "OIKOS stok ve fiyat kontrolü",
-      "media": "https://yatirim.uk/en/real-estate/meridia-grand/"
+      "bedrooms": 1,
+      "bathrooms": 1,
+      "internal": 42.23,
+      "total": 55.6,
+      "outdoor": 13.37,
+      "floor": "3"
     },
     {
       "firm": "OIKOS",
@@ -502,8 +682,12 @@
       "status": "Reserved",
       "price": 264000,
       "sourceDocumentDate": "2026-12-06",
-      "freshness": "OIKOS stok ve fiyat kontrolü",
-      "media": "https://yatirim.uk/en/real-estate/meridia-grand/"
+      "bedrooms": 1,
+      "bathrooms": 1,
+      "internal": 41.9,
+      "total": 56.04,
+      "outdoor": 14.14,
+      "floor": "3"
     },
     {
       "firm": "OIKOS",
@@ -513,8 +697,12 @@
       "status": "Available",
       "price": 255000,
       "sourceDocumentDate": "2026-12-06",
-      "freshness": "OIKOS stok ve fiyat kontrolü",
-      "media": "https://yatirim.uk/en/real-estate/meridia-grand/"
+      "bedrooms": 1,
+      "bathrooms": 1,
+      "internal": 31.64,
+      "total": 53.04,
+      "outdoor": 21.4,
+      "floor": "6"
     },
     {
       "firm": "OIKOS",
@@ -524,8 +712,12 @@
       "status": "Available",
       "price": 271000,
       "sourceDocumentDate": "2026-12-06",
-      "freshness": "OIKOS stok ve fiyat kontrolü",
-      "media": "https://yatirim.uk/en/real-estate/meridia-grand/"
+      "bedrooms": 1,
+      "bathrooms": 1,
+      "internal": 40.61,
+      "total": 66.14,
+      "outdoor": 25.53,
+      "floor": "6"
     },
     {
       "firm": "OIKOS",
@@ -535,8 +727,12 @@
       "status": "Available",
       "price": 347000,
       "sourceDocumentDate": "2026-12-06",
-      "freshness": "OIKOS stok ve fiyat kontrolü",
-      "media": "https://yatirim.uk/en/real-estate/meridia-grand/"
+      "bedrooms": 2,
+      "bathrooms": 1,
+      "internal": 60,
+      "total": 105.64,
+      "outdoor": 45.64,
+      "floor": "6"
     },
     {
       "firm": "OIKOS",
@@ -546,8 +742,12 @@
       "status": "Available",
       "price": 347000,
       "sourceDocumentDate": "2026-12-06",
-      "freshness": "OIKOS stok ve fiyat kontrolü",
-      "media": "https://yatirim.uk/en/real-estate/meridia-grand/"
+      "bedrooms": 2,
+      "bathrooms": 1,
+      "internal": 60.86,
+      "total": 212.64,
+      "outdoor": 151.78,
+      "floor": "6"
     },
     {
       "firm": "OIKOS",
@@ -557,8 +757,12 @@
       "status": "Available",
       "price": 333000,
       "sourceDocumentDate": "2026-12-06",
-      "freshness": "OIKOS stok ve fiyat kontrolü",
-      "media": "https://yatirim.uk/en/real-estate/meridia-grand/"
+      "bedrooms": 2,
+      "bathrooms": 1,
+      "internal": 55.52,
+      "total": 72.5,
+      "outdoor": 16.98,
+      "floor": "6"
     },
     {
       "firm": "OIKOS",
@@ -568,8 +772,12 @@
       "status": "Available",
       "price": 276000,
       "sourceDocumentDate": "2026-12-06",
-      "freshness": "OIKOS stok ve fiyat kontrolü",
-      "media": "https://yatirim.uk/en/real-estate/meridia-grand/"
+      "bedrooms": 1,
+      "bathrooms": 1,
+      "internal": 44.48,
+      "total": 58.59,
+      "outdoor": 14.11,
+      "floor": "6"
     },
     {
       "firm": "OIKOS",
@@ -579,8 +787,12 @@
       "status": "Available",
       "price": 276000,
       "sourceDocumentDate": "2026-12-06",
-      "freshness": "OIKOS stok ve fiyat kontrolü",
-      "media": "https://yatirim.uk/en/real-estate/meridia-grand/"
+      "bedrooms": 1,
+      "bathrooms": 1,
+      "internal": 44.33,
+      "total": 58.27,
+      "outdoor": 13.94,
+      "floor": "6"
     },
     {
       "firm": "OIKOS",
@@ -590,8 +802,12 @@
       "status": "Available",
       "price": 335000,
       "sourceDocumentDate": "2026-12-06",
-      "freshness": "OIKOS stok ve fiyat kontrolü",
-      "media": "https://yatirim.uk/en/real-estate/meridia-grand/"
+      "bedrooms": 2,
+      "bathrooms": 1,
+      "internal": 54.63,
+      "total": 90.52,
+      "outdoor": 35.89,
+      "floor": "6"
     },
     {
       "firm": "OIKOS",
@@ -601,8 +817,12 @@
       "status": "Available",
       "price": 273000,
       "sourceDocumentDate": "2026-12-06",
-      "freshness": "OIKOS stok ve fiyat kontrolü",
-      "media": "https://yatirim.uk/en/real-estate/meridia-grand/"
+      "bedrooms": 1,
+      "bathrooms": 1,
+      "internal": 40.44,
+      "total": 63.44,
+      "outdoor": 23,
+      "floor": "6"
     },
     {
       "firm": "OIKOS",
@@ -612,8 +832,12 @@
       "status": "Available",
       "price": 273000,
       "sourceDocumentDate": "2026-12-06",
-      "freshness": "OIKOS stok ve fiyat kontrolü",
-      "media": "https://yatirim.uk/en/real-estate/meridia-grand/"
+      "bedrooms": 1,
+      "bathrooms": 1,
+      "internal": 41.52,
+      "total": 46.93,
+      "outdoor": 5.41,
+      "floor": "6"
     },
     {
       "firm": "OIKOS",
@@ -623,8 +847,12 @@
       "status": "Available",
       "price": 273000,
       "sourceDocumentDate": "2026-12-06",
-      "freshness": "OIKOS stok ve fiyat kontrolü",
-      "media": "https://yatirim.uk/en/real-estate/meridia-grand/"
+      "bedrooms": 1,
+      "bathrooms": 1,
+      "internal": 41.93,
+      "total": 47.5,
+      "outdoor": 5.57,
+      "floor": "6"
     },
     {
       "firm": "OIKOS",
@@ -634,8 +862,12 @@
       "status": "Available",
       "price": 273000,
       "sourceDocumentDate": "2026-12-06",
-      "freshness": "OIKOS stok ve fiyat kontrolü",
-      "media": "https://yatirim.uk/en/real-estate/meridia-grand/"
+      "bedrooms": 1,
+      "bathrooms": 1,
+      "internal": 42.9,
+      "total": 48.93,
+      "outdoor": 6.03,
+      "floor": "6"
     },
     {
       "firm": "OIKOS",
@@ -645,8 +877,12 @@
       "status": "Available",
       "price": 338000,
       "sourceDocumentDate": "2026-12-06",
-      "freshness": "OIKOS stok ve fiyat kontrolü",
-      "media": "https://yatirim.uk/en/real-estate/meridia-grand/"
+      "bedrooms": 2,
+      "bathrooms": 1,
+      "internal": 54.96,
+      "total": 79.19,
+      "outdoor": 24.23,
+      "floor": "7"
     },
     {
       "firm": "OIKOS",
@@ -656,8 +892,12 @@
       "status": "Available",
       "price": 338000,
       "sourceDocumentDate": "2026-12-06",
-      "freshness": "OIKOS stok ve fiyat kontrolü",
-      "media": "https://yatirim.uk/en/real-estate/meridia-grand/"
+      "bedrooms": 2,
+      "bathrooms": 1,
+      "internal": 54.77,
+      "total": 81.59,
+      "outdoor": 26.82,
+      "floor": "7"
     },
     {
       "firm": "OIKOS",
@@ -667,8 +907,12 @@
       "status": "Available",
       "price": 335000,
       "sourceDocumentDate": "2026-12-06",
-      "freshness": "OIKOS stok ve fiyat kontrolü",
-      "media": "https://yatirim.uk/en/real-estate/meridia-grand/"
+      "bedrooms": 2,
+      "bathrooms": 1,
+      "internal": 52.96,
+      "total": 66,
+      "outdoor": 13.04,
+      "floor": "7"
     },
     {
       "firm": "OIKOS",
@@ -678,8 +922,12 @@
       "status": "Available",
       "price": 276000,
       "sourceDocumentDate": "2026-12-06",
-      "freshness": "OIKOS stok ve fiyat kontrolü",
-      "media": "https://yatirim.uk/en/real-estate/meridia-grand/"
+      "bedrooms": 1,
+      "bathrooms": 1,
+      "internal": 39.32,
+      "total": 47.32,
+      "outdoor": 8,
+      "floor": "7"
     },
     {
       "firm": "OIKOS",
@@ -689,9 +937,345 @@
       "status": "Available",
       "price": 337000,
       "sourceDocumentDate": "2026-12-06",
-      "freshness": "OIKOS stok ve fiyat kontrolü",
-      "media": "https://yatirim.uk/en/real-estate/meridia-grand/"
+      "bedrooms": 2,
+      "bathrooms": 1,
+      "internal": 54.69,
+      "total": 63.91,
+      "outdoor": 9.22,
+      "floor": "7"
     }
   ],
-  "updates": {}
+  "updates": {
+    "OIKOS|MERIDIA|A09": {
+      "status": "Sold",
+      "bedrooms": 2,
+      "bathrooms": 1,
+      "internal": 58.9,
+      "total": 61.88,
+      "outdoor": 2.98,
+      "floor": "1",
+      "price": 276000,
+      "sourceDocumentDate": "2026-12-06"
+    },
+    "OIKOS|MERIDIA|C03": {
+      "status": "On Hold",
+      "bedrooms": 1,
+      "bathrooms": 1,
+      "internal": 36.62,
+      "total": 49.32,
+      "outdoor": 12.7,
+      "floor": "3",
+      "price": 255000,
+      "sourceDocumentDate": "2026-12-06"
+    },
+    "OIKOS|THE GROVE|GF01": {
+      "status": "Available",
+      "bedrooms": 1,
+      "bathrooms": 1,
+      "internal": 39,
+      "total": 48,
+      "outdoor": 9,
+      "floor": "GF",
+      "price": 260000,
+      "sourceDocumentDate": "2026-12-03"
+    },
+    "OIKOS|THE GROVE|GF03": {
+      "status": "Check Availability",
+      "dataNote": "Bu ünite son OIKOS fiyat listesinde yer almıyor. Kart önceki kaydı gösteriyor."
+    },
+    "OIKOS|THE GROVE|GF04": {
+      "status": "Check Availability",
+      "dataNote": "Bu ünite son OIKOS fiyat listesinde yer almıyor. Kart önceki kaydı gösteriyor."
+    },
+    "OIKOS|THE GROVE|GF05": {
+      "status": "Check Availability",
+      "dataNote": "Bu ünite son OIKOS fiyat listesinde yer almıyor. Kart önceki kaydı gösteriyor."
+    },
+    "OIKOS|THE GROVE|GF06": {
+      "status": "Check Availability",
+      "dataNote": "Bu ünite son OIKOS fiyat listesinde yer almıyor. Kart önceki kaydı gösteriyor."
+    },
+    "OIKOS|THE GROVE|GF07": {
+      "status": "Check Availability",
+      "dataNote": "Bu ünite son OIKOS fiyat listesinde yer almıyor. Kart önceki kaydı gösteriyor."
+    },
+    "OIKOS|THE GROVE|GF08": {
+      "status": "Check Availability",
+      "dataNote": "Bu ünite son OIKOS fiyat listesinde yer almıyor. Kart önceki kaydı gösteriyor."
+    },
+    "OIKOS|THE GROVE|GF09": {
+      "status": "Check Availability",
+      "dataNote": "Bu ünite son OIKOS fiyat listesinde yer almıyor. Kart önceki kaydı gösteriyor."
+    },
+    "OIKOS|THE GROVE|A01": {
+      "status": "Check Availability",
+      "dataNote": "Bu ünite son OIKOS fiyat listesinde yer almıyor. Kart önceki kaydı gösteriyor."
+    },
+    "OIKOS|THE GROVE|A02": {
+      "status": "Check Availability",
+      "dataNote": "Bu ünite son OIKOS fiyat listesinde yer almıyor. Kart önceki kaydı gösteriyor."
+    },
+    "OIKOS|THE GROVE|A03": {
+      "status": "Reserved",
+      "dataNote": "Bu ünite son OIKOS fiyat listesinde yer almıyor. Kart önceki kaydı gösteriyor."
+    },
+    "OIKOS|THE GROVE|A04": {
+      "status": "Check Availability",
+      "dataNote": "Bu ünite son OIKOS fiyat listesinde yer almıyor. Kart önceki kaydı gösteriyor."
+    },
+    "OIKOS|THE GROVE|A05": {
+      "status": "Check Availability",
+      "dataNote": "Bu ünite son OIKOS fiyat listesinde yer almıyor. Kart önceki kaydı gösteriyor."
+    },
+    "OIKOS|THE GROVE|A06": {
+      "status": "Sold",
+      "dataNote": "Bu ünite son OIKOS fiyat listesinde yer almıyor. Kart önceki kaydı gösteriyor."
+    },
+    "OIKOS|THE GROVE|A07": {
+      "status": "Check Availability",
+      "dataNote": "Bu ünite son OIKOS fiyat listesinde yer almıyor. Kart önceki kaydı gösteriyor."
+    },
+    "OIKOS|THE GROVE|A08": {
+      "status": "Check Availability",
+      "dataNote": "Bu ünite son OIKOS fiyat listesinde yer almıyor. Kart önceki kaydı gösteriyor."
+    },
+    "OIKOS|THE GROVE|A09": {
+      "status": "Check Availability",
+      "dataNote": "Bu ünite son OIKOS fiyat listesinde yer almıyor. Kart önceki kaydı gösteriyor."
+    },
+    "OIKOS|THE GROVE|A10": {
+      "status": "Check Availability",
+      "dataNote": "Bu ünite son OIKOS fiyat listesinde yer almıyor. Kart önceki kaydı gösteriyor."
+    },
+    "OIKOS|THE GROVE|A11": {
+      "status": "Check Availability",
+      "dataNote": "Bu ünite son OIKOS fiyat listesinde yer almıyor. Kart önceki kaydı gösteriyor."
+    },
+    "OIKOS|THE GROVE|A12": {
+      "status": "Check Availability",
+      "dataNote": "Bu ünite son OIKOS fiyat listesinde yer almıyor. Kart önceki kaydı gösteriyor."
+    },
+    "OIKOS|THE GROVE|A13": {
+      "status": "Check Availability",
+      "dataNote": "Bu ünite son OIKOS fiyat listesinde yer almıyor. Kart önceki kaydı gösteriyor."
+    },
+    "OIKOS|BOULEVARD|F01": {
+      "status": "Check Availability",
+      "dataNote": "Bu ünite son OIKOS fiyat listesinde yer almıyor. Kart önceki kaydı gösteriyor."
+    },
+    "OIKOS|TRINITY|C01": {
+      "status": "Reserved",
+      "bedrooms": 1,
+      "bathrooms": 1,
+      "internal": 33.01,
+      "total": 35.91,
+      "outdoor": 2.9,
+      "floor": "3",
+      "price": 258000,
+      "sourceDocumentDate": "2026-12-06"
+    },
+    "OIKOS|TRINITY|C02": {
+      "status": "Sold",
+      "bedrooms": 1,
+      "bathrooms": 1,
+      "internal": 31.96,
+      "total": 36.44,
+      "outdoor": 4.48,
+      "floor": "3",
+      "price": 255000,
+      "sourceDocumentDate": "2026-12-06"
+    },
+    "OIKOS|TRINITY|C03": {
+      "status": "Reserved",
+      "bedrooms": 1,
+      "bathrooms": 1,
+      "internal": 31.38,
+      "total": 35.12,
+      "outdoor": 3.74,
+      "floor": "3",
+      "price": 253000,
+      "sourceDocumentDate": "2026-12-06"
+    },
+    "OIKOS|TRINITY|E03": {
+      "status": "Reserved",
+      "bedrooms": 1,
+      "bathrooms": 1,
+      "internal": 31.38,
+      "total": 35.12,
+      "outdoor": 3.74,
+      "floor": "5",
+      "price": 259000,
+      "sourceDocumentDate": "2026-12-06"
+    },
+    "OIKOS|TRINITY|A01": {
+      "status": "Sold",
+      "bedrooms": 1,
+      "bathrooms": 1,
+      "internal": 31.27,
+      "total": 37.06,
+      "outdoor": 5.79,
+      "floor": "1",
+      "price": 250000,
+      "sourceDocumentDate": "2026-12-06"
+    },
+    "OIKOS|TRINITY|A02": {
+      "status": "Sold",
+      "bedrooms": 1,
+      "bathrooms": 1,
+      "internal": 39.79,
+      "total": 44.11,
+      "outdoor": 4.32,
+      "floor": "1",
+      "price": 300000,
+      "sourceDocumentDate": "2026-12-06"
+    },
+    "OIKOS|TRINITY|B01": {
+      "status": "Sold",
+      "bedrooms": 1,
+      "bathrooms": 1,
+      "internal": 33.01,
+      "total": 35.91,
+      "outdoor": 2.9,
+      "floor": "2",
+      "price": 255000,
+      "sourceDocumentDate": "2026-12-06"
+    },
+    "OIKOS|TRINITY|B02": {
+      "status": "Sold",
+      "bedrooms": 1,
+      "bathrooms": 1,
+      "internal": 31.96,
+      "total": 36.44,
+      "outdoor": 4.48,
+      "floor": "2",
+      "price": 252000,
+      "sourceDocumentDate": "2026-12-06"
+    },
+    "OIKOS|TRINITY|B03": {
+      "status": "Sold",
+      "bedrooms": 1,
+      "bathrooms": 1,
+      "internal": 31.38,
+      "total": 35.12,
+      "outdoor": 3.74,
+      "floor": "2",
+      "price": 250000,
+      "sourceDocumentDate": "2026-12-06"
+    },
+    "OIKOS|TRINITY|D01": {
+      "status": "Sold",
+      "bedrooms": 1,
+      "bathrooms": 1,
+      "internal": 33.01,
+      "total": 35.91,
+      "outdoor": 2.9,
+      "floor": "4",
+      "price": 261000,
+      "sourceDocumentDate": "2026-12-06"
+    },
+    "OIKOS|TRINITY|D02": {
+      "status": "Reserved",
+      "bedrooms": 1,
+      "bathrooms": 1,
+      "internal": 31.96,
+      "total": 36.44,
+      "outdoor": 4.48,
+      "floor": "4",
+      "price": 258000,
+      "sourceDocumentDate": "2026-12-06"
+    },
+    "OIKOS|TRINITY|D03": {
+      "status": "Sold",
+      "bedrooms": 1,
+      "bathrooms": 1,
+      "internal": 31.38,
+      "total": 35.12,
+      "outdoor": 3.74,
+      "floor": "4",
+      "price": 256000,
+      "sourceDocumentDate": "2026-12-06"
+    },
+    "OIKOS|TRINITY|E01": {
+      "status": "Sold",
+      "bedrooms": 1,
+      "bathrooms": 1,
+      "internal": 33.01,
+      "total": 35.91,
+      "outdoor": 2.9,
+      "floor": "5",
+      "price": 264000,
+      "sourceDocumentDate": "2026-12-06"
+    },
+    "OIKOS|TRINITY|E02": {
+      "status": "Sold",
+      "bedrooms": 1,
+      "bathrooms": 1,
+      "internal": 31.96,
+      "total": 36.44,
+      "outdoor": 4.48,
+      "floor": "5",
+      "price": 261000,
+      "sourceDocumentDate": "2026-12-06"
+    },
+    "OIKOS|TRINITY|F01": {
+      "status": "Sold",
+      "bedrooms": 2,
+      "bathrooms": 1,
+      "internal": 52.02,
+      "total": 109.71,
+      "outdoor": 57.69,
+      "floor": "6",
+      "price": 500000,
+      "sourceDocumentDate": "2026-12-06"
+    },
+    "OIKOS|AENAON RESIDENCES|B02": {
+      "status": "On Hold",
+      "bedrooms": 1,
+      "bathrooms": 1,
+      "internal": 38.64,
+      "total": 43.72,
+      "outdoor": 5.08,
+      "floor": "2",
+      "price": 266000,
+      "sourceDocumentDate": "2026-12-06"
+    },
+    "OIKOS|AENAON RESIDENCES|B03": {
+      "status": "Available",
+      "bedrooms": 1,
+      "bathrooms": 1,
+      "internal": 38.11,
+      "total": 46.2,
+      "outdoor": 8.09,
+      "floor": "2",
+      "price": 267000,
+      "sourceDocumentDate": "2026-12-06"
+    },
+    "OIKOS|AENAON RESIDENCES|D01": {
+      "status": "Available",
+      "bedrooms": 1,
+      "bathrooms": 1,
+      "internal": 38.53,
+      "total": 45.36,
+      "outdoor": 6.83,
+      "floor": "4",
+      "price": 273000,
+      "sourceDocumentDate": "2026-12-06"
+    },
+    "OIKOS|CELESTIA|D01": {
+      "status": "Sold",
+      "dataNote": "Bu ünite son OIKOS fiyat listesinde yer almıyor. Kart önceki kaydı gösteriyor."
+    },
+    "OIKOS|CELESTIA|D02": {
+      "status": "Sold",
+      "dataNote": "Bu ünite son OIKOS fiyat listesinde yer almıyor. Kart önceki kaydı gösteriyor."
+    },
+    "OIKOS|CURVE - PERISTERI|i17": {
+      "status": "Reserved",
+      "dataNote": "Bu ünite son OIKOS fiyat listesinde yer almıyor. Kart önceki kaydı gösteriyor."
+    },
+    "OIKOS|CURVE - PERISTERI|i16": {
+      "status": "Sold",
+      "dataNote": "Bu ünite son OIKOS fiyat listesinde yer almıyor. Kart önceki kaydı gösteriyor."
+    }
+  }
 }

@@ -45,7 +45,7 @@
    if(!place)return record;
    const fresh=stock&&!(Date.parse(record.lastCheckedAt)>Date.parse(checkedAt));
    if(fresh)return {...record,...place,...stock,lastCheckedAt:checkedAt,locationApproximate:false};
-   return Object.assign(record,place,{source:record.source||place.source,locationApproximate:false});
+   return {...record,...place,locationApproximate:false};
   }
   const records=data.records.map(record=>{
    if(record.firm!=='OIKOS')return record;
