@@ -333,10 +333,18 @@
       "firm": "SHomes / SHG",
       "project": "Elysium Gardens",
       "exterior": "assets/projects/shomes-elysium-gardens-exterior.jpg",
-      "interior": null,
+      "interior": "assets/projects/shomes-elysium-gardens-interior-collage.webp",
       "source": "https://drive.google.com/file/d/1AB6qnTxmkOm5SAhcPrKMDTfb9s7DFUXy/view",
       "sourceKind": "company-brochure-render",
-      "interiorKind": "sample-interior"
+      "interiorKind": "sample-interior",
+      "secondary": "assets/projects/shomes-elysium-gardens-exterior-collage.webp",
+      "secondaryLabel": "Dış mekân kolajı",
+      "galleryOrder": [
+        "exterior",
+        "secondary",
+        "interior"
+      ],
+      "galleryFit": "contain"
     },
     {
       "firm": "SHomes / SHG",
