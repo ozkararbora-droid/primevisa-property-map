@@ -79,6 +79,10 @@ const expenseSummary=r=>{
 };
 const shdProjectUrl='https://shd.global/projects/pam-025';
 const isSHomes=firm=>/^(?:shomes(?:\s*\/\s*shg)?|shg|smart homes(?: group| greece)?)$/.test(norm(firm));
+const athenianPriceLists=new Map([
+ ['Urban Grove Residences','./s/urban/'],
+ ['The Parkview Collection','./s/parkview/']
+]);
 const sourceInfo=(r,{portfolioCard=false}={})=>{
  const shomes=isSHomes(r.firm);
  const oikos=r.firm==='OIKOS';
@@ -89,6 +93,8 @@ const sourceInfo=(r,{portfolioCard=false}={})=>{
  if(original&&!(shomes&&original.replace(/\/+$/,'')===shdProjectUrl)){
   entries.push(/^https?:\/\//i.test(original)?link(original,oikos?'OIKOS Fiyat Listesi · '+r.project:'Kaynağı aç'):esc(original));
  }
+ const priceList=r.firm==='Athenian Homes'&&athenianPriceLists.get(r.project);
+ if(priceList)entries.push(link(new URL(priceList,document.baseURI).href,'Fiyat ve stok listesi (Excel)'));
  if(shomes)entries.push(link(shdProjectUrl,'SHD Global · PAM-025'));
  return entries.length?`<details class="source-note${shomes?' shomes-sources':''}"><summary>Kaynak bilgisi</summary>${entries.map(entry=>`<div>${entry}</div>`).join('')}</details>`:'';
 };
