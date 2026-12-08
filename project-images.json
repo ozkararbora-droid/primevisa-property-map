@@ -512,6 +512,22 @@
       "exterior": "https://athenian-homes.com/wp-content/uploads/2026/06/night.jpg",
       "source": "https://athenian-homes.com/the-project/",
       "sourceKind": "official-project-gallery"
+    },
+    {
+      "firm": "Athenian Homes",
+      "project": "The Parkview Collection",
+      "sourceKind": "company-brochure-render",
+      "interiorKind": "official-project-interior-render",
+      "secondaryLabel": "Çatı terası",
+      "galleryOrder": [
+        "exterior",
+        "interior",
+        "secondary"
+      ],
+      "galleryFit": "contain",
+      "exterior": "assets/projects/athenian-parkview-exterior.webp",
+      "interior": "assets/projects/athenian-parkview-interior.webp",
+      "secondary": "assets/projects/athenian-parkview-rooftop.webp"
     }
   ],
   "unresolved": [
