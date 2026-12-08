@@ -88,7 +88,7 @@
   return [];
  }
  // These firms publish their own stock. The manual master check covers the other firms.
- const directStockFirms=new Set(['OIKOS','SHomes / SHG']);
+ const directStockFirms=new Set(['OIKOS','SHomes / SHG','Athenian Homes']);
  function applyStatuses(records,units){
   if(!Array.isArray(units)||!units.length)throw Error('Ana tablodan stok listesi alınamadı.');
   const byId=new Map();

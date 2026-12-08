@@ -505,6 +505,13 @@
       "source": "https://www.santheos.com/projects-golden-visa-greece/project-elvenizelou-st-035/",
       "sourceKind": "official-project-page",
       "interiorKind": "sample-interior"
+    },
+    {
+      "firm": "Athenian Homes",
+      "project": "Urban Grove Residences",
+      "exterior": "https://athenian-homes.com/wp-content/uploads/2026/06/night.jpg",
+      "source": "https://athenian-homes.com/the-project/",
+      "sourceKind": "official-project-gallery"
     }
   ],
   "unresolved": [

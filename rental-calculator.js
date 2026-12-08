@@ -29,6 +29,7 @@ function describe(price,value){
  rate:r.rateRange?'%'+num(r.rateRange[0]*100)+' – %'+num(r.rateRange[1]*100):r.rate==null?'—':'%'+num(r.rate*100)+(r.assumed?' (varsayım)':'')};
 }
 function describeRecord(record){
+ if(record.firm==='Athenian Homes'&&!record.rental)return {monthly:'—',annual:'—',total:'—',totalLabel:'Tahmini toplam',heading:'Kira oranı belirtilmemiş',note:'Firma fiyat listesinde kira bilgisi yer almıyor.',rate:'—'};
  if(record.firm!=='OIKOS'||(record.sourceTab&&/%/.test(record.rental||'')))return describe(record.price,record.rental);
  return {monthly:'—',annual:'—',total:'—',totalLabel:'Tahmini toplam',heading:'Kira oranı belirtilmemiş',
   note:'OIKOS fiyat listesinde kira oranı belirtilmemiş.',rate:'—'};
