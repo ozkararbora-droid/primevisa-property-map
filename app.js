@@ -77,7 +77,7 @@ const expenseSummary=r=>{
  if(bonus)return `<section class="expense-summary bonus-expense" aria-label="Satın alma masraf desteği"><div class="expense-heading">Tahmini Satın Alma Masrafları <span class="bonus-badge">MASRAF DESTEĞİ</span></div><p class="bonus-message">${esc(bonus.message)}</p><div class="bonus-prices"><div><span>Standart gider · %${maxRate}</span><del>${rentMoney(bonus.original)}</del></div><div><span>Ödeyeceğiniz gider · standart giderin %${bonus.buyerShare}’u</span><strong>${rentMoney(bonus.payable)}</strong></div></div><p>Alım satım vergisi - Tapu Harcı - Noter Ücreti - Avukatlık Ücreti - Golden Visa Başvuru Ücreti - Oturum Kartı - Sağlık Sigortası - Tercüme ve Kurye</p></section>`;
  return `<section class="expense-summary" aria-label="Tahmini alım ve başvuru giderleri"><div class="expense-heading">Tahmini Satın Alma Masrafları <span>%${minRate} – %${maxRate}</span></div><strong class="expense-range">${estimate?rentMoney(estimate.min)+' – '+rentMoney(estimate.max):'Satış bedeli belirtilmemiş'}</strong><p>Alım satım vergisi - Tapu Harcı - Noter Ücreti - Avukatlık Ücreti - Golden Visa Başvuru Ücreti - Oturum Kartı - Sağlık Sigortası - Tercüme ve Kurye</p><small>Tüm kalemler için toplam tahmini aralıktır; kesin ücret teklifi değildir.</small></section>`;
 };
-const shdProjectUrl='https://shd.global/projects/pam-025';
+const shgPriceListUrl='https://docs.google.com/spreadsheets/d/1Z7NXBSHGAD1K_h0X-7vJnONxqmVNDybkOIypdiACM4c/edit?gid=0#gid=0';
 const isSHomes=firm=>/^(?:shomes(?:\s*\/\s*shg)?|shg|smart homes(?: group| greece)?)$/.test(norm(firm));
 const athenianPriceLists=new Map([
  ['Urban Grove Residences','./s/urban/'],
@@ -90,12 +90,13 @@ const sourceInfo=(r,{portfolioCard=false}={})=>{
  const original=String(r.source??'').trim(),entries=[];
  if(r.locationSource)entries.push(link(r.locationSource,'OIKOS konum kaynağı'));
  if(r.visaSource)entries.push(link(r.visaSource,'Golden Visa proje bilgisi'));
- if(original&&!(shomes&&original.replace(/\/+$/,'')===shdProjectUrl)){
+ if(shomes){
+  entries.push(link(shgPriceListUrl,'Smart Homes · Fiyat ve müsaitlik listesi'));
+ }else if(original){
   entries.push(/^https?:\/\//i.test(original)?link(original,oikos?'OIKOS Fiyat Listesi · '+r.project:'Kaynağı aç'):esc(original));
  }
  const priceList=r.firm==='Athenian Homes'&&athenianPriceLists.get(r.project);
  if(priceList)entries.push(link(new URL(priceList,document.baseURI).href,'Fiyat ve stok listesi (Excel)'));
- if(shomes)entries.push(link(shdProjectUrl,'SHD Global · PAM-025'));
  return entries.length?`<details class="source-note${shomes?' shomes-sources':''}"><summary>Kaynak bilgisi</summary>${entries.map(entry=>`<div>${entry}</div>`).join('')}</details>`:'';
 };
 const athenianDetails=r=>{
