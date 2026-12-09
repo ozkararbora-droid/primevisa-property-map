@@ -92,6 +92,7 @@ const sourceInfo=(r,{portfolioCard=false}={})=>{
  if(r.visaSource)entries.push(link(r.visaSource,'Golden Visa proje bilgisi'));
  if(shomes){
   entries.push(link(shgPriceListUrl,'Smart Homes · Fiyat ve müsaitlik listesi'));
+  entries.push(link('https://shd.global/projects/pam-025','SHD Global · PAM-025 proje sayfası'));
  }else if(original){
   entries.push(/^https?:\/\//i.test(original)?link(original,oikos?'OIKOS Fiyat Listesi · '+r.project:'Kaynağı aç'):esc(original));
  }
