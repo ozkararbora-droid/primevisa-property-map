@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-10T11:01:56.188Z",
+  "checkedAt": "2026-12-10T14:00:15Z",
   "projectCount": 12,
   "unitCount": 49,
   "updateCount": 59,
@@ -1293,7 +1293,7 @@
       "dataNote": "Bu ünite son OIKOS fiyat listesinde yer almıyor. Kart önceki kaydı gösteriyor."
     },
     "OIKOS|MERIDIA|GF04": {
-      "status": "Reserved",
+      "status": "Sold",
       "sourceDocumentDate": "2026-12-10"
     },
     "OIKOS|OASIS RESIDENCES|A01": {
