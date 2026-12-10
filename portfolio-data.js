@@ -53,7 +53,7 @@
    extras.delete(record.id);
    return merge(record,stock);
   });
-  for(const unit of extras.values())records.push(merge(unit,unit));
+  for(const unit of extras.values())records.push(merge(unit,updates[unit.id]||unit));
   return validate({...data,records,unitCount:records.length,oikosCheckedAt:checkedAt});
  }
  async function load(){
