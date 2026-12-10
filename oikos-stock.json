@@ -1,8 +1,8 @@
 {
-  "checkedAt": "2026-12-09T20:02:22Z",
+  "checkedAt": "2026-12-10T07:58:00Z",
   "projectCount": 12,
   "unitCount": 49,
-  "updateCount": 54,
+  "updateCount": 55,
   "projects": {
     "MERIDIA GRAND": {
       "area": "Lefka, Piraeus",
@@ -1323,6 +1323,17 @@
     "OIKOS|AENAON RESIDENCES|D03": {
       "status": "Sold",
       "sourceDocumentDate": "2026-12-09"
+    },
+    "OIKOS|KIFISIA SUITES|GF12": {
+      "status": "Available",
+      "bedrooms": 2,
+      "bathrooms": 1,
+      "internal": 80.55,
+      "total": 101.55,
+      "outdoor": 21,
+      "floor": "GF",
+      "price": 380000,
+      "sourceDocumentDate": "2026-12-10"
     }
   }
 }
