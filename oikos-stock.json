@@ -1,8 +1,8 @@
 {
-  "checkedAt": "2026-12-10T10:00:55Z",
+  "checkedAt": "2026-12-10T11:01:56.188Z",
   "projectCount": 12,
   "unitCount": 49,
-  "updateCount": 57,
+  "updateCount": 59,
   "projects": {
     "MERIDIA GRAND": {
       "area": "Lefka, Piraeus",
@@ -973,7 +973,7 @@
       "sourceDocumentDate": "2026-12-06"
     },
     "OIKOS|MERIDIA|C03": {
-      "status": "On Hold",
+      "status": "Reserved",
       "bedrooms": 1,
       "bathrooms": 1,
       "internal": 36.62,
@@ -981,7 +981,7 @@
       "outdoor": 12.7,
       "floor": "3",
       "price": 255000,
-      "sourceDocumentDate": "2026-12-06"
+      "sourceDocumentDate": "2026-12-10"
     },
     "OIKOS|THE GROVE|GF01": {
       "status": "Available",
@@ -1244,7 +1244,7 @@
       "sourceDocumentDate": "2026-12-06"
     },
     "OIKOS|AENAON RESIDENCES|B02": {
-      "status": "On Hold",
+      "status": "Available",
       "bedrooms": 1,
       "bathrooms": 1,
       "internal": 38.64,
@@ -1252,7 +1252,7 @@
       "outdoor": 5.08,
       "floor": "2",
       "price": 266000,
-      "sourceDocumentDate": "2026-12-06"
+      "sourceDocumentDate": "2026-12-10"
     },
     "OIKOS|AENAON RESIDENCES|B03": {
       "status": "On Hold",
@@ -1293,8 +1293,8 @@
       "dataNote": "Bu ünite son OIKOS fiyat listesinde yer almıyor. Kart önceki kaydı gösteriyor."
     },
     "OIKOS|MERIDIA|GF04": {
-      "status": "On Hold",
-      "sourceDocumentDate": "2026-12-09"
+      "status": "Reserved",
+      "sourceDocumentDate": "2026-12-10"
     },
     "OIKOS|OASIS RESIDENCES|A01": {
       "status": "Reserved",
@@ -1348,6 +1348,14 @@
     },
     "OIKOS|OASIS RESIDENCES|A03": {
       "status": "Sold",
+      "sourceDocumentDate": "2026-12-10"
+    },
+    "OIKOS|AENAON RESIDENCES|A05": {
+      "status": "Reserved",
+      "sourceDocumentDate": "2026-12-10"
+    },
+    "OIKOS|AENAON RESIDENCES|C02": {
+      "status": "On Hold",
       "sourceDocumentDate": "2026-12-10"
     }
   }
