@@ -1,8 +1,8 @@
 {
-  "checkedAt": "2026-12-10T07:58:00Z",
+  "checkedAt": "2026-12-10T09:01:20Z",
   "projectCount": 12,
   "unitCount": 49,
-  "updateCount": 55,
+  "updateCount": 56,
   "projects": {
     "MERIDIA GRAND": {
       "area": "Lefka, Piraeus",
@@ -1333,6 +1333,17 @@
       "outdoor": 21,
       "floor": "GF",
       "price": 380000,
+      "sourceDocumentDate": "2026-12-10"
+    },
+    "OIKOS|MERIDIA GRAND|F4": {
+      "status": "Available",
+      "bedrooms": 2,
+      "bathrooms": 1,
+      "internal": 60.86,
+      "total": 212.64,
+      "outdoor": 151.78,
+      "floor": "6",
+      "price": 347000,
       "sourceDocumentDate": "2026-12-10"
     }
   }
