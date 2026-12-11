@@ -611,6 +611,55 @@
       "galleryFit": "contain",
       "interior": "assets/projects/zafido/glyfada-interior.webp",
       "interiorKind": "official-project-interior-render"
+    },
+    {
+      "firm": "Santheos",
+      "project": "Fotini",
+      "source": "https://drive.google.com/file/d/1GoXCqo4gMDqINkPgrQz66kOb1Pju_TU7/view?usp=drive_link",
+      "sourceKind": "company-brochure-render",
+      "exterior": "assets/projects/santheos/fotini/exterior.webp",
+      "interior": "assets/projects/santheos/fotini/living-room.webp",
+      "interiorKind": "official-project-interior-render",
+      "galleryFit": "contain",
+      "galleryOrder": [
+        "exterior",
+        "interior",
+        "secondary"
+      ],
+      "unitImages": {
+        "Ε-1": {
+          "secondary": "assets/projects/santheos/fotini/e1-plan.webp",
+          "secondaryLabel": "E1 daire planı"
+        },
+        "Ε-2": {
+          "secondary": "assets/projects/santheos/fotini/e2-plan.webp",
+          "secondaryLabel": "E2 daire planı"
+        },
+        "Ε-3": {
+          "secondary": "assets/projects/santheos/fotini/e3-plan.webp",
+          "secondaryLabel": "E3 daire planı"
+        },
+        "Ε-4": {
+          "secondary": "assets/projects/santheos/fotini/e4-plan.webp",
+          "secondaryLabel": "E4 daire planı"
+        },
+        "Ε-5": {
+          "secondary": "assets/projects/santheos/fotini/e5-plan.webp",
+          "secondaryLabel": "E5 daire planı"
+        },
+        "Ε-6": {
+          "secondary": "assets/projects/santheos/fotini/e6-plan.webp",
+          "secondaryLabel": "E6 daire planı"
+        },
+        "Ε-7": {
+          "secondary": "assets/projects/santheos/fotini/e7-plan.webp",
+          "secondaryLabel": "E7 daire planı"
+        },
+        "Ε-8": {
+          "secondary": "assets/projects/santheos/fotini/e8-plan.webp",
+          "secondaryLabel": "E8 daire planı"
+        }
+      }
     }
   ],
   "unresolved": [
