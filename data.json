@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T20:29:00Z",
+  "generatedAt": "2026-12-11T14:29:20Z",
   "sourceSpreadsheet": "PrimeVisa Property Master",
   "unitCount": 1029,
   "records": [
@@ -22408,7 +22408,7 @@
       "parking": "",
       "storage": "",
       "price": 275000,
-      "status": "Booked",
+      "status": "Available",
       "gv": "",
       "delivery": "01.03.2028",
       "deliveryDate": "2028-03-01",
@@ -22420,10 +22420,10 @@
       "lng": 23.6715392,
       "mapUrl": "https://maps.app.goo.gl/JnK1e4HdUJmiX8sn7",
       "precision": "Tam adres pini · Google Maps",
-      "sourceStatus": "[2] Booked",
-      "lastCheckedAt": "2026-12-09T19:24:56Z",
+      "sourceStatus": "[1] Available",
+      "lastCheckedAt": "2026-12-11T14:29:20Z",
       "sourceDocumentDate": "2026-11-27",
-      "dataNote": "27.11.2026 SHG doğrudan kaynağı: [2] Booked; satış fiyatı €275.000."
+      "dataNote": "11.12.2026 SHG doğrudan kaynağı: [1] Available; satış fiyatı €275.000."
     },
     {
       "id": "SHomes / SHG|Elysium Gardens|MAIS11",
@@ -22442,7 +22442,7 @@
       "parking": "",
       "storage": "",
       "price": 275000,
-      "status": "Booked",
+      "status": "Available",
       "gv": "",
       "delivery": "01.03.2028",
       "deliveryDate": "2028-03-01",
@@ -22454,9 +22454,10 @@
       "lng": 23.6715392,
       "mapUrl": "https://maps.app.goo.gl/JnK1e4HdUJmiX8sn7",
       "precision": "Tam adres pini · Google Maps",
-      "sourceStatus": "[2] Booked",
-      "lastCheckedAt": "2026-12-09T19:24:56Z",
-      "sourceDocumentDate": null
+      "sourceStatus": "[1] Available",
+      "lastCheckedAt": "2026-12-11T14:29:20Z",
+      "sourceDocumentDate": null,
+      "dataNote": "11.12.2026 SHG doğrudan kaynağı: [1] Available; satış fiyatı €275.000."
     },
     {
       "id": "SHomes / SHG|Elysium Gardens|MAIS12",
@@ -32168,7 +32169,7 @@
       "parking": "",
       "storage": "",
       "price": 273000,
-      "status": "Available",
+      "status": "On Hold",
       "gv": "",
       "delivery": "31.12.2028",
       "deliveryDate": "2028-12-31",
@@ -32180,10 +32181,10 @@
       "lng": 23.6923717,
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=37.9499522%2C23.6923717",
       "precision": "OIKOS fiyat listesindeki adres pini",
-      "sourceStatus": "Available",
-      "lastCheckedAt": "2026-12-10T20:29:00Z",
-      "sourceDocumentDate": "2026-12-10",
-      "dataNote": "OIKOS fiyat listesi: Available. Kaynak sekme revizyonu: 10.12.2026."
+      "sourceStatus": "On hold 17/12",
+      "lastCheckedAt": "2026-12-11T14:29:20Z",
+      "sourceDocumentDate": "2026-12-11",
+      "dataNote": "11.12.2026 OIKOS doğrudan kaynağı: On hold 17/12; satış fiyatı €273.000."
     },
     {
       "id": "OIKOS|AENAON RESIDENCES|D02",
@@ -34342,7 +34343,7 @@
     }
   ],
   "audit": {
-    "checkedAt": "2026-12-10T20:29:00Z",
+    "checkedAt": "2026-12-11T14:29:20Z",
     "matchedUnits": 837,
     "missingSourceUnits": 107,
     "staticDocumentUnits": 168,
@@ -34450,9 +34451,9 @@
       ]
     },
     "oikosRefresh": {
-      "checkedAt": "2026-12-10T20:29:00Z",
-      "documentUpdatedAt": "2026-12-10T20:27:26.148Z",
-      "sourceDocumentDate": "2026-12-10",
+      "checkedAt": "2026-12-11T14:29:20Z",
+      "documentUpdatedAt": "2026-12-11T14:16:42.975Z",
+      "sourceDocumentDate": "2026-12-11",
       "sourceUnits": 292,
       "matchedUnits": 230,
       "preservedMissingSourceUnits": 54,
@@ -34464,39 +34465,28 @@
         "KNOWLODGE": 1,
         "ELIKON": 1
       },
-      "statusChanges": 15,
+      "statusChanges": 1,
       "priceChanges": 0,
       "changes": [
-        "OASIS A01 Available → Reserved",
-        "OASIS A03 Reserved → Sold",
-        "OASIS A07 Available → Reserved",
-        "OASIS A12 Available → Reserved",
-        "OASIS B05 Reserved → Sold",
-        "BOULEVARD E01 Reserved → Available",
-        "TRINITY C03 Reserved → Sold",
-        "MERIDIA GF04 Available → Sold",
-        "MERIDIA C03 On Hold → Reserved",
-        "KIFISIA GF12 On Hold → Available",
-        "AENAON A05 On Hold → Reserved",
-        "AENAON C02 Available → On Hold",
-        "AENAON C06 Available → Reserved",
-        "AENAON D01 On Hold → Available",
-        "AENAON D03 Reserved → Sold"
+        "AENAON D01 Available → On Hold"
       ],
       "coordinateRule": "MERIDIA GRAND ve diğer kaynak-only birimler doğrulanmış Map Data koordinatı gerektirir; koordinat uydurulmadı.",
-      "note": "20 proje sekmesi ve _Overrides tam karşılaştırıldı. Kaynakta olmayan eski kayıtlar korunarak müsait yapılmadı.",
+      "note": "20 proje sekmesi ve _Overrides karşılaştırıldı. AENAON D01 doğrudan kaynakta On hold 17/12 olarak güncellendi; kaynakta olmayan eski kayıtlar korunarak müsait yapılmadı.",
       "propertyFieldChangeUnits": 0,
       "sourceStatusUpdates": 0
     },
     "shgRefresh": {
-      "checkedAt": "2026-12-10T20:29:00Z",
-      "documentUpdatedAt": "2026-12-09T17:48:05.133Z",
+      "checkedAt": "2026-12-11T14:29:20Z",
+      "documentUpdatedAt": "2026-12-11T14:11:23.095Z",
       "source": "https://docs.google.com/spreadsheets/d/1Z7NXBSHGAD1K_h0X-7vJnONxqmVNDybkOIypdiACM4c/edit?gid=0#gid=0",
       "matchedUnits": 236,
-      "statusChanges": 0,
+      "statusChanges": 2,
       "priceChanges": 0,
-      "changes": [],
-      "note": "List 236/236 karşılaştırıldı; yayımlanmış SHG verisi güncel kaynakla uyumlu."
+      "changes": [
+        "Elysium Gardens MAIS10 Booked → Available",
+        "Elysium Gardens MAIS11 Booked → Available"
+      ],
+      "note": "List 236/236 karşılaştırıldı; MAIS10 ve MAIS11 doğrudan kaynakta [1] Available olarak doğrulandı."
     },
     "hestiaRefresh": {
       "checkedAt": "2026-12-10T20:29:00Z",
