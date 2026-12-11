@@ -1,9 +1,9 @@
 /* Annual rental rate is applied to the sale price; no escalation or compounding. */
 (()=>{
 function calculate(price,value){
- const text=String(value??'').trim(),percent=text.match(/(\d+(?:[.,]\d+)?)\s*%/);
+ const text=String(value??'').trim(),percent=text.match(/(?:%\s*(\d+(?:[.,]\d+)?)|(\d+(?:[.,]\d+)?)\s*%)/);
  const fraction=/^0[.,]\d+$/.test(text)?Number(text.replace(',','.')):null;
- const specified=percent?Number(percent[1].replace(',','.'))/100:fraction;
+ const specified=percent?Number((percent[1]||percent[2]).replace(',','.'))/100:fraction;
  const assumed=!Number.isFinite(specified)||specified<=0||specified>1;
  const rate=assumed?.03:specified;
  const duration=text.match(/(\d+(?:[.,]\d+)?)\s*(?:years?|yrs?|yıl)\b/i);
