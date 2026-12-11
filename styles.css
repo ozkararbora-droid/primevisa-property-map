@@ -103,6 +103,7 @@ html,body{overflow:hidden}#app{height:100vh;height:100dvh;grid-template-rows:76p
 .side-head h2{font-size:14px}.count{font-size:11px}
 .actions .btn{font-size:11px;padding:10px 7px}
 .delivery-badge{display:inline-block;margin-top:5px;padding:3px 6px;border:1px solid #dce4ef;border-radius:4px;font-size:9px;line-height:1.4;color:#53667a;background:#f5f7fa}
+.card[data-id^="Zafido|"] .name{white-space:normal;line-height:1.35;overflow-wrap:anywhere}
 .delivery-badge.ready{color:#24634c;background:#edf6f0;border-color:#cee2d6}
 .topbar{gap:10px}.top-actions button{font-size:12px;padding:9px 10px;white-space:nowrap}
 .summary{font-size:10px}.brand-sub{font-size:9px}

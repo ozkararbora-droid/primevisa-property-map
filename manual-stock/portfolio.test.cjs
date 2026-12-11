@@ -53,11 +53,12 @@ test('manual master updates preserve the direct price lists and tolerate their i
  const smart={...records[0],id:'SHomes / SHG|Elysium Gardens|D10',firm:'SHomes / SHG',status:'Booked'};
  const oikos={...records[0],id:'OIKOS|MERIDIA GRAND|A02',firm:'OIKOS',status:'Sold'};
  const athenian={...records[0],id:'Athenian Homes|Urban Grove Residences|GF1',firm:'Athenian Homes',status:'Sold'};
- records.push(smart,oikos,athenian);
+ const zafido={...records[0],id:'Zafido|Venus - Elliniko|GF1',firm:'Zafido',status:'Reserved'};
+ records.push(smart,oikos,athenian,zafido);
  const units=[{id:'A',status:'Sold'},{id:'B',status:'Reserved'},{id:smart.id,status:'Available'},
-  {id:oikos.id,status:'Available'},{id:athenian.id,status:'Available'},
+  {id:zafido.id,status:'Available'},{id:oikos.id,status:'Available'},{id:athenian.id,status:'Available'},
   {id:'OIKOS|Older project|01',status:'Available'}];
  assert.equal(a.applyStatuses(records,units),2);
- assert.deepEqual(records.map(r=>r.status),['Sold','Reserved','Booked','Sold','Sold']);
- assert.throws(()=>a.applyStatuses([smart,oikos,athenian],units));
+ assert.deepEqual(records.map(r=>r.status),['Sold','Reserved','Booked','Sold','Sold','Reserved']);
+ assert.throws(()=>a.applyStatuses([smart,oikos,athenian,zafido],units));
 });

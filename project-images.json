@@ -474,30 +474,6 @@
       "interiorKind": "sample-interior"
     },
     {
-      "firm": "Zafido",
-      "project": "Dimosthenous 270 - Kallithea",
-      "exterior": null,
-      "interior": null,
-      "source": null,
-      "interiorKind": "sample-interior"
-    },
-    {
-      "firm": "Zafido",
-      "project": "Menandrou & Nirvana 6 - Ilioupoli",
-      "exterior": null,
-      "interior": null,
-      "source": null,
-      "interiorKind": "sample-interior"
-    },
-    {
-      "firm": "Zafido",
-      "project": "Navarinou 5 & Kosti Palama - CHALANDRI",
-      "exterior": null,
-      "interior": null,
-      "source": null,
-      "interiorKind": "sample-interior"
-    },
-    {
       "firm": "Santheos",
       "project": "VenizelouPi",
       "exterior": "https://www.santheos.com/wp-content/uploads/2026/08/project-elvenizelou-st-035.webp",
@@ -528,6 +504,113 @@
       "exterior": "assets/projects/athenian-parkview-exterior.webp",
       "interior": "assets/projects/athenian-parkview-interior.webp",
       "secondary": "assets/projects/athenian-parkview-rooftop.webp"
+    },
+    {
+      "firm": "Zafido",
+      "project": "Venus - Elliniko",
+      "sourceKind": "company-brochure-render",
+      "exterior": "assets/projects/zafido/elliniko-exterior.webp",
+      "secondary": "assets/projects/zafido/elliniko-pool.webp",
+      "secondaryLabel": "Havuz",
+      "galleryOrder": [
+        "exterior",
+        "interior",
+        "secondary"
+      ],
+      "galleryFit": "contain",
+      "interior": "assets/projects/zafido/elliniko-interior.webp",
+      "interiorKind": "official-project-interior-render"
+    },
+    {
+      "firm": "Zafido",
+      "project": "Dimosthenous 270 - Kallithea",
+      "sourceKind": "company-brochure-render",
+      "exterior": "assets/projects/zafido/kallithea-exterior.webp",
+      "secondary": "assets/projects/zafido/kallithea-night.webp",
+      "secondaryLabel": "Gece görünümü",
+      "galleryOrder": [
+        "exterior",
+        "interior",
+        "secondary"
+      ],
+      "galleryFit": "contain"
+    },
+    {
+      "firm": "Zafido",
+      "project": "Menandrou & Nirvana 6 - Ilioupoli",
+      "sourceKind": "company-brochure-render",
+      "exterior": "assets/projects/zafido/ilioupoli-exterior.webp",
+      "secondary": "assets/projects/zafido/ilioupoli-facade.webp",
+      "secondaryLabel": "Ön cephe",
+      "galleryOrder": [
+        "exterior",
+        "interior",
+        "secondary"
+      ],
+      "galleryFit": "contain",
+      "interior": "assets/projects/zafido/ilioupoli-interior.webp",
+      "interiorKind": "official-project-interior-render",
+      "unitImages": {
+        "A GF2": {
+          "interior": "assets/projects/zafido/ilioupoli-interior-gf2.webp"
+        },
+        "1.1": {
+          "interior": "assets/projects/zafido/ilioupoli-interior-11.webp"
+        },
+        "1.2": {
+          "interior": "assets/projects/zafido/ilioupoli-interior-12.webp"
+        }
+      }
+    },
+    {
+      "firm": "Zafido",
+      "project": "Navarinou 5 & Kosti Palama - CHALANDRI",
+      "sourceKind": "company-brochure-render",
+      "exterior": "assets/projects/zafido/chalandri-exterior.webp",
+      "secondary": "assets/projects/zafido/chalandri-garden.webp",
+      "secondaryLabel": "Avlu",
+      "galleryOrder": [
+        "exterior",
+        "interior",
+        "secondary"
+      ],
+      "galleryFit": "contain",
+      "interior": "assets/projects/zafido/chalandri-interior.webp",
+      "interiorKind": "official-project-interior-render",
+      "unitImages": {
+        "B GF3": {
+          "exterior": "assets/projects/zafido/chalandri-exterior-b.webp",
+          "interior": "assets/projects/zafido/chalandri-interior-b.webp"
+        },
+        "B GF6": {
+          "exterior": "assets/projects/zafido/chalandri-exterior-b.webp",
+          "interior": "assets/projects/zafido/chalandri-interior-b.webp"
+        },
+        "B M1": {
+          "exterior": "assets/projects/zafido/chalandri-exterior-b.webp",
+          "interior": "assets/projects/zafido/chalandri-interior-b.webp"
+        },
+        "B 1.5": {
+          "exterior": "assets/projects/zafido/chalandri-exterior-b.webp",
+          "interior": "assets/projects/zafido/chalandri-interior-b.webp"
+        }
+      }
+    },
+    {
+      "firm": "Zafido",
+      "project": "Psiloreiti 39 - GLYFADA",
+      "sourceKind": "company-brochure-render",
+      "exterior": "assets/projects/zafido/glyfada-exterior.webp",
+      "secondary": "assets/projects/zafido/glyfada-facade.webp",
+      "secondaryLabel": "Ön cephe",
+      "galleryOrder": [
+        "exterior",
+        "interior",
+        "secondary"
+      ],
+      "galleryFit": "contain",
+      "interior": "assets/projects/zafido/glyfada-interior.webp",
+      "interiorKind": "official-project-interior-render"
     }
   ],
   "unresolved": [
@@ -540,21 +623,6 @@
       "firm": "Santheos",
       "project": "Eleutherias",
       "reason": "No project-specific image found in public project directory."
-    },
-    {
-      "firm": "Zafido",
-      "project": "Dimosthenous 270 - Kallithea",
-      "reason": "Found a third-party gallery listing but could not obtain a stable image file for this exact address."
-    },
-    {
-      "firm": "Zafido",
-      "project": "Menandrou & Nirvana 6 - Ilioupoli",
-      "reason": "No exact project image could be verified from accessible developer or social sources."
-    },
-    {
-      "firm": "Zafido",
-      "project": "Navarinou 5 & Kosti Palama - CHALANDRI",
-      "reason": "No exact project image could be verified from accessible developer or broker sources."
     }
   ]
 }

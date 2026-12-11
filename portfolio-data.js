@@ -87,8 +87,13 @@
   }catch{/* Optional; the UI provides fallback project images. */}
   return [];
  }
+ // Some brochures distinguish buildings and individual interiors within one project.
+ function unitImages(project,unit){
+  const images=project?.unitImages;
+  return images&&Object.hasOwn(images,unit)?{...project,...images[unit]}:project;
+ }
  // These firms publish their own stock. The manual master check covers the other firms.
- const directStockFirms=new Set(['OIKOS','SHomes / SHG','Athenian Homes']);
+ const directStockFirms=new Set(['OIKOS','SHomes / SHG','Athenian Homes','Zafido']);
  function applyStatuses(records,units){
   if(!Array.isArray(units)||!units.length)throw Error('Ana tablodan stok listesi alınamadı.');
   const masterOwned=records.filter(r=>!directStockFirms.has(r.firm)&&!directStockFirms.has(r.id.split('|',1)[0]));
@@ -107,5 +112,5 @@
   for(const r of masterOwned)r.status=byId.get(r.id);
   return masterOwned.length;
  }
- globalThis.PVPortfolio={load,images,validate,applyStatuses};
+ globalThis.PVPortfolio={load,images,unitImages,validate,applyStatuses};
 })();
