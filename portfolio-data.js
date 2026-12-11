@@ -91,20 +91,19 @@
  const directStockFirms=new Set(['OIKOS','SHomes / SHG','Athenian Homes']);
  function applyStatuses(records,units){
   if(!Array.isArray(units)||!units.length)throw Error('Ana tablodan stok listesi alınamadı.');
+  const masterOwned=records.filter(r=>!directStockFirms.has(r.firm)&&!directStockFirms.has(r.id.split('|',1)[0]));
+  if(!masterOwned.length)throw Error('Bu portföyde ana tablodan kontrol edilecek konut bulunmuyor.');
+  const expectedIds=new Set(masterOwned.map(r=>r.id));
   const byId=new Map();
   for(const u of units){
-   if(!u||typeof u.id!=='string'||!u.id.trim()||byId.has(u.id)||!allowedStatuses.has(u.status))
+   if(!u||typeof u.id!=='string'||!u.id.trim())throw Error('Ana tabloda kimliği eksik bir konut var. Güncelleme uygulanmadı.');
+   if(!expectedIds.has(u.id))continue;
+   if(byId.has(u.id)||!allowedStatuses.has(u.status))
     throw Error('Ana tabloda eksik, tekrarlanan veya tanınmayan durum var. Güncelleme uygulanmadı.');
    byId.set(u.id,u.status);
   }
-  const masterOwned=records.filter(r=>!directStockFirms.has(r.firm));
-  const directIds=new Set(records.filter(r=>directStockFirms.has(r.firm)).map(r=>r.id));
-  for(const id of byId.keys()){
-   if(directIds.has(id)||directStockFirms.has(id.split('|',1)[0]))byId.delete(id);
-  }
   const missing=masterOwned.filter(r=>!byId.has(r.id));
   if(missing.length)throw Error(missing.length+' konut ana tabloda bulunamadı. Güncelleme uygulanmadı.');
-  if(byId.size!==masterOwned.length)throw Error('Ana tablodaki ve yayımlanan portföydeki konut listeleri farklı. Güncelleme uygulanmadı.');
   for(const r of masterOwned)r.status=byId.get(r.id);
   return masterOwned.length;
  }

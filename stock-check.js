@@ -40,7 +40,7 @@
    sourceRead=true;
    endpoint=url;try{localStorage.setItem(KEY,url)}catch{}
    const count=applyStock(response.units);
-   b.dataset.state='success';b.textContent='✓ Ana Tablo Kontrol Edildi';
+   b.dataset.state='success';b.textContent='✓ '+count+' konut kontrol edildi';
    b.title=count+' konutun satış durumu ana tabloyla eşleştirildi · '+new Date().toLocaleTimeString('tr-TR',{timeZone:'Europe/Istanbul'})+' · Bu oturum için güncellendi';
   }catch(error){
    b.dataset.state='unavailable';b.textContent='⚠ Kontrol tamamlanamadı';b.title=error.message;
