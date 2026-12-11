@@ -78,7 +78,20 @@
     notice=[notice,'OIKOS proje güncellemesi alınamadı. Ana portföydeki son kayıtlar gösteriliyor.'].filter(Boolean).join(' ');
    }
   }
-  return {data,notice,masterRecords};
+  const otherRecords=data.records.filter(r=>r.firm!=='Santheos');
+  let santheos=[];
+  try{
+   const provider=await import('./santheos-stock.js?v=20261211');
+   const result=await provider.loadSantheos();
+   validate({...data,records:[...otherRecords,...result.records],unitCount:otherRecords.length+result.records.length});
+   santheos=result.records;
+   notice=[notice,result.notice].filter(Boolean).join(' ');
+  }catch(error){
+   console.warn(error);
+   notice=[notice,'Santheos listesi yüklenemedi.'].filter(Boolean).join(' ');
+  }
+  const records=[...otherRecords,...santheos];
+  return {data:{...data,records,unitCount:records.length},notice,masterRecords};
  }
  async function images(){
   try{
@@ -93,7 +106,7 @@
   return images&&Object.hasOwn(images,unit)?{...project,...images[unit]}:project;
  }
  // These firms publish their own stock. The manual master check covers the other firms.
- const directStockFirms=new Set(['OIKOS','SHomes / SHG','Athenian Homes','Zafido']);
+ const directStockFirms=new Set(['OIKOS','SHomes / SHG','Athenian Homes','Zafido','Santheos']);
  function applyStatuses(records,units){
   if(!Array.isArray(units)||!units.length)throw Error('Ana tablodan stok listesi alınamadı.');
   const masterOwned=records.filter(r=>!directStockFirms.has(r.firm)&&!directStockFirms.has(r.id.split('|',1)[0]));
