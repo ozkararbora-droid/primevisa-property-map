@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-10T14:00:15Z",
+  "checkedAt": "2026-12-11T14:55:26Z",
   "projectCount": 12,
   "unitCount": 49,
   "updateCount": 59,
@@ -1266,7 +1266,7 @@
       "sourceDocumentDate": "2026-12-09"
     },
     "OIKOS|AENAON RESIDENCES|D01": {
-      "status": "Available",
+      "status": "On Hold",
       "bedrooms": 1,
       "bathrooms": 1,
       "internal": 38.53,
@@ -1274,7 +1274,7 @@
       "outdoor": 6.83,
       "floor": "4",
       "price": 273000,
-      "sourceDocumentDate": "2026-12-06"
+      "sourceDocumentDate": "2026-12-11"
     },
     "OIKOS|CELESTIA|D01": {
       "status": "Sold",
