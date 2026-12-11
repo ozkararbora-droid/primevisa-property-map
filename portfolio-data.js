@@ -81,7 +81,7 @@
   const otherRecords=data.records.filter(r=>r.firm!=='Santheos');
   let santheos=[];
   try{
-   const provider=await import('./santheos-stock.js?v=20261211');
+   const provider=await import('./santheos-stock.js?v=20261211-santheos2');
    const result=await provider.loadSantheos();
    validate({...data,records:[...otherRecords,...result.records],unitCount:otherRecords.length+result.records.length});
    santheos=result.records;

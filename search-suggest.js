@@ -1,5 +1,5 @@
-import { fold, kindLabel } from './search-index.js?v=20261203-search';
-export { fold, createIndex } from './search-index.js?v=20261203-search';
+import { fold, kindLabel } from './search-index.js?v=20261211-santheos2';
+export { fold, createIndex } from './search-index.js?v=20261211-santheos2';
 
 export function bindSuggestions(inputs, { suggest, onType, onChoose, onSubmit }) {
   const popup = document.createElement('div'), list = document.createElement('div');

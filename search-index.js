@@ -36,6 +36,15 @@ const variants = [
   ['district', 'Kifisia', 'Kifissia', 'Κηφισιά'],
   ['district', 'Ilion', 'Ilio', 'Ίλιον'],
   ['district', 'Kallithea', 'Kalithea', 'Καλλιθέα'],
+  ['district', 'Nea Smyrni', 'Nea Smirni', 'Nea Smyrni Municipality', 'Νέα Σμύρνη', 'Νέας Σμύρνης'],
+  ['area', 'Ano Glyfada', 'Ano Glifada', 'Άνω Γλυφάδα'],
+  ['district', 'Glyfada', 'Glifada', 'Γλυφάδα'],
+  ['district', 'Alimos', 'Άλιμος'],
+  ['district', 'Moschato', 'Moshato', 'Μοσχάτο'],
+  ['district', 'Metamorfosi', 'Metamorphosi', 'Μεταμόρφωση'],
+  ['area', 'Artemida', 'Artemis', 'Αρτέμιδα', 'Άρτεμις'],
+  ['area', 'Koukaki', 'Κουκάκι'],
+  ['area', 'Mati', 'Μάτι'],
   ['district', 'Peristeri', 'Περιστέρι']
 ];
 const aliases = new Map();

@@ -32,8 +32,12 @@ function units(p,rows,checkedAt){
  const records=[],seen=new Set();
  for(const row of rows.slice(start+1)){
   const val=re=>row[head.findIndex(v=>re.test(v))]||'';
-  const unit=row[0],price=num(val(/^Price/i)),explicit=val(/^Status$/i),notes=val(/^Notes$/i);
-  if(!unit||!price||(head.includes('Status')&&!/^available$/i.test(explicit))||/sold|reserved|booked|on hold|under offer|locked|unavailable/i.test(notes))continue;
+  const unit=row[0],rawPrice=val(/^Price/i),explicit=val(/^Status$/i),notes=val(/^Notes$/i);
+  if(/^Info$/i.test(unit))break;
+  const price=num(rawPrice.replace(/[€\s]/g,''));
+  const hasUnitArea=num(val(/^(Size$|Interior Area|Total Size|Total Area)/i))!==null;
+  if(rawPrice&&!price)continue;
+  if(!unit||(!price&&!(hasUnitArea&&val(/^Floor$/i)))||(explicit&&!/^available$/i.test(explicit))||/sold|reserved|booked|on hold|under offer|locked|unavailable/i.test(notes))continue;
   if(seen.has(unit))throw Error('Tekrarlanan daire');seen.add(unit);
   const layoutLabel=val(/^Bedrooms$/i),balconyArea=num(val(/^Balcon/i)),garden=num(val(/^Garden Area/i))??num(val(/^Garden$/i)),veranda=num(val(/^Veranda/i));
   const outside=[balconyArea,garden,veranda].filter(Number.isFinite);
@@ -41,12 +45,12 @@ function units(p,rows,checkedAt){
    mapUrl:p.mapUrl||'https://www.google.com/maps/search/?api=1&query='+p.lat+','+p.lng,media:p.media,source:sheet+'/edit#gid='+p.gid,
    floor:val(/^Floor$/i),layoutLabel,bedrooms:/^\d+/.test(layoutLabel)?parseInt(layoutLabel,10):null,internal:num(val(/^(Size$|Interior Area)/i)),total:num(val(/^Total (Area|Size)/i)),outdoor:outside.length?outside.reduce((a,b)=>a+b):null,
    balconyArea,parking:val(/^Parking/i),delivery,deliveryDate,price,status:explicit?'Available':'Check Availability',lastCheckedAt:checkedAt,
-   dataNote:explicit?'Santheos tablosunda müsait.':'Santheos müsait proje listesinde fiyatlandırılmıştır. Daire bazında durum belirtilmemiştir.'});
+   dataNote:explicit?'Santheos tablosunda müsait.':'Santheos’un Available listesinde yer alıyor. Daire bazında ayrı bir müsaitlik durumu belirtilmemiştir.'});
  }
  return records;
 }
 export async function loadSantheos(){
- const res=await fetch('./santheos-projects.json',{cache:'no-cache'});
+ const res=await fetch('./santheos-projects.json?v=20261211-santheos2',{cache:'no-cache'});
  if(!res.ok)throw Error('Santheos proje listesi alınamadı.');
  const {projects,checkedAt}=await res.json(),signal=AbortSignal.timeout(9000);
  let active=projects,fromIndex=false,unknown=false;
