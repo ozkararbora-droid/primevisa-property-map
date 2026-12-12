@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T14:29:20Z",
+  "generatedAt": "2026-12-12T12:29:19Z",
   "sourceSpreadsheet": "PrimeVisa Property Master",
   "unitCount": 1029,
   "records": [
@@ -18026,23 +18026,22 @@
       "parking": "1 parking space",
       "storage": "",
       "price": 297500,
-      "status": "Available",
+      "status": "Check Availability",
       "gv": "",
       "delivery": "01.09.2027",
       "deliveryDate": "2027-09-01",
       "rental": "",
       "source": "https://docs.google.com/spreadsheets/d/1OgzVtRtyIQEaVqFUSwTWCOG_wUK7VdILvTsmlxlc8-M/edit",
-      "freshness": "🟢 Kaynaktan kontrol edildi",
+      "freshness": "🟡 Teyit gerekli",
       "media": "https://docs.google.com/spreadsheets/d/1OgzVtRtyIQEaVqFUSwTWCOG_wUK7VdILvTsmlxlc8-M/edit",
       "lat": 38.021,
       "lng": 23.858,
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Leoforos%20Spaton%2036%2C%20Gerakas%2C%20Greece",
       "precision": "Address source-verified · pin approx",
-      "sourceStatus": "Available",
-      "lastCheckedAt": "2026-12-02T10:36:00Z",
+      "sourceStatus": "Not listed in current source — Check Availability",
+      "lastCheckedAt": "2026-12-12T12:29:19Z",
       "previousStatus": "Available",
-      "sourceDocumentDate": "2026-12-02",
-      "dataNote": "02.12.2026 ST-047 Spat proje sekmesinde explicit Available 297.500 EUR olarak yeniden teyit edildi."
+      "dataNote": "12.12.2026 kontrolü: ST-047 Spat güncel proje sekmesinde B-3 bulunmadı. Kaynakta olmayan birim müsait sayılmadı; fiyat korunarak Check Availability yapıldı."
     },
     {
       "id": "Santheos|Spat|B-4",
@@ -34388,7 +34387,7 @@
     }
   ],
   "audit": {
-    "checkedAt": "2026-12-11T14:29:20Z",
+    "checkedAt": "2026-12-12T12:29:19Z",
     "matchedUnits": 837,
     "missingSourceUnits": 107,
     "staticDocumentUnits": 168,
@@ -34496,9 +34495,9 @@
       ]
     },
     "oikosRefresh": {
-      "checkedAt": "2026-12-11T14:29:20Z",
-      "documentUpdatedAt": "2026-12-11T14:16:42.975Z",
-      "sourceDocumentDate": "2026-12-11",
+      "checkedAt": "2026-12-12T12:29:19Z",
+      "documentUpdatedAt": "2026-12-12T12:27:00.728Z",
+      "sourceDocumentDate": "2026-12-12",
       "sourceUnits": 292,
       "matchedUnits": 230,
       "preservedMissingSourceUnits": 54,
@@ -34510,31 +34509,28 @@
         "KNOWLODGE": 1,
         "ELIKON": 1
       },
-      "statusChanges": 1,
+      "statusChanges": 0,
       "priceChanges": 0,
-      "changes": [
-        "AENAON D01 Available → On Hold"
-      ],
+      "changes": [],
       "coordinateRule": "MERIDIA GRAND ve diğer kaynak-only birimler doğrulanmış Map Data koordinatı gerektirir; koordinat uydurulmadı.",
-      "note": "20 proje sekmesi ve _Overrides karşılaştırıldı. AENAON D01 doğrudan kaynakta On hold 17/12 olarak güncellendi; kaynakta olmayan eski kayıtlar korunarak müsait yapılmadı.",
+      "note": "20 proje sekmesi + _Overrides tam karşılaştırıldı; doğrulanmış yeni stok, durum veya fiyat farkı bulunmadı. Kaynakta görünmeyen portföy kayıtları korundu.",
       "propertyFieldChangeUnits": 0,
       "sourceStatusUpdates": 0
     },
     "shgRefresh": {
-      "checkedAt": "2026-12-11T14:29:20Z",
+      "checkedAt": "2026-12-12T12:29:19Z",
       "documentUpdatedAt": "2026-12-11T14:11:23.095Z",
       "source": "https://docs.google.com/spreadsheets/d/1Z7NXBSHGAD1K_h0X-7vJnONxqmVNDybkOIypdiACM4c/edit?gid=0#gid=0",
       "matchedUnits": 236,
-      "statusChanges": 2,
+      "statusChanges": 0,
       "priceChanges": 0,
-      "changes": [
-        "Elysium Gardens MAIS10 Booked → Available",
-        "Elysium Gardens MAIS11 Booked → Available"
-      ],
-      "note": "List 236/236 karşılaştırıldı; MAIS10 ve MAIS11 doğrudan kaynakta [1] Available olarak doğrulandı."
+      "changes": [],
+      "note": "SHG List 236/236 kaynak ünitesiyle tam karşılaştırıldı; doğrulanmış yeni durum veya fiyat farkı bulunmadı.",
+      "sourceDocumentDate": "2026-12-11",
+      "propertyFieldChangeUnits": 0
     },
     "hestiaRefresh": {
-      "checkedAt": "2026-12-10T20:29:00Z",
+      "checkedAt": "2026-12-12T12:29:19Z",
       "sourceModifiedAt": "2026-12-09T07:42:26.476Z",
       "sourceDocumentDate": null,
       "sourceUnits": 76,
@@ -34543,50 +34539,41 @@
       "missingProjectSheets": [
         "ORION"
       ],
-      "statusChanges": 5,
-      "priceChanges": 0,
-      "changes": [
-        "DELOS 202 Sold → Available",
-        "DELOS 208 Locked → Available",
-        "DELOS 308 Locked → Available",
-        "DELOS 408 Locked → Available",
-        "PARAGON II E1 Locked → Available"
-      ],
-      "note": "Dört erişilebilir sekme okundu. Boş Condition + pozitif satış fiyatı kuralı uygulandı; ORION kaynakta yok ve eski kayıtlar korundu."
-    },
-    "zafidoRefresh": {
-      "checkedAt": "2026-12-10T20:29:00Z",
-      "documentUpdatedAt": "2026-12-10T08:37:48.274Z",
-      "sourceDocumentDate": null,
-      "sourceUnits": 45,
-      "matchedUnits": 13,
-      "preservedMissingSourceUnits": 38,
-      "unmappedSourceUnits": 32,
-      "statusChanges": 3,
-      "priceChanges": 0,
-      "changes": [
-        "Menandrou 1.2 Available → Reserved",
-        "Menandrou 2.2 Available → Reserved",
-        "Navarinou B M1 Reserved → Available",
-        "Dimosthenous 3.3 eklendi: Available €295000"
-      ],
-      "note": "250k Threshold kontrol edildi. 3.3 için doğrulanmış proje Map Data koordinatı kullanıldı; listede olmayan eski kayıtlar korunarak müsait yapılmadı.",
-      "propertyFieldChangeUnits": 0
-    },
-    "santheosRefresh": {
-      "checkedAt": "2026-12-10T20:29:00Z",
-      "documentUpdatedAt": "2026-12-10T09:14:16.111Z",
-      "sourceDocumentDate": null,
-      "sheetsChecked": 23,
       "statusChanges": 0,
       "priceChanges": 0,
       "changes": [],
-      "note": "Available envanteri ve 23 proje sekmesi kontrol edildi. Açık durum olmayan veya kaynakta bulunmayan kayıtlar Check Availability olarak korundu.",
+      "note": "All projects_Price Table.xlsx içindeki 4 erişilebilir sekme ve 76 birim Condition/Price kurallarıyla kontrol edildi; yeni fark yok. ORION sekmesi kaynakta bulunmadığı için 22 eski kayıt korundu."
+    },
+    "zafidoRefresh": {
+      "checkedAt": "2026-12-12T12:29:19Z",
+      "documentUpdatedAt": "2026-12-11T12:42:51.327Z",
+      "sourceDocumentDate": "2026-12-11",
+      "sourceUnits": 43,
+      "matchedUnits": 11,
+      "preservedMissingSourceUnits": 40,
+      "unmappedSourceUnits": 32,
+      "statusChanges": 0,
+      "priceChanges": 0,
+      "changes": [],
+      "note": "250k Threshold kaynağındaki 43 birim kontrol edildi. 11 mevcut ID eşleşti; 32 kaynak birimi doğrulanmış Map Data koordinatı olmadığı için eklenmedi. Kaynakta görünmeyen 40 portföy kaydı korundu.",
+      "propertyFieldChangeUnits": 0
+    },
+    "santheosRefresh": {
+      "checkedAt": "2026-12-12T12:29:19Z",
+      "documentUpdatedAt": "2026-12-10T09:14:16.111Z",
+      "sourceDocumentDate": null,
+      "sheetsChecked": 23,
+      "statusChanges": 1,
+      "priceChanges": 0,
+      "changes": [
+        "Spat B-3: Available → Check Availability (kaynakta bulunmuyor; €297.500 fiyat korundu)"
+      ],
+      "note": "Available envanteri ve 22 proje sekmesi kontrol edildi. Spat B-3 güncel kaynakta bulunmadığı için Check Availability yapıldı; açık durum kanıtı olmayan diğer kayıtlar teyit durumunda korundu.",
       "availabilityRule": "Units without an explicit source status remain Check Availability.",
       "unmappedPriceUpdates": 2
     },
     "staticSourceSearch": {
-      "checkedAt": "2026-12-10T20:29:00Z",
+      "checkedAt": "2026-12-12T12:29:19Z",
       "terraceHeights": {
         "latestDocumentDate": "2026-11-05",
         "newerFileFound": false,
