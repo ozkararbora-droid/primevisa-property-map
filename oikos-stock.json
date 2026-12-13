@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-11T16:00:58Z",
+  "checkedAt": "2026-12-13T17:06:21Z",
   "projectCount": 12,
   "unitCount": 49,
   "updateCount": 59,
@@ -1325,7 +1325,7 @@
       "sourceDocumentDate": "2026-12-09"
     },
     "OIKOS|KIFISIA SUITES|GF12": {
-      "status": "Available",
+      "status": "On Hold",
       "bedrooms": 2,
       "bathrooms": 1,
       "internal": 80.55,
@@ -1333,7 +1333,11 @@
       "outdoor": 21,
       "floor": "GF",
       "price": 380000,
-      "sourceDocumentDate": "2026-12-10"
+      "sourceDocumentDate": "2026-12-13",
+      "sourceStatus": "On hold 18/12",
+      "previousStatus": "Available",
+      "sourceModifiedAt": "2026-12-13T16:56:48.876Z",
+      "dataNote": "13.12.2026 kaynak kontrolü: GF12 Available → On Hold (18/12); satış fiyatı €380.000 olarak değişmedi."
     },
     "OIKOS|MERIDIA GRAND|F4": {
       "status": "Available",
