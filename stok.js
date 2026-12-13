@@ -20,7 +20,7 @@
   for(const r of filtered.slice(page*size,(page+1)*size)){
    const tr=$('list').insertRow();
    cell(tr,r.firm);cell(tr,r.project,r.unit);cell(tr,r.area||'—',r.address);
-   const note=r.stockListed===false?'Son firma listesinde bulunmuyor':r.status==='On Hold'?r.sourceStatus:'';
+   const note=[r.stockListed===false?'Son firma listesinde bulunmuyor':r.status==='On Hold'?r.sourceStatus:'',r.visaNote].filter(Boolean).join(' · ');
    cell(tr,PVPortfolio.statuses[r.status],note).className='status';cell(tr,r.price==null?'Fiyat bekleniyor':fmt.format(r.price)).className='price';
    const doc=r.sourceDocumentDate&&date(r.sourceDocumentDate)!=='Belirtilmemiş'?'Belge '+date(r.sourceDocumentDate):'';
    cell(tr,date(r.lastCheckedAt),[r.stockBasis==='document'?'PDF · güncel teyit gerekir':'',doc].filter(Boolean).join(' · '));
@@ -29,7 +29,13 @@
     const link=document.createElement('a'),url=new URL('./index.html',location.href);
     url.searchParams.set('firm',r.firm);url.searchParams.set('status','all');url.searchParams.set('id',r.id);
     link.href=url.href;link.textContent='Haritada aç';td.append(link);
-   }else td.textContent=r.locationPending?'Konum bekliyor':'250.000 € altı';
+   }else{
+    td.textContent=r.locationPending?'Konum bekliyor':'250.000 € altı';
+    if(r.locationPending&&/^https?:\/\//i.test(r.mapUrl||'')){
+     const small=document.createElement('small'),link=document.createElement('a');
+     link.href=r.mapUrl;link.textContent='Firma konumu';small.append(link);td.append(small);
+    }
+   }
   }
   $('page').textContent=filtered.length?(page+1)+' / '+pages:'';
   $('prev').disabled=page===0;$('next').disabled=page>=pages-1;
