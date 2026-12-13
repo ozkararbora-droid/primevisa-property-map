@@ -40,15 +40,16 @@ const propertyLine=(r,label='')=>{
  const fields=[['Proje',r.project],['Daire',r.unit],['Fiyat',money(r.price)],['Kat',floor(r)],['Oda',r.rooms??r.roomCount],['Yatak',r.bedrooms],['Banyo',r.bathrooms],['İç m²',number(r.internal)],['Dış m²',number(r.outdoor)],['Toplam m²',number(r.total)]];
  return '<div class="property-line'+(label?' property-extreme':'')+'"><span>'+(label?'<b class="property-badge">'+esc(label)+'</b> ':'')+fields.map(([k,v])=>'<span class="property-field'+(k==='Fiyat'?' property-price':'')+'"><span class="property-key">'+esc(k)+':</span> <strong>'+esc(value(v))+'</strong></span>').join('<i class="property-divider" aria-hidden="true"> · </i>')+'</span></div>';
 };
+const alternativeRecords=()=>data.records.filter(r=>r.firm!=='Zafido'||r.sourceStatus!=='Not listed in current source');
 const alternativeNote='<p class="alternatives-note">Fiyat uçları projenin Müsait grubuna göredir. Alternatifler aynı firma, proje ve mevcut adres/blok bilgisine göre eşleştirilir; blok bilgisi yoksa bina teyidi gerekir. -: kaynakta yok. Teyit bekleyen evler Müsait grubuna dahildir.</p>';
 const alternativeSection=(r,list,offset=0,total=list.length)=>{
  if(!total)return '<section class="alternatives-section"><div class="alternatives-title"><b>'+esc(r.project)+' · '+esc(r.unit)+'</b></div><div class="alternatives-lines"><p class="alternatives-empty">Uygun alternatif yok</p></div></section>';
- const range=PVAlternatives.extremes(r,data.records);
+ const range=PVAlternatives.extremes(r,alternativeRecords());
  return '<section class="alternatives-section"><div class="alternatives-title"><b>'+esc(r.project)+' · '+esc(r.unit)+'</b><span>'+total+' alternatif · en fazla +10.000 €'+(offset?' · devamı':'')+'</span></div><div class="alternatives-lines">'+(!offset&&range.length?propertyLine(range[0],'En uygun Fiyat')+propertyLine(range[1],'En Yüksek Fiyat'):'')+(list.length?list.map(r=>propertyLine(r)).join(''):'<p class="alternatives-empty">Uygun alternatif yok.</p>')+'</div></section>';
 };
 function packAlternatives(rows){
  const pages=[];let current=[],used=0;
- for(const r of rows){const list=PVAlternatives.find(r,data.records);
+ for(const r of rows){const list=PVAlternatives.find(r,alternativeRecords());
   for(let j=0;j<Math.max(1,list.length);j+=20){const part={record:r,list:list.slice(j,j+20),offset:j,total:list.length};const cost=part.list.length+7;
    if(current.length&&used+cost>30){pages.push(current);current=[];used=0}
    current.push(part);used+=cost;
@@ -58,7 +59,7 @@ function packAlternatives(rows){
 }
 
 function render(){$('documentLetterhead').innerHTML=letterhead();$('companyContact').innerHTML=contactBlock();const records=new Map(data.records.map(r=>[r.id,r])),rows=selected.map(id=>records.get(id)).filter(Boolean),missing=selected.length-rows.length;$('summary').textContent=`${rows.length} ev karşılaştırılıyor${missing?` · ${missing} ev artık portföyde bulunmuyor`:''}. ${rows.length>1?'Tüm evleri görmek için tabloyu yatay kaydırabilirsiniz.':''}${notice?' '+notice:''}`;if(!rows.length){$('printPages').innerHTML='';document.body.classList.remove('has-print-pages');$('printOffer').disabled=true;$('comparison').innerHTML='<div class="empty"><h2>Henüz karşılaştırılacak ev yok</h2><p>Haritadaki ev kartlarının yıldızına basarak favorilerinizi seçin.</p><a href="./index.html">Evleri keşfet</a></div>';return}
-$('comparison').innerHTML=buildTable(rows)+'<div class="alternatives-heading">Aynı binadaki alternatifler</div><div class="alternatives-grid">'+rows.map(r=>alternativeSection(r,PVAlternatives.find(r,data.records))).join('')+'</div><p class="alternatives-legend">Oda / yatak odası ayrı gösterilir · Alanlar m² · -: kaynakta yok · Müsait grubunda teyit bekleyenler dahildir.</p>';
+$('comparison').innerHTML=buildTable(rows)+'<div class="alternatives-heading">Aynı binadaki alternatifler</div><div class="alternatives-grid">'+rows.map(r=>alternativeSection(r,PVAlternatives.find(r,alternativeRecords()))).join('')+'</div><p class="alternatives-legend">Oda / yatak odası ayrı gösterilir · Alanlar m² · -: kaynakta yok · Müsait grubunda teyit bekleyenler dahildir.</p>';
 const brandSrc=document.querySelector('.brand-art img')?.getAttribute('src')||'',client=$('clientName').value.trim(),alternativePages=packAlternatives(rows),totalPages=Math.ceil(rows.length/2)*2+alternativePages.length;
 const offerRef='PV-GR-'+new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Istanbul'}).replaceAll('-','');
 const screenHead=document.getElementById('documentLetterhead');if(screenHead)screenHead.innerHTML=letterhead(brandSrc);
