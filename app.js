@@ -1,6 +1,6 @@
 window.PVMapReady=(async()=>{
 const statusGroup=s=>['Available','Check','Check Availability'].includes(s)?'Available':s==='Sold'?'Sold':'Reserved';
-const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])),euro=n=>n==null?'—':new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(n),num=n=>n==null?'—':new Intl.NumberFormat('tr-TR',{maximumFractionDigits:1}).format(n),st=s=>({'Available':'Müsait','Reserved':'Rezerve','Booked':'Rezerve','On Hold':'Rezerve','Under Offer':'Rezerve','Locked':'Rezerve','Sold':'Satıldı','Check':'Müsait · teyit gerekli','Check Availability':'Müsait · teyit gerekli'}[s]||s||'—'),norm=s=>String(s||'').trim().toLowerCase();
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])),euro=n=>n==null?'—':new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(n),num=n=>n==null?'—':new Intl.NumberFormat('tr-TR',{maximumFractionDigits:1}).format(n),st=s=>PVPortfolio.statuses[s]||s||'—',norm=s=>String(s||'').trim().toLowerCase();
 const zafidoArchived=r=>r.firm==='Zafido'&&r.sourceStatus==='Not listed in current source';
 const imageKey=(firm,project)=>`${norm(firm).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim().replace(/\s+/g,' ')}|${norm(project).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim().replace(/\s+/g,' ')}`;
 let projectImageIndex=new Map();
@@ -29,10 +29,10 @@ window.pvImageError=el=>{let options;try{options=JSON.parse(el.dataset.images)}c
 const img=(r,view='exterior')=>{const options=imageOptions(r,view);return `<span class="image-frame"><img src="${esc(options[0].url)}" alt="${esc(r.project)} · ${esc(options[0].label)}" data-images="${esc(JSON.stringify(options))}" data-index="0"${options[0].contain?' style="object-fit:contain"':''} loading="lazy" referrerpolicy="no-referrer" onerror="window.pvImageError(this)"><span class="image-label">${esc(options[0].label)}</span></span>`},link=(u,t,c='')=>/^https?:\/\//i.test(String(u||''))?`<a class="${c}" href="${esc(u)}" target="_blank" rel="noopener">${t}</a>`:'';
 
 try{
-const [{data:D,notice,masterRecords},projects,searchTools]=await Promise.all([PVPortfolio.load(),PVPortfolio.images(),import('./search-suggest.js?v=20261211-santheos2').catch(error=>{console.warn('Arama önerileri yüklenemedi.',error);return null})]);
+const [{data:D,notice},searchTools]=await Promise.all([PVPortfolio.load(),import('./search-suggest.js?v=20261211-santheos2').catch(error=>{console.warn('Arama önerileri yüklenemedi.',error);return null})]);
 if(notice){const banner=$('portfolioNotice');banner.textContent=notice;banner.hidden=false;}
-projectImageIndex=new Map(projects.map(p=>[imageKey(p.firm,p.project),p]));
-const rows=(D.records||[]).filter(r=>!(r.price!=null&&String(r.price).trim()!==''&&Number.isFinite(Number(r.price))&&Number(r.price)<250000)),colors=D.firmColors||{},col=f=>colors[f]||'#546E7A';
+projectImageIndex=new Map(D.projectImages.map(p=>[imageKey(p.firm,p.project),p]));
+const rows=D.records.filter(PVPortfolio.onMap),colors=D.firmColors||{},col=f=>colors[f]||'#546E7A';
 const searchIndex=searchTools?.createIndex(rows,D.pois||[]);
 let searchBox=null, searchPick=null, searchPin=null, searchTimer=0;
 const searchFold=searchTools?.fold || norm;
@@ -78,35 +78,18 @@ const expenseSummary=r=>{
  if(bonus)return `<section class="expense-summary bonus-expense" aria-label="Satın alma masraf desteği"><div class="expense-heading">Tahmini Satın Alma Masrafları <span class="bonus-badge">MASRAF DESTEĞİ</span></div><p class="bonus-message">${esc(bonus.message)}</p><div class="bonus-prices"><div><span>Standart gider · %${maxRate}</span><del>${rentMoney(bonus.original)}</del></div><div><span>Ödeyeceğiniz gider · standart giderin %${bonus.buyerShare}’u</span><strong>${rentMoney(bonus.payable)}</strong></div></div><p>Alım satım vergisi - Tapu Harcı - Noter Ücreti - Avukatlık Ücreti - Golden Visa Başvuru Ücreti - Oturum Kartı - Sağlık Sigortası - Tercüme ve Kurye</p></section>`;
  return `<section class="expense-summary" aria-label="Tahmini alım ve başvuru giderleri"><div class="expense-heading">Tahmini Satın Alma Masrafları <span>%${minRate} – %${maxRate}</span></div><strong class="expense-range">${estimate?rentMoney(estimate.min)+' – '+rentMoney(estimate.max):'Satış bedeli belirtilmemiş'}</strong><p>Alım satım vergisi - Tapu Harcı - Noter Ücreti - Avukatlık Ücreti - Golden Visa Başvuru Ücreti - Oturum Kartı - Sağlık Sigortası - Tercüme ve Kurye</p><small>Tüm kalemler için toplam tahmini aralıktır; kesin ücret teklifi değildir.</small></section>`;
 };
-const shgPriceListUrl='https://docs.google.com/spreadsheets/d/1Z7NXBSHGAD1K_h0X-7vJnONxqmVNDybkOIypdiACM4c/edit?gid=0#gid=0';
-const isSHomes=firm=>/^(?:shomes(?:\s*\/\s*shg)?|shg|smart homes(?: group| greece)?)$/.test(norm(firm));
-const athenianPriceLists=new Map([
- ['Urban Grove Residences','./s/urban/'],
- ['The Parkview Collection','./s/parkview/']
-]);
-const sourceInfo=(r,{portfolioCard=false}={})=>{
- const shomes=isSHomes(r.firm);
- const oikos=r.firm==='OIKOS';
- const zafido=r.firm==='Zafido';
- if(portfolioCard&&r.firm!=='Santheos'&&!shomes&&!oikos&&!zafido&&r.firm!=='Athenian Homes')return '';
- const original=String(r.source??'').trim(),entries=[];
- if(r.locationSource)entries.push(link(r.locationSource,'OIKOS konum kaynağı'));
- if(r.visaSource)entries.push(link(r.visaSource,'Golden Visa proje bilgisi'));
- if(r.firm==='Santheos'){
-  entries.push(link(original,'Santheos · Fiyat ve müsaitlik'));
- }else if(zafido){
-  entries.push(link(original,'Zafido · Fiyat ve müsaitlik listesi'));
-  if(r.media)entries.push(link(r.media,'Zafido · Proje ve kat planı (PDF)'));
-  if(portfolioCard&&r.dataNote)entries.push(esc(r.dataNote));
- }else if(shomes){
-  entries.push(link(shgPriceListUrl,'Smart Homes · Fiyat ve müsaitlik listesi'));
-  entries.push(link('https://shd.global/projects/pam-025','SHD Global · PAM-025 proje sayfası'));
- }else if(original){
-  entries.push(/^https?:\/\//i.test(original)?link(original,oikos?'OIKOS Fiyat Listesi · '+r.project:'Kaynağı aç'):esc(original));
- }
- const priceList=r.firm==='Athenian Homes'&&athenianPriceLists.get(r.project);
- if(priceList)entries.push(link(new URL(priceList,document.baseURI).href,'Fiyat ve stok listesi (Excel)'));
- return entries.length?`<details class="source-note${shomes?' shomes-sources':''}"><summary>Kaynak bilgisi</summary>${entries.map(entry=>`<div>${entry}</div>`).join('')}</details>`:'';
+const sourceInfo=(r)=>{
+ const register=new URL('./stok.html',document.baseURI);
+ register.searchParams.set('id',r.id);
+ const entries=[link(register.href,'Merkezi stok kaydı')];
+ if(r.stockDocument)entries.push(link(new URL(r.stockDocument,document.baseURI).href,'Firma fiyat listesi'));
+ const source=String(r.source||'').trim();
+ if(source)entries.push(/^https?:\/\//i.test(source)?link(source,'Firma belgesi'):esc(source));
+ if(r.locationSource)entries.push(link(r.locationSource,'Konum belgesi'));
+ if(r.visaSource)entries.push(link(r.visaSource,'Proje bilgisi'));
+ if(r.firm==='Zafido'&&r.media)entries.push(link(r.media,'Proje ve kat planı (PDF)'));
+ if(r.dataNote)entries.push(esc(r.dataNote));
+ return '<details class="source-note"><summary>Kaynak bilgisi</summary>'+entries.filter(Boolean).map(entry=>'<div>'+entry+'</div>').join('')+'</details>';
 };
 const unitDetails=r=>{
  if(r.firm==='Santheos')return '<div class="pgrid">'+[['İç alan',r.internal],['Dış alan',r.outdoor]].filter(([,v])=>v!=null).map(([k,v])=>'<div><b>'+k+'</b>'+num(v)+' m²</div>').join('')+'</div>';
@@ -144,26 +127,20 @@ function renderLegend(){const chosen=$('firm').value;const firms=[...new Set(row
 let bonusOnly=false,featuredOnly=false;
 const featuredProject=r=>['shomes shg|elysium gardens','oikos|thermae view residences'].includes(imageKey(r.firm,r.project));
 function syncFeatured(){
- const button=$('featuredBtn'),count=rows.filter(r=>featuredProject(r)&&statusGroup(r.status)==='Available').length;
+ const button=$('featuredBtn'),count=rows.filter(r=>featuredProject(r)&&r.stockListed!==false&&statusGroup(r.status)==='Available').length;
  button.setAttribute('aria-pressed',String(featuredOnly));
  button.title='Elysium Gardens · Atina / Pire ve Thermae View Residences · Selanik';
  $('featuredCount').textContent=count;
 }
-let bonusAvailable=rows.filter(PVBonus.available);
+let bonusAvailable=rows.filter(r=>r.stockListed!==false&&PVBonus.available(r));
 function syncBonus(){const button=$('bonusBtn');button.disabled=!bonusAvailable.length;button.classList.toggle('bonus-live',bonusAvailable.length>0);button.setAttribute('aria-pressed',String(bonusOnly));button.title=bonusAvailable.length?bonusAvailable.length+' müsait seçili konut · '+(bonusOnly?'Filtreyi kaldır':'Meridia, Meridia Grand ve Boulevard evlerini göster'):'Seçkide müsait konut bulunmuyor';$('bonusCount').hidden=!bonusAvailable.length;$('bonusCount').textContent=bonusAvailable.length;}
 
-const val=i=>$(i).value.trim(),F=()=>({q:searchFold(val('q')),min:+val('minP')||null,max:+val('maxP')||null,status:val('status'),firm:val('firm'),minM:+val('minM')||null,maxM:+val('maxM')||null,b:val('beds'),d:val('delivery')}),ok=(r,f,forSuggestions=false)=>{if(bonusOnly&&!PVBonus.available(r))return 0;if(featuredOnly&&!featuredProject(r))return 0;if(!forSuggestions&&f.q){
+const val=i=>$(i).value.trim(),F=()=>({q:searchFold(val('q')),min:+val('minP')||null,max:+val('maxP')||null,status:val('status'),firm:val('firm'),minM:+val('minM')||null,maxM:+val('maxM')||null,b:val('beds'),d:val('delivery')}),ok=(r,f,forSuggestions=false)=>{if(bonusOnly&&(r.stockListed===false||!PVBonus.available(r)))return 0;if(featuredOnly&&!featuredProject(r))return 0;if(!forSuggestions&&f.q){
  if(searchPick){if(searchPick.kind!=='poi'&&!searchPick.ids.has(r.id))return 0;}
  else if(searchIndex?!searchIndex.matches(r,f.q):!norm(`${r.area} ${r.project} ${r.address} ${r.unit} ${r.firm}`).includes(f.q))return 0;
-}if(f.min!=null&&(r.price==null||r.price<f.min))return 0;if(f.max!=null&&(r.price==null||r.price>f.max))return 0;if(f.status&&(zafidoArchived(r)||statusGroup(r.status)!==f.status))return 0;if(f.firm&&r.firm!==f.firm)return 0;if(f.minM!=null&&(r.total==null||r.total<f.minM))return 0;if(f.maxM!=null&&(r.total==null||r.total>f.maxM))return 0;if(f.b==='5+'&&!(r.bedrooms>=5))return 0;if(f.b&&f.b!=='5+'&&Number(r.bedrooms)!==Number(f.b))return 0;if(f.d&&(!r.deliveryDate||r.deliveryDate>f.d))return 0;if(!forSuggestions&&bounds&&!bounds.contains([r.lat,r.lng]))return 0;return 1};
+}if(f.min!=null&&(r.price==null||r.price<f.min))return 0;if(f.max!=null&&(r.price==null||r.price>f.max))return 0;if(f.status&&(zafidoArchived(r)||(f.status==='Available'&&r.stockListed===false)||statusGroup(r.status)!==f.status))return 0;if(f.firm&&r.firm!==f.firm)return 0;if(f.minM!=null&&(r.total==null||r.total<f.minM))return 0;if(f.maxM!=null&&(r.total==null||r.total>f.maxM))return 0;if(f.b==='5+'&&!(r.bedrooms>=5))return 0;if(f.b&&f.b!=='5+'&&Number(r.bedrooms)!==Number(f.b))return 0;if(f.d&&(!r.deliveryDate||r.deliveryDate>f.d))return 0;if(!forSuggestions&&bounds&&!bounds.contains([r.lat,r.lng]))return 0;return 1};
 function cards(a){if(!a.length){$('cards').innerHTML='<div class="empty">Sonuç bulunamadı.</div>';return}const cap=['Santheos','Zafido'].includes($('firm').value)?a.length:80;$('cards').innerHTML=a.slice(0,cap).map(r=>`<div class="card" tabindex="0" aria-label="Ev detaylarını göster" data-id="${esc(r.id)}"><div class="thumb">${img(r)}</div><div class="card-body"><div class="card-top"><div class="price">${euro(r.price)}</div><span class="pill" style="background:${col(r.firm)}">${esc(r.firm)}</span></div><div class="name">${esc(r.project)} · ${esc(r.unit)}</div><div class="meta">${esc(r.area)} · ${num(r.total)} m²${r.layoutLabel?' · '+esc(r.layoutLabel):r.bedrooms!=null?` · ${r.bedrooms} oda`:''}</div>${(r.firm==='Santheos'||r.firm==='Zafido'&&!$('status').value)?'<span class="delivery-badge'+(!zafidoArchived(r)&&statusGroup(r.status)==='Available'?' ready':'')+'">'+esc(r.firm==='Santheos'&&r.status==='Check Availability'?'Santheos listesinde · teyit gerekli':zafidoArchived(r)?'Kontrol Gerekli':st(r.status))+'</span> ':''}${deliveryBadge(r)}</div>${rentalSummary(r)}${expenseSummary(r)}${PVFavorites.button(r.id)}${sourceInfo(r,{portfolioCard:true})}</div>`).join('')+(a.length>cap?`<div class="empty">İlk ${cap} sonuç gösteriliyor.</div>`:'');document.querySelectorAll('.card').forEach(e=>{e.onkeydown=event=>{if(event.target.closest('[data-favorite], .source-note'))return;if(event.key==='Enter'||event.key===' '){event.preventDefault();e.click()}};e.onclick=event=>{if(event.target.closest('[data-favorite], .source-note'))return;const m=marks.get(e.dataset.id);if(m){map.setView(m.getLatLng(),16);cl.zoomToShowLayer(m,()=>{const r=shown.find(r=>r.id===e.dataset.id);if(r)showDetail(r,m)});if(window.innerWidth<=820){$('side').classList.remove('open');$('filterBtn').setAttribute('aria-expanded','false')}}}})}
 window.addEventListener('pv:favorites',()=>{marks.forEach((m,id)=>{const r=rows.find(r=>r.id===id);if(r){m.setIcon(icon(r.firm,id));if(id===selectedId)m.getElement()?.classList.add('selected-marker')}});cl.refreshClusters()});
-const applyMasterStock=units=>{
- const count=PVPortfolio.applyStatuses(masterRecords,units);
- bonusAvailable=rows.filter(PVBonus.available);
- update();searchBox?.refresh();
- return count;
-};
 function update(){poiGuide?.close();syncBonus();syncFeatured();syncBudgetPreset();closeDetail();const filters=F();shown=rows.filter(r=>ok(r,filters)).sort((a,b)=>(Number.isFinite(a.price)?a.price:Infinity)-(Number.isFinite(b.price)?b.price:Infinity)||String(a.project||'').localeCompare(String(b.project||''),'tr')||String(a.unit||'').localeCompare(String(b.unit||''),'tr',{numeric:true}));cl.clearLayers();marks.clear();shown.forEach(r=>{const m=L.marker([r.lat,r.lng],{icon:icon(r.firm,r.id),pvId:r.id,pvPrice:r.price,title:r.project+' · '+r.unit}).bindTooltip(tip(r),{className:'pvtip',direction:'top',offset:[0,-20],sticky:true,opacity:1}).on('click',()=>showDetail(r,m));cl.addLayer(m);marks.set(r.id,m)});cards(shown);renderLegend();syncSearchPin();const advanced=['minM','maxM','beds','delivery'].filter(id=>$(id).value!=='').length;$('advancedCount').textContent=advanced?`(${advanced})`:'';$('cnt').textContent=`${shown.length.toLocaleString('tr-TR')} Konut · ${new Set(shown.map(r=>r.firm+'|'+r.project)).size} Proje`;$('vc').textContent=`${shown.length} sonuç`;const dt=D.generatedAt?new Date(D.generatedAt).toLocaleString('tr-TR',{timeZone:'Europe/Istanbul',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}):'—';$('sum').textContent=`Toplam Portföy: ${rows.length.toLocaleString('tr-TR')} Konut · ${new Set(rows.map(r=>r.firm+'|'+r.project)).size} Proje`;$('sum').title=`${new Set(rows.map(r=>r.firm)).size} firma · Güncelleme: ${dt}`}
 const budgetRanges={'250':[250000,250000],'250-270':[250000,270001],'270-300':[270000,300001],'300+':[300000,null]};
 function syncBudgetPreset(){
@@ -270,10 +247,29 @@ if(initialFirm){
 }
 const initialQuery=(params.get('q')||'').trim();
 if(initialQuery)$('q').value=$('mq').value=initialQuery;
-update();if(initialFirm||initialQuery)fit();
+const filterIds=['firm','status','q','minP','maxP','minM','maxM','beds','delivery'];
+const saved=history.state?.pvRefresh;
+if(saved){
+ for(const id of filterIds)if(typeof saved.filters?.[id]==='string')$(id).value=saved.filters[id];
+ $('mq').value=$('q').value;
+ bonusOnly=!!saved.bonusOnly;featuredOnly=!!saved.featuredOnly;
+ if(saved.bounds){bounds=L.latLngBounds(saved.bounds);$('chip').style.display='block';}
+ history.replaceState({...history.state,pvRefresh:null},'');
+}
+update();
+if(saved?.center)map.setView(saved.center,saved.zoom,{animate:false});
+else if(initialFirm||initialQuery)fit();
+const openId=saved?.selected||params.get('id');
+const openRow=openId&&shown.find(r=>r.id===openId);
+if(openRow){const m=marks.get(openId);map.setView([openRow.lat,openRow.lng],16);cl.zoomToShowLayer(m,()=>showDetail(openRow,m));}
 $('loading')?.remove();setTimeout(()=>map.invalidateSize(),100);
-window.PVApplyMasterStock=applyMasterStock;
-return applyMasterStock;
+return {generatedAt:D.generatedAt,unitCount:D.unitCount,notice,reload(){
+ const c=map.getCenter();
+ const filters=Object.fromEntries(filterIds.map(id=>[id,$(id).value]));
+ const box=bounds&&[[bounds.getSouth(),bounds.getWest()],[bounds.getNorth(),bounds.getEast()]];
+ history.replaceState({...history.state,pvRefresh:{filters,center:[c.lat,c.lng],zoom:map.getZoom(),bounds:box,bonusOnly,featuredOnly,selected:selectedId}},'');
+ location.reload();
+}};
 }catch(e){
  console.error(e);const loading=$('loading');
  if(loading){loading.textContent='Portföy açılamadı. Üstteki “Portföyü yeniden yükle” düğmesiyle tekrar deneyin.';loading.setAttribute('role','alert');}

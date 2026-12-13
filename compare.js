@@ -2,7 +2,7 @@
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const number=n=>n==null||n===''?'—':new Intl.NumberFormat('tr-TR',{maximumFractionDigits:2}).format(n),money=n=>n==null?'—':new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(n),area=n=>n==null?'—':number(n)+' m²';
 const key=(f,p)=>[f,p].map(s=>String(s||'').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim().replace(/\s+/g,' ')).join('|');
-const status=s=>({Available:'Müsait',Reserved:'Rezerve',Booked:'Rezerve','On Hold':'Rezerve','Under Offer':'Rezerve',Locked:'Rezerve',Sold:'Satıldı',Check:'Müsait · teyit gerekli','Check Availability':'Müsait · teyit gerekli'}[s]||s||'—');
+const status=s=>PVPortfolio.statuses[s]||s||'—';
 const yes=v=>({yes:'Var',no:'Yok'}[String(v).toLowerCase()]||v||'—');
 const floor=r=>{const v=String(r.floor??'').trim();if(r.project.toLowerCase()==='cosmo i'&&r.unit==='I1')return 'Zemin + asma kat';return ({gf:'Zemin kat','g/f':'Zemin kat','0':'Zemin kat','ground floor':'Zemin kat',mezz:'Asma kat',mezzanine:'Asma kat','0/mezz':'Zemin + asma kat','g/f-mezzanine':'Zemin + asma kat','-1':'Bodrum kat','-1/0':'Bodrum + zemin kat'}[v.toLowerCase()]||v||'—')};
 const rental=v=>String(v||'—').replace(/^0\.03$/,'%3').replace(/yrs?\b/gi,'yıl').replace(/(\d+(?:[.,]\d+)?)%/g,'%$1').replace(/\/year/gi,'/ yıl').replace(/complimentary property management/gi,'ücretsiz mülk yönetimi');
@@ -26,7 +26,7 @@ $('printOffer').onclick=()=>{
  preview.document.close();
 };
 let selected=PVFavorites.ids();try{if(location.hash.startsWith('#ids=')){const a=JSON.parse(decodeURIComponent(location.hash.slice(5)));if(Array.isArray(a))selected=[...new Set(a.filter(x=>typeof x==='string'))]}}catch{}
-try{const [{data,notice},projects]=await Promise.all([PVPortfolio.load(),PVPortfolio.images()]);data.records=(data.records||[]).filter(r=>!(r.price!=null&&String(r.price).trim()!==''&&Number.isFinite(Number(r.price))&&Number(r.price)<250000));const images=new Map(projects.map(p=>[key(p.firm,p.project),p]));
+try{const {data,notice}=await PVPortfolio.load();data.records=data.records.filter(PVPortfolio.onMap);const images=new Map(data.projectImages.map(p=>[key(p.firm,p.project),p]));
 const groups=[['Temel özellikler',[['Proje Firması',r=>r.firm],['Bölge',r=>r.area],['Daire no',r=>r.unit],['Fiyat',r=>money(r.price)],['Yatak odası',r=>r.layoutLabel==='Stüdyo'?'Stüdyo':number(r.bedrooms)],['Banyo',r=>number(r.bathrooms)],['İç alan',r=>area(r.internal)],['Dış alan',r=>area(r.outdoor)],['Toplam alan',r=>area(r.total)],['Kat',floor]]],['Yatırım ve teslim',[['Satış Durumu',r=>r.firm==='Zafido'&&r.sourceStatus==='Not listed in current source'?'Kontrol Gerekli':status(r.status)],['Teslim tarihi',r=>r.delivery||'—'],['Otopark',r=>yes(r.parking)],['Depo',r=>yes(r.storage)],['Kaynak kira bilgisi',r=>rental(r.rental)]]]];
 const oikosDates=[
  ['Sözleşme imzası','contractSigning'],['İnşaat başlangıcı','constructionStart'],
@@ -40,7 +40,7 @@ const propertyLine=(r,label='')=>{
  const fields=[['Proje',r.project],['Daire',r.unit],['Fiyat',money(r.price)],['Kat',floor(r)],['Oda',r.rooms??r.roomCount],['Yatak',r.bedrooms],['Banyo',r.bathrooms],['İç m²',number(r.internal)],['Dış m²',number(r.outdoor)],['Toplam m²',number(r.total)]];
  return '<div class="property-line'+(label?' property-extreme':'')+'"><span>'+(label?'<b class="property-badge">'+esc(label)+'</b> ':'')+fields.map(([k,v])=>'<span class="property-field'+(k==='Fiyat'?' property-price':'')+'"><span class="property-key">'+esc(k)+':</span> <strong>'+esc(value(v))+'</strong></span>').join('<i class="property-divider" aria-hidden="true"> · </i>')+'</span></div>';
 };
-const alternativeRecords=()=>data.records.filter(r=>r.firm!=='Zafido'||r.sourceStatus!=='Not listed in current source');
+const alternativeRecords=()=>data.records.filter(r=>r.stockListed!==false);
 const alternativeNote='<p class="alternatives-note">Fiyat uçları projenin Müsait grubuna göredir. Alternatifler aynı firma, proje ve mevcut adres/blok bilgisine göre eşleştirilir; blok bilgisi yoksa bina teyidi gerekir. -: kaynakta yok. Teyit bekleyen evler Müsait grubuna dahildir.</p>';
 const alternativeSection=(r,list,offset=0,total=list.length)=>{
  if(!total)return '<section class="alternatives-section"><div class="alternatives-title"><b>'+esc(r.project)+' · '+esc(r.unit)+'</b></div><div class="alternatives-lines"><p class="alternatives-empty">Uygun alternatif yok</p></div></section>';
