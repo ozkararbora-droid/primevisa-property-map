@@ -24,19 +24,30 @@
   return validate(await response.json());
  }
  const current=()=>read('stock.json');
+ let priceFloor=250000;
+ function activate(data){
+  const settings=data.settings;
+  if(settings){
+   priceFloor=settings.priceFloor;
+   Object.assign(statuses,settings.statuses);
+   globalThis.PVPurchaseCosts?.configure(settings);
+   globalThis.PVRental?.configure(settings);
+  }
+  return data;
+ }
  async function load(){
-  try{return {data:await current(),notice:''};}
+  try{return {data:activate(await current()),notice:''};}
   catch(error){
    console.warn('Merkezi liste okunamadı.',error);
    const data=await read('stock.last-good.json');
    const date=new Date(data.generatedAt).toLocaleString('tr-TR',{timeZone:'Europe/Istanbul'});
-   return {data,notice:'Son doğrulanmış stok kopyası gösteriliyor · '+date};
+   return {data:activate(data),notice:'Son doğrulanmış stok kopyası gösteriliyor · '+date};
   }
  }
  function unitImages(project,unit){
   const images=project?.unitImages;
   return images&&Object.hasOwn(images,unit)?{...project,...images[unit]}:project;
  }
- function onMap(r){return Number.isFinite(r.lat)&&Number.isFinite(r.lng)&&(r.price==null||r.price>=250000);}
- globalThis.PVPortfolio={load,current,validate,unitImages,onMap,statuses};
+ function onMap(r){return Number.isFinite(r.lat)&&Number.isFinite(r.lng)&&(r.price==null||r.price>=priceFloor);}
+ globalThis.PVPortfolio={load,current,validate,unitImages,onMap,statuses,get priceFloor(){return priceFloor}};
 })();

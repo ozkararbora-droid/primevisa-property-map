@@ -1,5 +1,5 @@
 # Merkezi stok kontrolü
 
-Stok kontrolünü [Merkezi stok listesi](../stok.html) üzerinden yapın. Kayıtlar [stock.json](../stock.json) dosyasında tutulur. Yayın ve yedekleme adımları [ana belgede](../README.md) yer alır.
+Tek düzenleme kaynağı [Google E-Tablolar](https://docs.google.com/spreadsheets/d/1DU2OiGm86yy1-XLTquq-9s4lZpn2R1_9b5Z7z0tzIeY/edit) dosyasıdır. [Yayın adımları ve alanlar](../README.md) ana belgede açıklanmıştır.
 
-Bu klasördeki eski Apps Script tarihsel uygulamaya aittir. Mevcut harita bu uç noktayı çağırmaz.
+Otomatik yayın `sync.py` dosyasını kullanır. Eski Apps Script devre dışıdır.

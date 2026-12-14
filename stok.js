@@ -30,7 +30,7 @@
     url.searchParams.set('firm',r.firm);url.searchParams.set('status','all');url.searchParams.set('id',r.id);
     link.href=url.href;link.textContent='Haritada aç';td.append(link);
    }else{
-    td.textContent=r.locationPending?'Konum bekliyor':'250.000 € altı';
+    td.textContent=r.locationPending?'Konum bekliyor':fmt.format(PVPortfolio.priceFloor)+' altı';
     if(r.locationPending&&/^https?:\/\//i.test(r.mapUrl||'')){
      const small=document.createElement('small'),link=document.createElement('a');
      link.href=r.mapUrl;link.textContent='Firma konumu';small.append(link);td.append(small);
@@ -47,8 +47,12 @@
    const {data,notice}=await PVPortfolio.load();
    rows=data.records.slice().sort((a,b)=>a.firm.localeCompare(b.firm)||a.project.localeCompare(b.project)||a.unit.localeCompare(b.unit,'en',{numeric:true}));
    options($('firms'),data.firms);options($('statuses'),rows.map(r=>PVPortfolio.statuses[r.status]));
-   $('publication').textContent='Portföy yayını · '+new Date(data.generatedAt).toLocaleString('tr-TR',{timeZone:'Europe/Istanbul'})+' (İstanbul)';
-   $('notice').textContent=notice;render();
+   $('publication').textContent='Son stok yayını · '+new Date(data.generatedAt).toLocaleString('tr-TR',{timeZone:'Europe/Istanbul'})+' (İstanbul)';
+   $('notice').textContent=notice;
+   const sheet=$('sheetLink');
+   sheet.hidden=!data.sourceSheet;
+   if(data.sourceSheet)sheet.href=data.sourceSheet;
+   render();
   }catch(error){$('notice').textContent='Merkezi stok yüklenemedi. Tekrar deneyin.';if(!rows.length)$('publication').textContent='Stok bekleniyor';}
   finally{$('reload').disabled=false;}
  }
