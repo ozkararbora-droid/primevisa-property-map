@@ -90,6 +90,12 @@ const sourceInfo=(r)=>{
  if(r.stockDocument)entries.push(link(new URL(r.stockDocument,document.baseURI).href,'Firma fiyat listesi'));
  const source=String(r.source||'').trim();
  if(source)entries.push(/^https?:\/\//i.test(source)?link(source,'Firma belgesi'):esc(source));
+ const firmSources=D.firmSources?.[r.firm];
+ if(Array.isArray(firmSources)){
+  for(const item of firmSources){
+   if(item?.label&&item.url!==source)entries.push(link(item.url,esc(item.label)));
+  }
+ }
  if(r.locationSource)entries.push(link(r.locationSource,'Konum belgesi'));
  if(r.visaSource)entries.push(link(r.visaSource,'Proje bilgisi'));
  if(r.firm==='Zafido'&&r.media)entries.push(link(r.media,'Proje ve kat planı (PDF)'));
