@@ -14,6 +14,6 @@ Konutları yalnızca [ana Google tablosunda](https://docs.google.com/spreadsheet
 
 **Source** sekmesinin B sütunundaki bağlantılar, C sütunundaki liste biçimine göre işlenir. D sütunundan takibi duraklatabilirsiniz. Son kontrolü, okunan daire sayısını ve değişiklikleri E–H sütunlarında görebilirsiniz. Gizli K ve L sütunları, firmadan gelen hangi alanların değiştiğini belirlemek için kullanılır.
 
-Yerel Codex görevi altı saatte bir etkin firma listelerini kontrol eder. Bilgisayarın erişilebilir olması gerekir. Değişen alanlar Konutlar sekmesine aktarılır. Listeden çıkan daireler korunur ve AK sütununda Hayır olarak işaretlenir. Firma listesi okunamazsa o firmanın mevcut stoku korunur. Yeni liste biçimleri için sütun eşleştirmesi gerekir.
+Bulutta çalışan görev etkin firma listelerini Türkiye saatiyle 02.05, 08.05, 14.05 ve 20.05’te kontrol eder. Bilgisayar kapalıyken de çalışır. Değişen alanlar Konutlar sekmesine aktarılır. Listeden çıkan daireler korunur ve AK sütununda Hayır olarak işaretlenir. Firma listesi okunamazsa o firmanın mevcut stoku korunur. Yeni liste biçimleri için sütun eşleştirmesi gerekir.
 
 **Stoku yenile** ana dosyayı doğrudan okur. Görünür harita her dakika ve sekmeye geri dönüldüğünde aynı dosyayı kontrol eder. Değişiklik varsa harita konumu ve filtreler korunarak yeniden açılır. Okuma hatasında açık ekrandaki kayıtlar korunur. Eski yayın dosyaları ve firma bağlantıları stok yüklemek için kullanılmaz.
