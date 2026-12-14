@@ -47,7 +47,7 @@
    const {data,notice}=await PVPortfolio.load();
    rows=data.records.slice().sort((a,b)=>a.firm.localeCompare(b.firm)||a.project.localeCompare(b.project)||a.unit.localeCompare(b.unit,'en',{numeric:true}));
    options($('firms'),data.firms);options($('statuses'),rows.map(r=>PVPortfolio.statuses[r.status]));
-   $('publication').textContent='Son stok yayını · '+new Date(data.generatedAt).toLocaleString('tr-TR',{timeZone:'Europe/Istanbul'})+' (İstanbul)';
+   $('publication').textContent='Ana tablodan okundu · '+new Date(data.generatedAt).toLocaleString('tr-TR',{timeZone:'Europe/Istanbul'})+' (İstanbul)';
    $('notice').textContent=notice;
    const sheet=$('sheetLink');
    sheet.hidden=!data.sourceSheet;

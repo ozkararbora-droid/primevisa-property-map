@@ -1,4 +1,4 @@
-/* All stock views read the same complete publication. */
+/* All stock views use the same live Google workbook. */
 (()=>{
  const statuses={Available:'Müsait',Reserved:'Rezerve',Booked:'Rezervasyon alındı','On Hold':'Beklemede','Under Offer':'Teklif aşamasında',Locked:'Bloke',Sold:'Satıldı',Check:'Teyit gerekli','Check Availability':'Teyit gerekli'};
  function validate(data){
@@ -18,12 +18,7 @@
   if(firms.size!==data.firms.length)throw Error('Firma kayıtları eksik.');
   return data;
  }
- async function read(file){
-  const response=await fetch('./'+file,{cache:'no-cache'});
-  if(!response.ok)throw Error('Stok listesine erişilemedi.');
-  return validate(await response.json());
- }
- const current=()=>read('stock.json');
+ const current=async()=>validate(await globalThis.PVSheet.read());
  let priceFloor=250000;
  function activate(data){
   const settings=data.settings;
@@ -36,13 +31,16 @@
   return data;
  }
  async function load(){
-  try{return {data:activate(await current()),notice:''};}
-  catch(error){
-   console.warn('Merkezi liste okunamadı.',error);
-   const data=await read('stock.last-good.json');
-   const date=new Date(data.generatedAt).toLocaleString('tr-TR',{timeZone:'Europe/Istanbul'});
-   return {data:activate(data),notice:'Son doğrulanmış stok kopyası gösteriliyor · '+date};
+  // A map refresh passes the just-validated response through one navigation only.
+  // Ordinary opens and retries always contact the spreadsheet.
+  const pending=globalThis.history?.state?.pvRead;
+  if(pending){
+   history.replaceState({...history.state,pvRead:null},'');
+   const elapsed=Date.now()-Date.parse(pending.generatedAt);
+   if(history.state?.pvRefresh && pending.sourceSheet===PVSheet.sheet && elapsed>=0 && elapsed<20000)
+    return {data:activate(validate(pending)),notice:''};
   }
+  return {data:activate(await current()),notice:''};
  }
  function unitImages(project,unit){
   const images=project?.unitImages;
