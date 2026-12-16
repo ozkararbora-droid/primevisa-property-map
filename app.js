@@ -11,13 +11,14 @@ const fallback="data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org
 const projectImageLabel=p=>({
 'official-project-exterior-photo':'Proje dış görünümü',
 'official-project-gallery':'Resmî proje görseli',
+'official-project-collage':'Proje cephe kolajı',
 'official-project-page':'Proje görseli',
 'company-brochure-render':'Broşür proje renderı',
 'official-project-image-unavailable':'Proje görseli'
 }[p?.sourceKind]||'Proje görseli');
 const imageOptions=(r,view='exterior')=>{
  const p=projectInfo(r),items=[],contain=p?.galleryFit==='contain';
- if(p?.exterior)items.push({url:p.exterior,label:projectImageLabel(p),slot:'exterior'});
+ if(p?.exterior)items.push({url:p.exterior,label:projectImageLabel(p),slot:'exterior',contain:p.sourceKind==='official-project-collage' && contain});
  if(p?.interior)items.push({url:p.interior,label:p.interiorKind==='official-project-interior-render'?'Proje iç mekân renderı':'Örnek daire iç mekânı',slot:'interior',contain});
  if(p?.secondary)items.push({url:p.secondary,label:p.secondaryLabel||'Ek proje görseli',slot:'secondary',contain});
  if(view==='interior')items.sort((a,b)=>(a.slot==='interior'?-1:0)-(b.slot==='interior'?-1:0));
@@ -97,6 +98,10 @@ const sourceInfo=(r)=>{
    if(item?.label&&item.url!==source)entries.push(link(item.url,esc(item.label)));
   }
  }
+ const gallery=projectInfo(r);
+ if(gallery?.source && gallery.sourceKind==='official-project-collage'){
+  entries.push(link(gallery.source,esc(r.project)+' · Resmî proje ve görseller'));
+ }
  if(r.locationSource)entries.push(link(r.locationSource,'Konum belgesi'));
  if(r.visaSource)entries.push(link(r.visaSource,'Proje bilgisi'));
  if(r.firm==='Zafido'&&r.media)entries.push(link(r.media,'Proje ve kat planı (PDF)'));
@@ -124,7 +129,7 @@ const deliveryBadge=r=>r.delivery?'<div class="delivery-badge'+(PVDelivery.isRea
 const gallerySwitch=r=>{
  const p=projectInfo(r);
  if(!p?.interior&&!p?.secondary)return '';
- const labels={exterior:'Dış görünüm',interior:'İç mekân',secondary:p.galleryOrder?p.secondaryLabel||'Ek görsel':'Ek görsel'};
+ const labels={exterior:p.sourceKind==='official-project-collage'?'Cephe kolajı':'Dış görünüm',interior:'İç mekân',secondary:p.galleryOrder?p.secondaryLabel||'Ek görsel':'Ek görsel'};
  const order=p.galleryOrder||['exterior','interior','secondary'];
  const buttons=order.filter(slot=>slot==='exterior'||(Object.hasOwn(labels,slot)&&p[slot]))
    .map(slot=>`<button type="button" data-view="${slot}" aria-pressed="${slot==='exterior'}">${esc(labels[slot])}</button>`).join('');
