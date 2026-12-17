@@ -59,14 +59,7 @@
     }
     return finish(latest,['unavailable','Kontrol eksik',(ack.result||'Kontrol tamamlanamadı')+'. Ayrıntılar ana tablonun Source sekmesinde.']);
    }
-   if(Date.now()-started>20000){
-    // A repeat click may share the server's 75-second cooldown.
-    const last=(Number(ack.completed)-25569)*86400000-10800000;
-    if(last<=started+1000 && started-last<75000 && ack.job){
-     return finish(latest,['unavailable','Ana tablo okundu','Yakın zamanda kontrol yapıldı. Son sonuç ana tablodan alındı. Bir dakika sonra yeniden deneyebilirsiniz.']);
-    }
-    if(!await sent)break;
-   }
+   if(Date.now()-started>20000 && !await sent)break;
   }
   return finish(latest,['unavailable','Kontrol bekleniyor','Ana tablo okundu. Firma kontrolü henüz doğrulanamadı. Yeni kayıtlar geldiğinde harita yenilenecek.']);
  }
