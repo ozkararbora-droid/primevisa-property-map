@@ -4,7 +4,7 @@ import { createProjectSales, matchesStatus } from '../project-sales.js';
 
 const home = (id, status, extras = {}) => ({id, firm:'A', project:'Gardens', status, ...extras});
 
-test('cumulative sales use distinct IDs across current, previous and historical data', () => {
+test('listed counts distinct IDs and sold subtracts only available pins, regardless of past status', () => {
   const records = [
     home('1', 'Sold', {stockListed:false, previousStatus:'Satıldı'}),
     home('2', 'Available', {previousStatus:'Sold'}),
@@ -18,7 +18,7 @@ test('cumulative sales use distinct IDs across current, previous and historical 
   ];
   const sales = createProjectSales({records, salesHistory});
   sales.countPins(records);
-  assert.deepEqual(sales.totals(records[0]), {listed:7, sold:4, available:1});
+  assert.deepEqual(sales.totals(records[0]), {listed:7, sold:6, available:1});
   assert.deepEqual(sales.totals(records[6]), {listed:1, sold:1, available:0});
   assert.deepEqual(sales.totals(records[7]), {listed:1, sold:0, available:1});
 });
@@ -38,6 +38,16 @@ test('available count follows visible unit pins, including clustered units, on e
     [pins.filter(r => matchesStatus(r, 'Sold')), 0], [[], 0], [pins, 4]
   ]) {
     sales.countPins(shown);
-    assert.deepEqual(sales.totals(records[0]), {listed:8, sold:1, available:count});
+    assert.deepEqual(sales.totals(records[0]), {listed:8, sold:8-count, available:count});
+  }
+});
+
+test('a narrower search changes sold and clearing the search restores the original difference', () => {
+  const records = Array.from({length:72}, (_, i) =>
+    home(String(i), i < 51 ? 'Available' : i < 71 ? 'Booked' : 'Sold'));
+  const sales = createProjectSales({records});
+  for (const [pins, sold] of [[records, 21], [records.slice(0, 1), 71], [[], 72], [records, 21]]) {
+    sales.countPins(pins);
+    assert.equal(sales.totals(records[0]).sold, sold);
   }
 });

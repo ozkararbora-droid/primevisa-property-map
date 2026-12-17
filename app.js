@@ -31,7 +31,7 @@ try{
 const [{data:D,notice},searchTools,{archived,statusGroup,matchesStatus,createProjectSales}]=await Promise.all([
  PVPortfolio.load(),
  import('./search-suggest.js?v=20261211-santheos2').catch(error=>{console.warn('Arama önerileri yüklenemedi.',error);return null}),
- import('./project-sales.js?v=20261217-counts')
+ import('./project-sales.js?v=20261217-difference')
 ]);
 if(notice){const banner=$('portfolioNotice');banner.textContent=notice;banner.hidden=false;}
 projectImageIndex=new Map(D.projectImages.map(p=>[imageKey(p.firm,p.project),p]));
@@ -40,7 +40,7 @@ const salesSummary=r=>{
  const {listed,sold,available}=projectSales.totals(r);
  return `<div class="project-sales" role="group" aria-label="Proje satışları">
   <span>Satışa çıkan<strong>${num(listed)}</strong><small>Projede</small></span>
-  <span>Satılan<strong>${num(sold)}</strong><small>Bugüne kadar</small></span>
+  <span title="Satışa çıkan − Müsait. Rezervasyonlar ve filtre dışında kalan konutlar dahildir.">Satılan<strong>${num(sold)}</strong><small>${num(listed)} − ${num(available)}</small></span>
   <span title="Geçerli filtrelere uyan müsait konut pinleri">Müsait<strong>${num(available)}</strong><small>Haritada</small></span>
  </div>`;
 };

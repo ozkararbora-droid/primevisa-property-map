@@ -9,36 +9,31 @@ export const matchesStatus = (r, filter) =>
 const normalize = value => value.trim().toLowerCase();
 const projectKey = r => JSON.stringify([normalize(r.firm), normalize(r.project)]);
 
-export function createProjectSales({records, salesHistory = [], settings}) {
+export function createProjectSales({records, salesHistory = []}) {
   const projects = new Map();
-  function totals(r) {
+  function countsFor(r) {
     const key = projectKey(r);
-    if (!projects.has(key)) projects.set(key, {listed: 0, sold: 0, available: 0});
+    if (!projects.has(key)) projects.set(key, {listed: 0, available: 0});
     return projects.get(key);
   }
 
-  // A sale belongs to a permanent unit ID, even after a rename or a delisting.
-  const history = new Map(salesHistory.map(r => [r.id, r]));
-  const soldLabels = new Set(['sold', 'satıldı', normalize(settings?.statuses?.Sold || 'Satıldı')]);
-  for (const r of records) {
-    const counts = totals(r);
-    const recordedSale = history.delete(r.id);
-    counts.listed++;
-    if (recordedSale || r.status === 'Sold' || soldLabels.has(normalize(String(r.previousStatus || '')))) {
-      counts.sold++;
-    }
-  }
-  for (const pastSale of history.values()) {
-    const counts = totals(pastSale);
-    counts.listed++;
-    counts.sold++;
+  // Keep the full project inventory, preferring current names for archived IDs.
+  const seen = new Set();
+  for (const r of [...records, ...salesHistory]) {
+    if (seen.has(r.id)) continue;
+    seen.add(r.id);
+    countsFor(r).listed++;
   }
 
   function countPins(shown) {
     for (const counts of projects.values()) counts.available = 0;
     for (const r of shown) {
-      if (matchesStatus(r, 'Available')) totals(r).available++;
+      if (matchesStatus(r, 'Available')) countsFor(r).available++;
     }
+  }
+  function totals(r) {
+    const {listed, available} = countsFor(r);
+    return {listed, sold: listed - available, available};
   }
   return {totals, countPins};
 }
