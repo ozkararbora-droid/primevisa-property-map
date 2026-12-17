@@ -40,7 +40,7 @@ const salesSummary=r=>{
  const {listed,sold,available}=projectSales.totals(r);
  return `<div class="project-sales" role="group" aria-label="Proje satışları">
   <span>Satışa çıkan<strong>${num(listed)}</strong><small>Projede</small></span>
-  <span title="Satışa çıkan − Müsait. Rezervasyonlar ve filtre dışında kalan konutlar dahildir.">Satılan<strong>${num(sold)}</strong><small>${num(listed)} − ${num(available)}</small></span>
+  <span title="Satışa çıkan − Müsait. Rezervasyonlar ve filtre dışında kalan konutlar dahildir.">Satılan<strong>${num(sold)}</strong><small>Toplam</small></span>
   <span title="Geçerli filtrelere uyan müsait konut pinleri">Müsait<strong>${num(available)}</strong><small>Haritada</small></span>
  </div>`;
 };
