@@ -13,8 +13,8 @@ Konutları yalnızca [ana Google tablosunda](https://docs.google.com/spreadsheet
 ## Haritadaki proje satışları
 
 - **Satışa çıkan** aynı firma ve projede kayıtlı farklı konutların toplamıdır. Arşivdekiler ve harita filtrelerinin dışında kalanlar da dahildir.
-- **Satılan** her zaman **Satışa çıkan − Müsait** formülüyle hesaplanır. Bu fark rezervasyonları ve filtre dışında kalan konutları da içerir. Müsait pin sayısı değiştiğinde karttaki fark yeniden hesaplanır.
-- **Müsait** geçerli filtreler uygulanınca projede haritaya eklenen ve Müsait filtresine uyan konut pinlerini sayar. Kümelenmiş pinler ayrı ayrı sayılır.
+- **Satılan** her zaman **Satışa çıkan − Müsait** formülüyle hesaplanır. Bu fark rezervasyonları, teyit bekleyen konutları ve filtre dışında kalan konutları da içerir. Müsait pin sayısı değiştiğinde karttaki fark yeniden hesaplanır.
+- **Müsait** geçerli filtreler uygulanınca projede haritaya eklenen ve Müsait filtresine uyan konut pinlerini sayar. Kümelenmiş pinler ayrı ayrı sayılır. Yalnızca satış durumu **Müsait** olan güncel kayıtlar sayılır. **Kontrol gerekli** ve **Müsaitlik teyidi gerekli** durumları **Teyit gerekli** filtresinde görünür. Bu kayıtlar müsait konutlara, alternatiflere ve fiyat aralığına dahil edilmez.
 
 Satış geçmişi sekmesinde A–D sütunlarında kalıcı kimlik, firma, proje ve daire tutulur. Kartta satışa çıkan toplamı hesaplanırken Konutlar ve Satış geçmişi sekmelerinde bulunan aynı kimlik yalnız bir kez sayılır. Formül tablodaki daire durumlarını değiştirmez.
 

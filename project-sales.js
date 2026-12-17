@@ -1,7 +1,8 @@
 // The status filter and the availability counter must classify every pin alike.
 export const archived = r => r.stockListed === false;
 export const statusGroup = status =>
-  ['Available', 'Check', 'Check Availability'].includes(status) ? 'Available' :
+  status === 'Available' ? 'Available' :
+  status === 'Check' || status === 'Check Availability' ? 'Check' :
   status === 'Sold' ? 'Sold' : 'Reserved';
 export const matchesStatus = (r, filter) =>
   !filter || (!archived(r) && statusGroup(r.status) === filter);
