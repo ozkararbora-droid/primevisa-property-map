@@ -10,6 +10,14 @@ Konutları yalnızca [ana Google tablosunda](https://docs.google.com/spreadsheet
 - **Firmalar** sekmesinde ek kaynak adı ve bağlantısı I ve J sütunlarında, harita rengi K sütununda yer alır. **Görseller** sekmesinde daire alanı boş olan satır projenin ortak galerisidir. Daireye özgü görseller ayrı satırda belirtilir.
 - **Koşullar** sekmesinde kira ifadeleri, oranlar, gösterim sınırı, durum eşleştirmeleri ve harita noktaları bulunur. Kira ve gider özetleri hesaplanır. Harita yeni sütunları veya özel not alanlarını kendiliğinden yayımlamaz.
 
+## Haritadaki proje satışları
+
+- **Satışa çıkan** aynı firma ve projede kayıtlı farklı konutların toplamıdır. Arşivdekiler ve harita filtrelerinin dışında kalanlar da dahildir.
+- **Satılan** bugüne kadar satış kaydı bulunan farklı konutların sayısıdır. Konutlar sekmesindeki güncel ve önceki satış durumları ile Satış geçmişi sekmesindeki kayıtlar kalıcı kimlikle birleştirilir. Rezervasyon veya listeden çıkış kendi başına satış sayılmaz.
+- **Müsait** geçerli filtreler uygulanınca projede haritaya eklenen ve Müsait filtresine uyan konut pinlerini sayar. Kümelenmiş pinler ayrı ayrı sayılır. Filtreler ilk iki toplamı değiştirmez.
+
+Satış geçmişi sekmesinde A–D sütunlarında kalıcı kimlik, firma, proje ve daire tutulur. Yeni satışlar Konutlar sekmesinden hemen sayılır. Satış geçmişine eklenen birim, güncel durumu değişse bile bir kez sayılmaya devam eder. Hatalı bir satış kaydını düzeltirken aynı kimliğin geçmiş kaydını ve Konutlar sekmesindeki E ve AP alanlarını kontrol edin.
+
 ## Firma listeleri ve harita
 
 **Source** sekmesinin B sütunundaki bağlantılar, C sütunundaki liste biçimine göre işlenir. D sütunundan takibi duraklatabilirsiniz. Son kontrolü, okunan daire sayısını ve değişiklikleri E–H sütunlarında görebilirsiniz. Gizli K ve L sütunları, firmadan gelen hangi alanların değiştiğini belirlemek için kullanılır.

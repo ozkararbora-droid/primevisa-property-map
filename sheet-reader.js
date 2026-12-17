@@ -152,7 +152,19 @@
    }
    return rows;
   }
-  return Promise.all(['Konutlar','Firmalar','Görseller','Koşullar'].map(tab));
+  return Promise.all(['Konutlar','Firmalar','Görseller','Koşullar','Satış geçmişi'].map(tab));
+ }
+ function salesHistoryFrom(tab) {
+  const header = tab.get(1);
+  check(header?.A === 'Kalıcı kimlik' && header.B === 'Firma' && header.C === 'Proje','Satış geçmişi başlıkları eksik');
+  const sales = [];
+  for (const [i,line] of tab) {
+   if (i === 1 || !text(line.A)) continue;
+   const id = text(line.A), firm = text(line.B), project = text(line.C);
+   check(firm && project,'Satış geçmişi satır '+i+' eksik');
+   sales.push({id,firm,project});
+  }
+  return sales;
  }
  function project(tab, schema) {
   const columns = Object.entries(tab.get(5) || {}).filter(([,name]) => Object.hasOwn(schema,name));
@@ -272,7 +284,7 @@
   check(response.ok,'Ana tabloya ulaşılamadı');
   const bytes = await response.arrayBuffer();
   check(bytes.byteLength<=20000000,'Dosya çok büyük');
-  const [units,companies,images,config] = await workbook(bytes);
+  const [units,companies,images,config,history] = await workbook(bytes);
   const settings = settingsFrom(config), records = inventory(units,settings.statuses);
   const firms = [...new Set(records.map(r=>r.firm))].sort();
   const firmColors=Object.create(null), firmSources=Object.create(null), pois=[];
@@ -290,7 +302,7 @@
    const point={name:r.B,lat:r.C,lng:r.D}; location(point); pois.push(point);
   }
   const result={schemaVersion:1,sourceSheet:sheet,unitCount:records.length,records,firms,
-   firmSources,firmColors,pois,projectImages:gallery(images),settings};
+   firmSources,firmColors,pois,projectImages:gallery(images),settings,salesHistory:salesHistoryFrom(history)};
   const digest = await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(result)));
   result.revision = [...new Uint8Array(digest)].map(v=>v.toString(16).padStart(2,'0')).join('');
   result.generatedAt = new Date().toISOString();
