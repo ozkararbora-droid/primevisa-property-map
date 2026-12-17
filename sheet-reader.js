@@ -135,10 +135,12 @@
    const doc = await xml(names.get(name)), rows = new Map();
    for (const row of doc.querySelectorAll('sheetData > row')) {
     const index = Number(row.getAttribute('r')), line = Object.create(null);
+    if (name === 'Source' && index !== 15) continue;
     for (const cell of row.children) {
      const ref = cell.getAttribute('r');
      if (!ref || !cell.firstElementChild) continue;
      const col = ref.replace(/\d+$/,'');
+     if (name === 'Source' && !['A','B','E','F','G','H','I'].includes(col)) continue;
      if (name === 'Konutlar' && (col.length > 2 || col.length === 2 && col > 'BH')) continue;
      if (name === 'Firmalar' && !['B','I','J','K'].includes(col)) continue;
      const type = cell.getAttribute('t') || 'n';
@@ -152,7 +154,12 @@
    }
    return rows;
   }
-  return Promise.all(['Konutlar','Firmalar','Görseller','Koşullar','Satış geçmişi'].map(tab));
+  return Promise.all(['Konutlar','Firmalar','Görseller','Koşullar','Satış geçmişi','Source'].map(tab));
+ }
+ function stockControlFrom(tab) {
+  const row = tab.get(15);
+  if (row?.A !== 'Harita kontrolü' || !/^https:\/\/script\.google\.com\/macros\/s\/AKfy[\w-]{32,160}\/exec$/.test(text(row.B))) return null;
+  return {url:text(row.B),completed:row.E,read:row.F,changed:row.G,result:text(row.H),job:text(row.I)};
  }
  function salesHistoryFrom(tab) {
   const header = tab.get(1);
@@ -284,7 +291,7 @@
   check(response.ok,'Ana tabloya ulaşılamadı');
   const bytes = await response.arrayBuffer();
   check(bytes.byteLength<=20000000,'Dosya çok büyük');
-  const [units,companies,images,config,history] = await workbook(bytes);
+  const [units,companies,images,config,history,source] = await workbook(bytes);
   const settings = settingsFrom(config), records = inventory(units,settings.statuses);
   const firms = [...new Set(records.map(r=>r.firm))].sort();
   const firmColors=Object.create(null), firmSources=Object.create(null), pois=[];
@@ -305,6 +312,8 @@
    firmSources,firmColors,pois,projectImages:gallery(images),settings,salesHistory:salesHistoryFrom(history)};
   const digest = await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(result)));
   result.revision = [...new Uint8Array(digest)].map(v=>v.toString(16).padStart(2,'0')).join('');
+  // Read only the control row, never supplier URLs. Acknowledgements alone need no map reload.
+  result.stockControl = stockControlFrom(source);
   result.generatedAt = new Date().toISOString();
   return result;
  }
