@@ -33,6 +33,23 @@ try{
 const [{data:D,notice},searchTools]=await Promise.all([PVPortfolio.load(),import('./search-suggest.js?v=20261211-santheos2').catch(error=>{console.warn('Arama önerileri yüklenemedi.',error);return null})]);
 if(notice){const banner=$('portfolioNotice');banner.textContent=notice;banner.hidden=false;}
 projectImageIndex=new Map(D.projectImages.map(p=>[imageKey(p.firm,p.project),p]));
+// Keep every recorded home in the project total, regardless of map visibility or filters.
+const salesKey=r=>JSON.stringify([norm(r.firm),norm(r.project)]);
+const projectSales=new Map();
+for(const home of D.records){
+ const key=salesKey(home);
+ if(!projectSales.has(key))projectSales.set(key,{listed:0,sold:0});
+ const totals=projectSales.get(key);
+ totals.listed++;
+ if(home.status==='Sold')totals.sold++;
+}
+const salesSummary=r=>{
+ const {listed,sold}=projectSales.get(salesKey(r));
+ return `<div class="project-sales">
+  <div class="project-sales-heading">Proje satışları <span>Stok kayıtlarına göre</span></div>
+  <div class="project-sales-values"><span>Satışa çıkan <strong>${num(listed)}</strong></span><span>Satılan <strong>${num(sold)}</strong></span></div>
+ </div>`;
+};
 const rows=D.records.filter(PVPortfolio.onMap),colors=D.firmColors||{},col=f=>colors[f]||'#546E7A';
 const searchIndex=searchTools?.createIndex(rows,D.pois||[]);
 let searchBox=null, searchPick=null, searchPin=null, searchTimer=0;
@@ -70,7 +87,7 @@ let poiGuide;
 import('./poi-guide.js?v=20261203-landmarks').then(({installPlaceGuide})=>{poiGuide=installPlaceGuide({map,layer:pois,beforePin:()=>closeDetail(),mayPreview:()=>!selectedId})}).catch(error=>console.warn('Önemli nokta kartları yüklenemedi.',error));
 const ss=['Available','Reserved','Sold'];$('status').innerHTML='<option value="">Hepsi</option>'+ss.map(x=>`<option value="${esc(x)}">${esc(st(x))}</option>`).join('');$('status').value='Available';const fs=[...new Set(rows.map(r=>r.firm).filter(Boolean))].sort();$('firm').innerHTML='<option value="">Tüm Firmalar</option>'+fs.map(x=>`<option>${esc(x)}</option>`).join('');
 const icon=(f,id)=>PVFavorites.ids().includes(id)?L.divIcon({className:'favorite-marker',html:`<div class="favorite-pin" aria-label="PrimeVisa favori ev">${favoriteLogo}</div>`,iconSize:[38,44],iconAnchor:[19,43],popupAnchor:[0,-39]}):L.divIcon({className:'',html:`<div class="pin" style="background:${col(f)}"><i></i></div>`,iconSize:[24,24],iconAnchor:[12,24],popupAnchor:[0,-21]});
-const tip=r=>`<div class="hover"><div class="hi">${img(r)}<span class="hf" style="background:${col(r.firm)}">${esc(r.firm)}</span></div><div class="hb"><div class="hp">${euro(r.price)}</div><div class="hn">${esc(r.project)} · ${esc(r.unit)}</div><div class="hm">${esc(r.area)} · ${num(r.total)} m²${r.layoutLabel?' · '+esc(r.layoutLabel):r.bedrooms!=null?` · ${r.bedrooms} oda`:''}</div></div></div>`;
+const tip=r=>`<div class="hover"><div class="hi">${img(r)}<span class="hf" style="background:${col(r.firm)}">${esc(r.firm)}</span></div><div class="hb"><div class="hp">${euro(r.price)}</div><div class="hn">${esc(r.project)} · ${esc(r.unit)}</div><div class="hm">${esc(r.area)} · ${num(r.total)} m²${r.layoutLabel?' · '+esc(r.layoutLabel):r.bedrooms!=null?` · ${r.bedrooms} oda`:''}</div>${salesSummary(r)}</div></div>`;
 const floorLabel=value=>{const v=String(value??'').trim(),n=norm(v);if(!v||v==='-')return '';if(/^(0|gf|g\/f|ground floor)$/.test(n))return 'Zemin kat';if(/^(mezz|mezzanine)$/.test(n))return 'Asma kat';if(n==='0/mezz'||n==='g/f-mezzanine')return 'Zemin + asma kat';if(n==='-1')return 'Bodrum kat';if(n==='-1/0')return 'Bodrum + zemin kat';return 'Kat '+v};
 const displayFloor=r=>norm(r.project)==='cosmo i'&&r.unit==='I1'&&String(r.floor)==='0'?'Zemin + asma kat':floorLabel(r.floor);
 const rentalLabel=value=>{let v=String(value??'').trim();if(!v)return '—';if(v==='0.03')return '%3';return v.replace(/yrs?\b/gi,'yıl').replace(/(\d+(?:[.,]\d+)?)%/g,'%$1').replace(/\/year/gi,'/ yıl').replace(/complimentary property management/gi,'ücretsiz mülk yönetimi')};
@@ -135,7 +152,7 @@ const gallerySwitch=r=>{
    .map(slot=>`<button type="button" data-view="${slot}" aria-pressed="${slot==='exterior'}">${esc(labels[slot])}</button>`).join('');
  return `<div class="gallery-switch" aria-label="Proje görselleri">${buttons}</div>`;
 };
-const pop=r=>`<div><div class="popHero"><div class="hero-image">${img(r)}</div><div class="pb"><span class="pp">${euro(r.price)}</span><span class="pf" style="background:${col(r.firm)}">${esc(r.firm)}</span></div></div>${gallerySwitch(r)}<div class="pbody"><div class="pt">${esc(r.project)} · ${esc(r.unit)}</div><div class="ps">${esc(r.area)}${displayFloor(r)?` · ${esc(displayFloor(r))}`:''}</div><div class="pgrid"><div><b>Toplam alan</b>${num(r.total)} m²</div><div><b>Oda</b>${r.layoutLabel?esc(r.layoutLabel):r.bedrooms==null?'—':esc(r.bedrooms)}</div><div><b>Satış Durumu</b>${esc(archived(r)?'Güncel listede yok · '+st(r.status):r.firm==='Santheos'&&r.status==='Check Availability'?'Santheos listesinde · teyit gerekli':st(r.status))}</div><div><b>${r.firm==='OIKOS'?'Tahmini teslim':'Teslim'}</b>${esc(r.delivery||'—')}</div><div><b>Otopark</b>${esc(r.parking||'—')}</div><div><b>Kaynak kira bilgisi</b>${esc(rentalLabel(r.rental))}</div></div>${unitDetails(r)}${oikosSchedule(r)}${rentalSummary(r)}${expenseSummary(r)}${r.visaNote?`<div class="addr"><b>Golden Visa</b><br>${esc(r.visaNote)}</div>`:''}<div class="addr">${esc(r.address)}${r.locationDetails?`<br><small>${esc(r.locationDetails)}</small>`:""}${r.locationApproximate?`<br><small>${esc(r.precision)}</small>`:""}${r.dataNote?`<br><small>${esc(r.dataNote)}</small>`:""}</div><div class="plinks">${r.firm==='OIKOS'?'':link(r.media,r.firm==='Zafido'?'Kat planı (PDF)':'Broşür / Medya','main')}${link(r.mapUrl||`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(r.address)}`,'Google Maps')}${r.firm==='OIKOS'?'':link(projectInfo(r)?.source,'Görsel kaynağı','project-link')}</div>${sourceInfo(r)}${PVFavorites.button(r.id)}</div></div>`;
+const pop=r=>`<div><div class="popHero"><div class="hero-image">${img(r)}</div><div class="pb"><span class="pp">${euro(r.price)}</span><span class="pf" style="background:${col(r.firm)}">${esc(r.firm)}</span></div></div>${gallerySwitch(r)}<div class="pbody"><div class="pt">${esc(r.project)} · ${esc(r.unit)}</div><div class="ps">${esc(r.area)}${displayFloor(r)?` · ${esc(displayFloor(r))}`:''}</div>${salesSummary(r)}<div class="pgrid"><div><b>Toplam alan</b>${num(r.total)} m²</div><div><b>Oda</b>${r.layoutLabel?esc(r.layoutLabel):r.bedrooms==null?'—':esc(r.bedrooms)}</div><div><b>Satış Durumu</b>${esc(archived(r)?'Güncel listede yok · '+st(r.status):r.firm==='Santheos'&&r.status==='Check Availability'?'Santheos listesinde · teyit gerekli':st(r.status))}</div><div><b>${r.firm==='OIKOS'?'Tahmini teslim':'Teslim'}</b>${esc(r.delivery||'—')}</div><div><b>Otopark</b>${esc(r.parking||'—')}</div><div><b>Kaynak kira bilgisi</b>${esc(rentalLabel(r.rental))}</div></div>${unitDetails(r)}${oikosSchedule(r)}${rentalSummary(r)}${expenseSummary(r)}${r.visaNote?`<div class="addr"><b>Golden Visa</b><br>${esc(r.visaNote)}</div>`:''}<div class="addr">${esc(r.address)}${r.locationDetails?`<br><small>${esc(r.locationDetails)}</small>`:""}${r.locationApproximate?`<br><small>${esc(r.precision)}</small>`:""}${r.dataNote?`<br><small>${esc(r.dataNote)}</small>`:""}</div><div class="plinks">${r.firm==='OIKOS'?'':link(r.media,r.firm==='Zafido'?'Kat planı (PDF)':'Broşür / Medya','main')}${link(r.mapUrl||`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(r.address)}`,'Google Maps')}${r.firm==='OIKOS'?'':link(projectInfo(r)?.source,'Görsel kaynağı','project-link')}</div>${sourceInfo(r)}${PVFavorites.button(r.id)}</div></div>`;
 let selectedId=null,selectedMarker=null,returnFocus=null;
 function closeDetail(restore=false){$('propertyDetail').hidden=true;document.querySelector('.map-wrap').classList.remove('detail-open');selectedMarker?.getElement()?.classList.remove('selected-marker');selectedId=null;selectedMarker=null;if(restore)returnFocus?.focus?.()}
 function openUnit(row){

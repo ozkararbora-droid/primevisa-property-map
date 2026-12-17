@@ -145,6 +145,35 @@ html,body{overflow:hidden}#app{height:100vh;height:100dvh;grid-template-rows:76p
 .shomes-sources a{display:inline-block;padding:2px 0;color:#163e68;text-decoration:underline;text-underline-offset:2px}
 .shomes-sources a:focus-visible{outline:2px solid #b99c61;outline-offset:2px}
 
+.project-sales {
+  margin-top:8px;
+  padding:7px 9px;
+  border-radius:8px;
+  background:#f1f5fa;
+  color:var(--navy);
+  font-size:11px;
+  line-height:1.35;
+  font-variant-numeric:tabular-nums;
+  white-space:normal;
+}
+.project-sales-heading,.project-sales-values span {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:4px;
+}
+.project-sales-heading {font-weight:700}
+.project-sales-heading span {font-size:10px;font-weight:400;color:#53667c}
+.project-sales-values {
+  display:grid;
+  grid-template-columns:1.15fr 1fr;
+  margin-top:4px;
+  color:#384e68;
+}
+.project-sales-values span:first-child {padding-right:10px}
+.project-sales-values span+span {padding-left:10px;border-left:1px solid #cbd8e6}
+.project-sales-values strong {font-size:14px;color:var(--navy);line-height:1.2}
+
 .district-label span {
   position: absolute;
   transform: translate(-50%, -50%);
